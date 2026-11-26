@@ -49,6 +49,7 @@ def backend_cfg(cfg, name):
                  ("results", root + "/results"), ("code", root + "/code")):
         b[k] = expand(b.get(k, d), root=root)
     b.setdefault("threads", 8)
+    b["cfg"] = cfg
     return b
 
 
@@ -73,18 +74,39 @@ def load_manifest(cfg, acc):
 # ---------------------------------------------------------------- planning
 
 def task_id(spec):
+    """sha256 over exactly what determines the output. Fields added after format 1 enter only when used,
+    so the ids of earlier FASTag-only tasks stay valid."""
     key = {k: spec[k] for k in ("dataset", "input", "checksum", "fastag", "params", "post")}
+    for k in ("tool", "refs", "dep"):
+        if spec.get(k):
+            key[k] = spec[k]
     key["format"] = TASK_FORMAT
     return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:20]
 
 
-def select_inputs(bm, man):
-    sel = bm["inputs"]
+def stem(name):
+    n = name.split("/")[-1]
+    for e in (".d.zip", ".mzML.gz", ".mzml", ".mzML", ".raw", ".RAW", ".mgf", ".d", ".wiff", ".mzpeak", ".zip"):
+        if n.endswith(e):
+            return n[: -len(e)]
+    return n.rsplit(".", 1)[0]
+
+
+def select_inputs(sel, man, ctx=None):
     if "list" in sel:   # TSV with a header; column `column` (default: file)
         p = os.path.join(HERE, "benchmarks", sel["list"])
         with open(p) as f:
             head = f.readline().rstrip("\n").split("\t"); c = head.index(sel.get("column", "file"))
             names = [l.rstrip("\n").split("\t")[c] for l in f if l.strip()]
+        if "limit" in sel:
+            names = names[: int(sel["limit"])]
+    elif "same_runs_as" in sel and ctx is not None:   # this arm's role, the stems of another arm's inputs
+        want = {stem(n) for n in ctx[sel["same_runs_as"]]}
+        names = sorted(n for n, r in man.items() if r["role"] == sel.get("role", "run") and stem(n) in want
+                       and r.get("status") != "missing")
+        got = {stem(n) for n in names}
+        if want - got:
+            sys.exit(f"role {sel.get('role')}: no file for runs {sorted(want - got)[:5]} (e.g. pxd convert first)")
     else:
         rx = re.compile(sel.get("match", "."))
         names = sorted(n for n, r in man.items() if rx.search(n) and r["role"] == sel.get("role", "run"))
@@ -100,17 +122,67 @@ def select_inputs(bm, man):
     return names
 
 
+def arms_of(bm):
+    """Benchmark arms: `arms:` list, or the older `params:` dict (all FASTag, shared inputs)."""
+    if "arms" in bm:
+        return bm["arms"]
+    return [dict(name=k, args=v) for k, v in bm["params"].items()]
+
+
+REF = re.compile(r"\{ref:([^}]+)\}")
+HARN = re.compile(r"\{harness:([^}]+)\}")
+
+
+def resolve_refs(cfg, bm, args, mans):
+    """{ref:FILE} or {ref:ACC/FILE} -> a manifest file (staged with the task); {harness:PATH} -> a file of
+    this repository. Both enter the task id with their checksum."""
+    refs = []
+    for a in args:
+        for m in REF.finditer(a):
+            acc, f = m.group(1).split("/", 1) if "/" in m.group(1) else (bm["dataset"], m.group(1))
+            if acc not in mans:
+                mans[acc] = load_manifest(cfg, acc)
+            r = mans[acc].get(f)
+            if not r or r.get("status") == "missing":
+                sys.exit(f"reference {acc}/{f} not in the manifest (or missing)")
+            refs.append(dict(token=m.group(1), dataset=acc, path=r["path"], checksum=r["checksum"], size=int(r["size"]),
+                             url=r.get("url", "")))
+        for m in HARN.finditer(a):
+            p = os.path.join(HERE, m.group(1))
+            refs.append(dict(token="harness:" + m.group(1), harness=m.group(1),
+                             checksum="sha256:" + hashlib.sha256(open(p, "rb").read()).hexdigest()))
+    return refs
+
+
 def make_plan(cfg, bm):
-    man = load_manifest(cfg, bm["dataset"])
-    tasks = []
-    for name in select_inputs(bm, man):
-        r = man[name]
-        for ver in bm["fastag"]:
-            for pname, args in bm["params"].items():
+    mans = {bm["dataset"]: load_manifest(cfg, bm["dataset"])}
+    man = mans[bm["dataset"]]
+    tasks, ctx, by_arm = [], {}, {}
+    for arm in arms_of(bm):
+        names = select_inputs(arm.get("inputs", bm["inputs"]), man, ctx)
+        ctx[arm["name"]] = names
+        tool = arm.get("tool", "fastag")
+        vers = [str(v) for v in arm.get("versions", bm.get("fastag", []))] if tool == "fastag" else \
+            [str(cfg["tools"][tool]["version"])]
+        refs = resolve_refs(cfg, bm, arm["args"], mans)
+        for name in names:
+            r = man[name]
+            for ver in vers:
                 spec = dict(dataset=bm["dataset"], input=name, checksum=r["checksum"], size=int(r["size"]),
-                            path=r["path"], fastag=str(ver), params=args, params_name=pname,
-                            post=bm.get("post", {}))
+                            path=r["path"], url=r.get("url", ""), fastag=ver, params=arm["args"],
+                            params_name=arm["name"], post=arm.get("post", bm.get("post", {})), stem=stem(name))
+                if tool != "fastag":
+                    spec["tool"] = tool
+                if refs:
+                    spec["refs"] = refs
+                if arm.get("after"):
+                    d = by_arm.get((arm["after"], stem(name), ver if tool == "fastag" else None)) or \
+                        next((t for (a, s_, _), t in by_arm.items() if a == arm["after"] and s_ == stem(name)), None)
+                    if d is None:
+                        sys.exit(f"arm {arm['name']}: no {arm['after']} task for {name}")
+                    spec["dep"] = d["id"]
                 spec["id"] = task_id(spec)
+                by_arm[(arm["name"], spec["stem"], ver)] = spec
                 tasks.append(spec)
     body = json.dumps({"benchmark": bm["name"], "tasks": tasks}, sort_keys=True, indent=1)
     return tasks, body, hashlib.sha256(body.encode()).hexdigest()[:12]
@@ -196,6 +268,83 @@ class Abort(Exception):
     pass
 
 
+def tool_exe(b, t):
+    """[argv prefix], version text. FASTag from the release; other tools from config `tools:` (per backend
+    `tools:` overrides), e.g. sage: {path: ..., version: 0.14.7}; `prefix` for interpreters (java -jar)."""
+    if t.get("tool", "fastag") == "fastag":
+        exe, v = fastag_install(b, t["fastag"]); return [exe], v
+    c = dict(b["cfg"]["tools"][t["tool"]]); c.update(b.get("tools", {}).get(t["tool"], {}))
+    argv = [expand(x) for x in c.get("prefix", [])] + [expand(c["path"])]
+    try:
+        vo = subprocess.run(argv + c.get("version_args", ["--version"]), capture_output=True, text=True, timeout=60)
+        vtxt = (vo.stdout + vo.stderr).strip().splitlines()[0] if (vo.stdout + vo.stderr).strip() else ""
+    except (OSError, subprocess.TimeoutExpired):
+        vtxt = ""
+    sha = hashlib.sha256(open(expand(c["path"]), "rb").read()).hexdigest()
+    return argv, f"{t['tool']} {c['version']} ({vtxt}); {expand(c['path'])} sha256 {sha}"
+
+
+def zip_member(src_open, lho, size, crc, dst):
+    """Copy one STORED zip member (local header at byte `lho`) to dst and check its CRC-32."""
+    import struct, zlib
+    with src_open(lho, lho + 29) as f:
+        h = f.read(30)
+    if h[:4] != b"PK\x03\x04":
+        raise RuntimeError("no local file header at offset %d" % lho)
+    method, nl, el = struct.unpack("<H", h[8:10])[0], *struct.unpack("<HH", h[26:30])
+    if method != 0:
+        raise RuntimeError(f"member is compressed (method {method}); only stored members are read by range")
+    a = lho + 30 + nl + el; c = 0
+    with src_open(a, a + size - 1) as f, open(dst, "wb") as o:
+        n = 0
+        for blk in iter(lambda: f.read(1 << 24), b""):
+            o.write(blk); c = zlib.crc32(blk, c); n += len(blk)
+    if n != size or "%08x" % (c & 0xffffffff) != crc:
+        raise RuntimeError(f"member CRC/size mismatch: got {c & 0xffffffff:08x}/{n}, want {crc}/{size}")
+
+
+def stage(b, t, d):
+    """Copy an input or reference to node-local d; returns the staged path. Zip members
+    (path zip:<archive>@<offset>, checksum crc32:<hex>) come from the mirrored archive if it is there,
+    else by HTTPS byte ranges from `url`."""
+    path = t["path"]
+    if path.startswith("zip:"):
+        arc, lho = path[4:].rsplit("@", 1); lho = int(lho)
+        dst = os.path.join(d, t.get("input") or os.path.basename(t["token"]))
+        local = arc if os.path.isabs(arc) else os.path.join(b["data"], t["dataset"], arc)
+        if os.path.exists(local):
+            def op(a, z):
+                f = open(local, "rb"); f.seek(a); return _Bounded(f, z - a + 1)
+            t["via"] = "local archive"
+        else:
+            def op(a, z):
+                req = urllib.request.Request(t["url"], headers={"Range": f"bytes={a}-{z}"})
+                r = urllib.request.urlopen(req, timeout=120)
+                if r.status != 206:
+                    raise RuntimeError(f"server ignored the byte range (HTTP {r.status})")
+                return r
+            t["via"] = "https range"
+        zip_member(op, lho, t["size"], t["checksum"].split(":", 1)[1], dst)
+        return dst
+    src = path if os.path.isabs(path) else os.path.join(b["data"], t["dataset"], path)
+    dst = os.path.join(d, os.path.basename(src))
+    (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
+    if os.path.isfile(dst) and os.path.getsize(dst) != t["size"]:
+        raise RuntimeError(f"staged size {os.path.getsize(dst)} != manifest {t['size']}")
+    return dst
+
+
+class _Bounded:
+    def __init__(self, f, n):
+        self.f, self.n = f, n
+    def read(self, k=-1):
+        k = self.n if k < 0 else min(k, self.n); b_ = self.f.read(k); self.n -= len(b_); return b_
+    def __enter__(self):
+        return self
+    def __exit__(self, *a):
+        self.f.close()
+
+
 def run_task(b, t, log=print):
     out = os.path.join(b["tasks"], t["id"])
     if os.path.exists(out):
@@ -218,18 +367,29 @@ def run_task(b, t, log=print):
 
     old = {s: signal.signal(s, on_signal) for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
     try:
-        exe, version = fastag_install(b, t["fastag"])
+        if t.get("dep") and not os.path.exists(os.path.join(b["tasks"], t["dep"])):
+            return "blocked"
+        exe, version = tool_exe(b, t)
         os.makedirs(os.path.join(tmp, "in")); od = os.path.join(tmp, "out"); os.makedirs(od)
-        src = input_path(b, t); dst = os.path.join(tmp, "in", os.path.basename(src))
         t0 = time.time()
-        (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
+        dst = stage(b, t, os.path.join(tmp, "in"))
+        reps = {}
+        for r in t.get("refs", []):
+            if "harness" in r:
+                reps["{" + r["token"] + "}"] = os.path.join(HERE, r["harness"])
+            else:
+                rd = os.path.join(tmp, "ref"); os.makedirs(rd, exist_ok=True)
+                reps["{ref:" + r["token"] + "}"] = stage(b, r, rd)
         stage_s = time.time() - t0
-        if os.path.isfile(dst) and os.path.getsize(dst) != t["size"]:
-            raise RuntimeError(f"staged size {os.path.getsize(dst)} != manifest {t['size']}")
-        sub = dict(input=dst, out=od, threads=str(b["threads"]))
-        cmd = [exe] + [a.format(**sub) for a in t["params"]]
+        sub = dict(input=dst, out=od, threads=str(b["threads"]), stem=t.get("stem", ""), tmp=tmp,
+                   dep=os.path.join(b["tasks"], t.get("dep") or "none"))
+        def fill(a):
+            for k, v in reps.items():
+                a = a.replace(k, v)
+            return a.format(**sub)
+        cmd = exe + [fill(a) for a in t["params"]]
         t1 = time.time()
-        with open(os.path.join(od, "fastag.log"), "w") as lf:
+        with open(os.path.join(od, "fastag.log" if t.get("tool", "fastag") == "fastag" else "tool.log"), "w") as lf:
             p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, preexec_fn=_die_with_parent,
                                  env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp))
             child["p"] = p
@@ -237,7 +397,8 @@ def run_task(b, t, log=print):
             p.returncode = os.waitstatus_to_exitcode(status)
         wall = time.time() - t1
         rec = dict(id=t["id"], dataset=t["dataset"], input=t["input"], checksum=t["checksum"], size=t["size"],
-                   fastag=t["fastag"], fastag_version=version, params_name=t["params_name"], params=t["params"],
+                   tool=t.get("tool", "fastag"), fastag=t["fastag"], fastag_version=version,
+                   refs=[{k: r.get(k) for k in ("token", "checksum")} for r in t.get("refs", [])], dep=t.get("dep"), params_name=t["params_name"], params=t["params"],
                    command=cmd, exit_code=p.returncode, wall_s=round(wall, 2), stage_s=round(stage_s, 2),
                    peak_rss_kb=ru.ru_maxrss, user_s=round(ru.ru_utime, 2), sys_s=round(ru.ru_stime, 2),
                    host=host, backend=b["name"], threads=b["threads"],
@@ -283,11 +444,13 @@ def post(steps, od):
 def cmd_worker(cfg, a):
     b = backend_cfg(cfg, a.backend)
     tasks = json.load(open(a.plan))["tasks"]
-    if a.index is not None:
-        mine = [tasks[a.index]]
-    else:
-        mine = [t for i, t in enumerate(tasks) if i % a.of == a.shard]
-    n = {"ok": 0, "skip": 0, "failed": 0}
+    stems = sorted({t.get("stem", t["input"]) for t in tasks})
+    if a.index is not None:   # Slurm array element = one run (all arms of it, in plan order)
+        mine = [t for t in tasks if t.get("stem", t["input"]) == stems[a.index]]
+    else:                     # all arms of a run in one shard, so dependencies resolve in order
+        k = {s_: i % a.of for i, s_ in enumerate(stems)}
+        mine = [t for t in tasks if k[t.get("stem", t["input"])] == a.shard]
+    n = {"ok": 0, "skip": 0, "failed": 0, "blocked": 0}
     for t in mine:
         try:
             r = run_task(b, t)
@@ -295,8 +458,8 @@ def cmd_worker(cfg, a):
             print(f"ABORT signal {e}", flush=True); sys.exit(143)
         n[r.split(":")[0]] += 1
         print(f"{time.strftime('%H:%M:%S')} {t['id']} {t['input']} {t['params_name']} {r}", flush=True)
-    print(f"WORKER_END ok={n['ok']} skip={n['skip']} failed={n['failed']}", flush=True)
-    sys.exit(1 if n["failed"] else 0)
+    print(f"WORKER_END ok={n['ok']} skip={n['skip']} failed={n['failed']} blocked={n['blocked']}", flush=True)
+    sys.exit(1 if n["failed"] or n["blocked"] else 0)
 
 
 def worker_cmd(cfg_path, b, plan, extra):
@@ -352,7 +515,7 @@ def run_slurm(cfg, a, b, bm):
     script = f"""#!/bin/bash
 #SBATCH --job-name=bench-{bm['name']}
 #SBATCH --partition={b.get('partition', 'compute')}
-#SBATCH --array=0-{len(tasks) - 1}%{b.get('max_parallel', 50)}
+#SBATCH --array=0-{len({t.get('stem', t['input']) for t in tasks}) - 1}%{b.get('max_parallel', 50)}
 #SBATCH --cpus-per-task={S}
 #SBATCH --mem={b.get('mem', '32G')}
 #SBATCH --time={b.get('time', '02:00:00')}
@@ -372,7 +535,7 @@ exec {worker_cmd(R + '/code/config.yaml', b, plan, '--index $SLURM_ARRAY_TASK_ID
     subprocess.run(["scp", "-q", "-o", "BatchMode=yes", os.path.join(loc, "plan.json"), f"{login}:{plan}"], check=True)
     subprocess.run(["scp", "-q", "-o", "BatchMode=yes", os.path.join(loc, "job.sbatch"), f"{login}:{R}/plans/{bm['name']}-{h}.sbatch"], check=True)
     r = subprocess.run(ssh + [f"sbatch --parsable {R}/plans/{bm['name']}-{h}.sbatch"], capture_output=True, text=True, check=True)
-    print(f"submitted array job {r.stdout.strip()} ({len(tasks)} tasks) on {login}")
+    print(f"submitted array job {r.stdout.strip()} ({len(tasks)} tasks, one array element per run) on {login}")
 
 
 def task_states(b, tasks):

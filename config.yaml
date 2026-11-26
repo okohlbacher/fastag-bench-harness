@@ -4,13 +4,24 @@ data: /ceph/ibmi/abi/data/PXD                     # PXD mirror (<ACC>/raw/<file>
 manifests: /ceph/ibmi/abi/oliver/fastag-bench/manifests
 default_backend: ibmi
 
+tools:                        # non-FASTag task tools (arms with `tool:`); a backend may override paths under its own `tools:`
+  sage:
+    path: /ceph/ibmi/abi/oliver/opt/sage-0.14.7/sage-v0.14.7-x86_64-unknown-linux-gnu/sage
+    version: 0.14.7           # directory name; the binary prints 0.14.6 (recorded in record.json)
+
 backends:
   ibmi:                       # IBMI interactive nodes over ssh; each slot is one worker under waitcheck.sh run
     type: ssh
-    hosts: {kim: 3, spock: 3}
+    hosts: {spock: 3, data: 3}   # kim was used for the first proof runs (2026-11-26 07:30); claimed by another session since
     threads: 16
     scratch: /scratch/{user}/fastag-bench-tmp     # node-local staging; leftovers of dead workers are swept
     launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh
+
+  # one-node ssh backends (same tasks root as ibmi), for evaluator slices
+  node-spock: {type: ssh, hosts: {spock: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  node-data:  {type: ssh, hosts: {data: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  node-n05:   {type: ssh, hosts: {ibminode05: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  node-n06:   {type: ssh, hosts: {ibminode06: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
