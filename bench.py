@@ -90,6 +90,8 @@ def select_inputs(bm, man):
         names = sorted(n for n, r in man.items() if rx.search(n) and r["role"] == sel.get("role", "run"))
         if sel.get("order") == "size":
             names.sort(key=lambda n: (int(man[n]["size"]), n))
+        if "spread" in sel:   # N inputs evenly spaced over the sorted list
+            k = int(sel["spread"]); names = [names[i * len(names) // k] for i in range(min(k, len(names)))]
         if "limit" in sel:
             names = names[: int(sel["limit"])]
     missing = [n for n in names if n not in man or man[n].get("status") == "missing"]
@@ -181,6 +183,15 @@ def input_path(b, t):
     return t["path"] if os.path.isabs(t["path"]) else os.path.join(b["data"], t["dataset"], t["path"])
 
 
+def _die_with_parent():
+    """Linux: FASTag gets SIGKILL when its worker dies (even by SIGKILL), so no orphan keeps writing."""
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGKILL)   # PR_SET_PDEATHSIG
+    except OSError:
+        pass
+
+
 class Abort(Exception):
     pass
 
@@ -219,7 +230,7 @@ def run_task(b, t, log=print):
         cmd = [exe] + [a.format(**sub) for a in t["params"]]
         t1 = time.time()
         with open(os.path.join(od, "fastag.log"), "w") as lf:
-            p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True,
+            p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, preexec_fn=_die_with_parent,
                                  env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp))
             child["p"] = p
             _, status, ru = os.wait4(p.pid, 0)
@@ -351,6 +362,8 @@ export BENCH_SCRATCH=$TMPDIR
 exec {worker_cmd(R + '/code/config.yaml', b, plan, '--index $SLURM_ARRAY_TASK_ID')}
 """
     open(os.path.join(loc, "job.sbatch"), "w").write(script)
+    if a.dry_run:
+        print(script); print(f"# dry run: plan and script in {loc}; nothing copied or submitted"); return
     ssh = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=30", login]
     subprocess.run(ssh + [f"mkdir -p {R}/code/benchmarks {R}/code/evaluators {R}/plans {R}/logs {R}/tasks"], check=True)
     files = [os.path.join(HERE, "bench.py"), os.path.abspath(a.config)]
@@ -431,7 +444,9 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     for c in ("plan", "run", "status", "evaluate"):
         p = sp.add_parser(c); p.add_argument("benchmark"); p.add_argument("--backend")
-        if c == "run": p.add_argument("--wait", action="store_true")
+        if c == "run":
+            p.add_argument("--wait", action="store_true")
+            p.add_argument("--dry-run", action="store_true", help="slurm: write the sbatch script, do not submit")
         if c == "status": p.add_argument("-v", "--verbose", action="store_true")
         if c == "evaluate": p.add_argument("--partial", action="store_true")
     p = sp.add_parser("worker"); p.add_argument("plan"); p.add_argument("--backend", required=True)
