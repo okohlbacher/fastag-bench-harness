@@ -1,0 +1,7 @@
+accession: PXD087065
+title: PREREG-silac-v2 held-out (label-free, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^12_AL_CVN2\.raw$', '^12_AL_CVT2\.raw$', '^12_AL_RV16_20230706010835\.raw$', '^12_AL_RV3\.raw$', '^12_AL_RV43\.raw$', '^12_AL_RV9\.raw$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

@@ -1,0 +1,7 @@
+accession: PXD054505
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^M_Muenchhalfen_120419_020619_L06_R1_01\.raw$', '^M_Muenchhalfen_120419_260519_L01_R1_06\.raw$', '^M_Muenchhalfen_120419_300519_L04_R1_10\.raw$', '^M_Muenchhalfen_131218_020219_L4_R2_03\.raw$', '^M_Muenchhalfen_131218_260119_L1_R2_07\.raw$', '^M_Muenchhalfen_131218_310119_L6_R2_12\.raw$', '^MQSearch_2018_124_Triplex_Cytosol\.zip$', '^MQSearch_2018_124_Triplex_Nucleus\.zip$', '^MQSearch_2019_30_Triplex_Cytosol\.zip$', '^MQSearch_2019_30_Triplex_Nucleus\.zip$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

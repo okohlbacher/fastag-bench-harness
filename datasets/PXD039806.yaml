@@ -1,0 +1,7 @@
+accession: PXD039806
+title: PREREG-silac-v2 held-out (silac, timstof)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: timstof
+fetch: ['^EW022\.5_P56_mock_1_Slot1\-10_1_1789\.d\.zip$', '^EW022\.5_P58_mock_3_Slot1\-12_1_1791\.d\.zip$', '^EW022\.5_P59_PrV\-WT_1_Slot1\-13_1_1793\.d\.zip$', '^EW022\.5_P61_PrV\-WT_3_Slot1\-15_1_1795\.d\.zip$', '^EW022\.5_P65_ASFV_1_Slot1\-19_1_1801\.d\.zip$', '^EW022\.5_P67_ASFV_3_Slot1\-21_1_1803\.d\.zip$', '^ASFV_1_peptide\.tsv$', '^ASFV_1_peptide_label_quant\.tsv$', '^ASFV_2_peptide\.tsv$', '^ASFV_2_peptide_label_quant\.tsv$', '^ASFV_3_peptide\.tsv$', '^ASFV_3_peptide_label_quant\.tsv$', '^PrV\-WT_1_peptide\.tsv$', '^PrV\-WT_1_peptide_label_quant\.tsv$', '^PrV\-WT_2_peptide\.tsv$', '^PrV\-WT_2_peptide_label_quant\.tsv$', '^PrV\-WT_3_peptide\.tsv$', '^PrV\-WT_3_peptide_label_quant\.tsv$', '^fragger\.params$', '^fragpipe_2022\-03\-21_09\-22\-26\.config$', '^mock_1_peptide\.tsv$', '^mock_1_peptide_label_quant\.tsv$', '^mock_2_peptide\.tsv$', '^mock_2_peptide_label_quant\.tsv$', '^mock_3_peptide\.tsv$', '^mock_3_peptide_label_quant\.tsv$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

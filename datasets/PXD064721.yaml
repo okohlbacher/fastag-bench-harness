@@ -1,0 +1,7 @@
+accession: PXD064721
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^20211018_Expl4_nLC1_JW_JWD355_pSILAC_HCT_CINP\-dTAG_L_12h\-dTAGV1\-24hpulse\-H_N1\.raw$', '^20211018_Expl4_nLC1_JW_SA_JWD355_pSILAC_HCT_SPATA5L1\-dTAG_L_24h\-dTAGV1\-24hpulse\-H_N1\.raw$', '^20211027_Expl4_nLC1_JW_SA_JWD355_pSILAC_HCT_CINP\-dTAG_L_24h\-dTAGV1\-24hpulse\-H_N3\.raw$', '^20211108_Expl4_nLC1_JW_SA_JWD355R2_pSILAC_HCT_SPATA5\-dTAG_L_48h\-dTAGV1\-24hpulse\-H_N2\.raw$', '^20211108_Expl4_nLC1_JW_SA_JWD355R2_pSILAC_HCT_SPATA5L1\-dtag\-L\-H_CTRL_N2\.raw$', '^20211108_Expl4_nLC1_JW_SA_JWD355R2_pSILAC_HCT_c1orf109\-dtag\-L\-H_CTRL_N3\.raw$', '^C1ORF109\-pSILAC\.7z$', '^CINP\-pSILAC\.7z$', '^SPATA5\-pSILAC\.7z$', '^SPATA5L1\-pSILAC\.7z$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

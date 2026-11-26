@@ -1,62 +1,79 @@
 #!/usr/bin/env python3
-"""Per-run label truth for PXD031575 from its deposited MaxQuant search zips (read-only; run on an IBMI node).
+"""Per-run label truth for PXD031575 from its deposited search zips (read-only; run on an IBMI node).
 
     truth_labels_031575.py MIRROR_DATASET_DIR OUT.tsv
 
-For every *.zip in <dir>/raw: each mqpar.xml member gives the raw files (<filePaths>) and the isobaric labels of
-their parameter group (<isobaricLabels> ... <internalLabel>); else a summary.txt member gives "Raw file" with
-the label read from the zip name. Labels are mapped to TMT6 TMT10 TMT11 TMTpro16 TMTpro18 iTRAQ4 iTRAQ8.
-UNTESTED until the PXD031575 files are in the mirror (2026-11-26: queued in the fetch). Rows without a decided
-label get 'unknown' and are scored n/a by evaluators/labels.py.
+PXD031575 ("iTRAQ and TMTpro datasets rescored with Prosit") deposits one zip per source data set
+(D1_PXD017472.zip ... D9_PXD024275.zip). They hold Percolator inputs/outputs and MaxQuant msms.txt, no
+mqpar.xml. Per zip:
+  - runs: the distinct "Raw file" values of msms.txt;
+  - label: from the source data set folder the depositors' own andromeda.log names
+    (.../ProteomeTools/TMT/datasets/<NAME>/<SUB>/percolator/...), e.g. iTRAQ_4_PXD017472, TMTPro_PXD027089,
+    TMT18_PXD024275/tmt16; checked against the number of "Reporter intensity N" columns of msms.txt where
+    MaxQuant wrote them (4 = iTRAQ4, 8 = iTRAQ8).
+A run whose label cannot be decided gets 'unknown' (scored n/a by evaluators/labels.py).
+Writes TSV: run, label, source (zip, folder, reporter channels).
 """
-import csv, io, os, re, sys, zipfile
-import xml.etree.ElementTree as ET
+import collections, csv, io, os, re, sys, zipfile
 
 
-def norm(s):
-    s = s.lower()
-    for pat, lab in ((r"tmtpro.?18|tmt.?18", "TMTpro18"), (r"tmtpro.?16|tmt.?16|tmtpro", "TMTpro16"),
-                     (r"tmt.?11", "TMT11"), (r"tmt.?10", "TMT10"), (r"tmt.?6", "TMT6"),
-                     (r"itraq.?8", "iTRAQ8"), (r"itraq.?4|itraq", "iTRAQ4")):
-        if re.search(pat, s):
-            return lab
-    return None
-
-
-def stem(p):
-    return re.split(r"[\\/]", p)[-1].rsplit(".", 1)[0]
+def label_of(name, sub, nrep):
+    s = f"{name}/{sub}".lower()
+    if "itraq" in s:
+        k = re.search(r"itraq[_-]?(\d+)", s)
+        lab = {"4": "iTRAQ4", "8": "iTRAQ8"}.get(k.group(1) if k else "", None)
+        if lab is None and nrep in (4, 8):
+            lab = f"iTRAQ{nrep}"
+        return lab or "unknown"
+    if "tmt" in s:
+        if re.search(r"tmt[_-]?18|tmtpro[_-]?18", sub.lower()) or (re.search(r"tmt[_-]?18", name.lower()) and not re.search(r"tmt[_-]?16", sub.lower())):
+            return "TMTpro18"
+        if "tmtpro" in s or re.search(r"tmt[_-]?16", s):
+            return "TMTpro16"
+        if re.search(r"tmt[_-]?11", s):
+            return "TMT11"
+        if re.search(r"tmt[_-]?10", s):
+            return "TMT10"
+        return "TMT6"
+    return "unknown"
 
 
 def main():
     d, out = sys.argv[1], sys.argv[2]
-    rows = {}
+    rows, decided = [], {}
     for z in sorted(f for f in os.listdir(os.path.join(d, "raw")) if f.lower().endswith(".zip")):
         zf = zipfile.ZipFile(os.path.join(d, "raw", z))
-        for m in zf.namelist():
-            base = m.split("/")[-1]
-            if base.lower() == "mqpar.xml":
-                root = ET.fromstring(zf.read(m))
-                files = [e.text for e in root.iter("string") if e.text and e.text.lower().endswith(".raw")]
-                groups = [e.text for e in root.iter("paramGroupIndices") for e in e.iter("int")]
-                pg = list(root.iter("parameterGroup"))
-                labs = []
-                for g in pg:
-                    il = [e.text for e in g.iter("internalLabel") if e.text]
-                    labs.append(norm(" ".join(il)) if il else None)
-                for i, f in enumerate(files):
-                    gi = int(groups[i]) if i < len(groups) and groups[i] is not None else 0
-                    lab = labs[gi] if gi < len(labs) and labs[gi] else norm(z)
-                    rows[stem(f)] = (lab or "unknown", f"{z}!{m}")
-            elif base.lower() == "summary.txt":
-                for r in csv.DictReader(io.TextIOWrapper(zf.open(m), encoding="utf-8", errors="replace"), delimiter="\t"):
-                    rf = r.get("Raw file") or ""
-                    if rf and rf.lower() != "total" and rf not in rows:
-                        rows[rf] = (norm(z) or "unknown", f"{z}!{m} (label from the zip name)")
+        log = next((m for m in zf.namelist() if m.endswith("andromeda.log")), None)
+        name = sub = "?"
+        if log:
+            m = re.search(r"/datasets/([^/\s]+)/(?:([^/\s]+)/)?percolator/", zf.read(log).decode("utf8", "replace"))
+            if m:
+                name, sub = m.group(1), m.group(2) or ""
+        ms = next(m for m in zf.namelist() if m.endswith("msms.txt"))
+        r = csv.reader(io.TextIOWrapper(zf.open(ms), errors="replace"), delimiter="\t")
+        h = next(r)
+        rep = [int(x.group(1)) for c in h for x in [re.match(r"Reporter intensity (?:corrected )?(\d+)$", c)] if x]
+        nrep = max(rep) if rep else 0
+        ir = h.index("Raw file")
+        runs = sorted({row[ir] for row in r})
+        lab = label_of(name, sub, nrep)
+        if nrep and lab.startswith("iTRAQ") and int(lab[5:]) != nrep:
+            lab = "unknown"   # folder name and reporter channels disagree
+        src = f"{z}: {name}/{sub}; reporter channels {nrep or 'n/a'}"
+        acc = re.search(r"PXD\d+", z).group(0)
+        if lab == "unknown" and acc in decided:   # zip without logs: same source accession as a decided zip
+            lab = decided[acc]; src += f"; no andromeda.log, label of the other {acc} zip"
+        elif lab != "unknown":
+            decided[acc] = lab
+        for run in runs:
+            rows.append((run, lab, src))
+        print(f"{z}: {name}/{sub}, reporter channels {nrep}, {len(runs)} runs -> {lab}")
     with open(out, "w") as f:
-        f.write("run\tlabel\tsource\n# PXD031575 truth from the deposited MaxQuant search zips (tools/truth_labels_031575.py)\n")
-        for k in sorted(rows):
-            f.write(f"{k}\t{rows[k][0]}\t{rows[k][1]}\n")
-    print(f"{len(rows)} runs -> {out}")
+        f.write("# PXD031575 per-run label truth, built by tools/truth_labels_031575.py from the deposited zips\n")
+        f.write("run\tlabel\tsource\n")
+        for row in rows:
+            f.write("\t".join(row) + "\n")
+    print(collections.Counter(r[1] for r in rows))
 
 
 if __name__ == "__main__":

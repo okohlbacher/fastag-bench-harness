@@ -1,0 +1,7 @@
+accession: PXD079824
+title: PREREG-silac-v2 held-out (silac, timstof)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: timstof
+fetch: ['^20251023_FeNTa_3_DDA_CW_i01_Slot2\-12_1_7762\.d\.zip$', '^20260203_SN_TiO2_3_DDA_CW_i01_Slot2\-19_1_7785\.d\.zip$', '^20260203_TiO2_INC2_3_DDA_CW_i01_Slot2\-10_1_7756\.d\.zip$', '^20260210_2_SN_0_04L_0_4H_DDA_CW_i01_Slot2\-20_1_7819\.d\.zip$', '^20260210_5_SN_5L_0_4H_DDA_CW_i01_Slot2\-22_1_7825\.d\.zip$', '^20260210_8_SN_0_4L_5H_DDA_CW_i01_Slot2\-24_1_7813\.d\.zip$', '^FragPipe_Proteome\.zip$', '^MaxQuant_PM\.zip$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

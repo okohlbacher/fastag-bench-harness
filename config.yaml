@@ -23,6 +23,7 @@ backends:
   node-data:  {type: ssh, hosts: {data: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   node-n05:   {type: ssh, hosts: {ibminode05: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   node-n06:   {type: ssh, hosts: {ibminode06: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  node-kim:   {type: ssh, hosts: {kim: 4}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # PREREG-silac-v2 held-out run (2026-11-26)
 
   sciex:                      # Sage BoneDB searches peak at ~400 GB resident: one per node with >= 800 GB available
     # (the SIGABRTs of 2026-11-26 were Rust worker-stack overflows, fixed by tools.sage.env, not memory)

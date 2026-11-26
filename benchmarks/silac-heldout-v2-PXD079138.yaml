@@ -1,0 +1,6 @@
+# PREREG-silac-v2 held-out run of PXD079138 (timstof): frozen binary silac-v2-e1557be6, frozen command, run once.
+dataset: PXD079138
+inputs: {list: inputs/silac-heldout-v2-PXD079138.tsv, column: file, role: run}
+fastag: ['silac-v2-e1557be6']
+params:
+  heldout: ['-in', '{input}', '-out', '{out}/tags.tsv', '-label_out', '{out}/label.tsv', '-label_format', '2', '-digest_out', '{out}/digest.tsv', '-qc_out', '{out}/qc.tsv', '-threads', '{threads}', '-no_progress']

@@ -1,0 +1,7 @@
+accession: PXD086085
+title: PREREG-silac-v2 held-out (label-free, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_E14_proteinAG_E14_IgG_1\.raw$', '^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_E14_proteinAG_E14_IgG_3\.raw$', '^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_E14_proteinAG_E14_KLF5_2\.raw$', '^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_TSC_proteinAG_TSC_IgG_2\.raw$', '^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_TSC_proteinAG_TSC_KLF5_1\.raw$', '^20210121_EC_SA_ZXF_GLM_huangyinghua_QBM_TSC_proteinAG_TSC_KLF5_3\.raw$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

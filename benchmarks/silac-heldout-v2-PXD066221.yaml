@@ -1,0 +1,6 @@
+# PREREG-silac-v2 held-out run of PXD066221 (orbitrap): frozen binary silac-v2-e1557be6, frozen command, run once.
+dataset: PXD066221
+inputs: {list: inputs/silac-heldout-v2-PXD066221.tsv, column: file, role: run-mzml}
+fastag: ['silac-v2-e1557be6']
+params:
+  heldout: ['-in', '{input}', '-out', '{out}/tags.tsv', '-label_out', '{out}/label.tsv', '-label_format', '2', '-digest_out', '{out}/digest.tsv', '-qc_out', '{out}/qc.tsv', '-threads', '{threads}', '-no_progress']

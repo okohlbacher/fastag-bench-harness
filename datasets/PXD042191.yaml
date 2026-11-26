@@ -1,0 +1,7 @@
+accession: PXD042191
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^PHAXRNASE_201103_1_HFX201112_C_SRP72_01\.raw$', '^PHAXRNASE_201103_1_HFX201112_C_SRP72_02\.raw$', '^PHAXRNASE_201103_1_HFX201112_C_SRP72_03\.raw$', '^PHAXRNASE_201103_1_HFX201112_C_SRP72_06\.raw$', '^PHAXRNASE_201103_1_HFX201112_C_SRP72_07\.raw$', '^PHAXRNASE_201103_1_HFX201118_C_SRP72_05\.raw$', '^search\.tar$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

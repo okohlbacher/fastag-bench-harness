@@ -1,0 +1,7 @@
+accession: PXD065282
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^20200910_FS1_KA_A673_CDS_R1_F1\.raw$', '^20200910_FS1_KA_A673_Con_R3_F4\.raw$', '^20201105_FS1_KA_SKNMC_CDS_R2_F7\.raw$', '^20201105_FS1_KA_SKNMC_UTR_R2_F2\.raw$', '^20210715_FS1_KA_TC71_Con_R3_F1\.raw$', '^20210906_FS1_KA_TC71_UTR_R3_F8\.raw$', '^MaxQuant_Output_DDA_inVitro_Cells\.zip$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

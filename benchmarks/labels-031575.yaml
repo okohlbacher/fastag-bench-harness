@@ -1,9 +1,9 @@
 # Label/kit detection on PXD031575 (iTRAQ4, iTRAQ8, TMTpro16/18 composite, rescored with Prosit).
-# Truth: inputs/labels-truth-PXD031575.tsv, built once the files are mirrored with
-#   python3 -I code/tools/truth_labels_031575.py /ceph/ibmi/abi/data/PXD/PXD031575 code/benchmarks/inputs/labels-truth-PXD031575.tsv
-# (copy the result back into the repository). As of 2026-11-26 the data set is not mirrored yet (fetch queue).
+# Truth: inputs/labels-truth-PXD031575.tsv (514 runs: iTRAQ4 153, iTRAQ8 267, TMTpro16 72, TMTpro18 24), built
+# 2026-11-26 from the deposited zips by tools/truth_labels_031575.py (runs = msms.txt "Raw file"; label = the
+# depositors' source folder in andromeda.log, checked against MaxQuant's reporter channel count).
 dataset: PXD031575
-inputs: {match: '\.raw$', role: run, spread: 20}
+inputs: {match: '\.raw$', role: run}            # all 514 runs
 fastag: ['1.16.2']
 params:
   labels: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -qc_out, '{out}/qc.tsv',

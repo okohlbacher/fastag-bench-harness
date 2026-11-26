@@ -1,0 +1,7 @@
+accession: PXD061306
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^BM_241129_1114_Lumos_01\.raw$', '^BM_241129_1114_Lumos_04\.raw$', '^BM_241129_1114_Lumos_06\.raw$', '^BM_241129_1114_Lumos_09\.raw$', '^BM_241129_1114_Lumos_11\.raw$', '^BM_241129_1114_Lumos_14\.raw$', '^evidence\.txt$', '^mqpar\.xml$', '^parameters\.txt$', '^summary\.txt$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'

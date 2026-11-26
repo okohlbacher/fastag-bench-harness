@@ -1,0 +1,7 @@
+accession: PXD065290
+title: PREREG-silac-v2 held-out (silac, orbitrap)
+use_case: held-out test of -label_format 2 (output/silac-067551/PREREG-silac-v2.md); frozen run list
+instrument: orbitrap
+fetch: ['^ARI\-sperm\.raw$', '^SILAC\-SFP\-CCE20200904\-rep1\-hfx2\.raw$', '^SILAC\-SFP\-CCE20200904\-rep2\-hfx2\.raw$', '^SILAC\-SFP\-CCE20200905\-rep4\-hfx1\.raw$', '^SILAC\-SFP\-CCE20200905\-rep5\-hfx1\.raw$', '^SILAC\-SFP\-CCE20200905\-rep6\-hfx2\.raw$', '^Sperm\-ARI\-evidence\.txt$', '^Sperm\-ARI\-parameters\.txt$', '^Sperm\-MOV\-evidence\.txt$', '^Sperm\-MOV\-parameters\.txt$', '^quant_evidence\.txt$', '^quant_parameters\.txt$']
+roles: [['\.d\.zip$', run], ['\.raw$', run], ['.', truth]]
+runs: '\.(raw|d\.zip)$'
