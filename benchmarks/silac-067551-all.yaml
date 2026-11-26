@@ -1,0 +1,9 @@
+# silac-067551 on all 24 runs (slice `match` removed), tags.tsv kept and -digest_out added for the
+# investigation of the Arg10 / K/R share behaviour (output/silac-067551/REPORT.md, 2026-11-26).
+dataset: PXD067551
+inputs: {role: run}
+fastag: ['1.16.2']
+params:
+  labels: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -digest_out, '{out}/digest.tsv',
+           -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+evaluate: {evaluator: silac, min_heavy_entries: 20}

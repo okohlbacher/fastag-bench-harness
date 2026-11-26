@@ -8,9 +8,14 @@ fetch: ['SUBSET.*\.(wiff|wiff\.scan|wiff2|timeseries\.data|mgf|mzid|csv)$', 'sdr
 roles: [['\.(wiff|wiff\.scan)$', run], ['\.mgf$', run-alt], ['\.(mzid|csv)$', truth], ['.', metadata]]
 runs: 'SUBSET.*\.wiff$'
 external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD079630/msconvert-3.0.26175
+    glob: '*.mzML'
+    name_prefix: 'msconvert/'
+    role: run-msconvert
+    provenance: 'ProteoWizard msconvert 3.0.26175.31fd1ca 64-bit on flash (Windows), options --mzML --ignoreUnknownInstrumentError --filter "peakPicking vendor msLevel=1-", from the mirrored wiff + wiff.scan (PRIDE MD5 checked before conversion), 2026-11-26; per-run logs in msconvert-3.0.26175/logs'
   - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
     glob: '*.mzML'
-    role: run
+    role: run-drive
     provenance: 'SCIEX MS Data Converter mzML from Dave Tabb''s Google Drive share (2026-11-19); FASTag >= 1.15.3 reads it directly (1.15.2 needed an OpenMS FileConverter mzML->mzML rewrite)'
   - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
     glob: '*.fasta'

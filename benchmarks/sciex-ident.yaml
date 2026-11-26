@@ -1,18 +1,29 @@
-# PXD079630 (SCIEX ZenoTOF 7600, bone/ivory): features-1.16/item6-sciex identifiability. FASTag census + score on
-# the Drive SCIEX MS Data Converter mzML; truth = Sage closed search (settings of run.sh / SageAdapter, taken
-# verbatim from its effective results.json) on the FileConverter rewrite of the same run, joined spectrum by
-# spectrum with census_ident.py labels; deposited Mascot mzid as a cross-check when it is in the mirror.
-# Difference to item6: per-run Sage FDR (run.sh "closed"), not the joint 48-run search (joint.sh).
+# PXD079630 (SCIEX ZenoTOF 7600, bone/ivory): features-1.16/item6-sciex identifiability, all 55 runs.
+# Input set: ProteoWizard msconvert 3.0.26175 mzML (vendor peak picking) of the mirrored wiff/wiff.scan,
+# converted on flash 2026-11-26. Truth: per-run Sage closed search (BoneDB target/decoy, settings of item6
+# run.sh/SageAdapter as a native Sage JSON) on the same msconvert mzML; deposited Mascot mzid as cross-check.
+# Second arm: FASTag on the Drive SCIEX MS Data Converter mzML (48 complete runs), scored against the same
+# Sage truth (identical native ids), so the two converters can be compared run by run.
+# Memory: one Sage BoneDB search peaks at ~400 GB; run with backend sciex (one Sage slot per 1 TB free).
 dataset: PXD079630
 fastag: ['1.16.2']
 arms:
-  - name: census
-    inputs: {match: '^250226_Sterre_P(2020|4675)__.*\.mzML$', role: run}    # slice: 2 runs; drop `match` group for all 48
+  - name: census-msconvert
+    inputs: {match: '^msconvert/', role: run-msconvert}
     args: [-in, '{input}', -out, '{out}/tags.tsv', -census, -census_score, -census_sorted_out, '{out}/sorted.tsv',
            -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
     post: {drop: [tags.tsv]}
-  - name: sage-closed
+  - name: sage-msconvert
     tool: sage
-    inputs: {same_runs_as: census, role: run-mzml}
+    inputs: {same_runs_as: census-msconvert, role: run-msconvert}
     args: ['{harness:benchmarks/inputs/sage-sciex-closed.json}', -f, '{ref:bonedb_td.fasta}', -o, '{out}', '{input}']
-evaluate: {evaluator: sciex}
+  - name: census-drive
+    inputs: {match: '\.mzML$', role: run-drive}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -census, -census_score, -census_sorted_out, '{out}/sorted.tsv',
+           -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+    post: {drop: [tags.tsv]}
+evaluate:
+  evaluator: sciex
+  pairs:
+    - {name: msconvert, census: census-msconvert, sage: sage-msconvert}
+    - {name: drive, census: census-drive, sage: sage-msconvert}

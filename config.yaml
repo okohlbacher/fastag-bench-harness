@@ -23,6 +23,9 @@ backends:
   node-n05:   {type: ssh, hosts: {ibminode05: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   node-n06:   {type: ssh, hosts: {ibminode06: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  sciex:                      # Sage BoneDB searches peak at ~400 GB: about one slot per 1 TB free
+    {type: ssh, hosts: {spock: 2, data: 2, ibminode06: 1}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2
