@@ -2,7 +2,7 @@
 # Crash test of the local backend (run on an IBMI node, under waitcheck.sh run):
 #  species-pilot: SIGKILL every worker while FASTag runs -> no task folder, no .part; rerun sweeps scratch, completes.
 #  qc-561:        SIGTERM one worker while FASTag runs   -> handler removes scratch and .part; rerun completes.
-# Each benchmark then runs a third time, which must skip every task.
+# Arguments: BENCH:SIGNAL ... (default species-pilot:KILL qc-561:TERM). Each benchmark then runs a third time, which must skip every task.
 set -u
 C=/ceph/ibmi/abi/oliver/fastag-bench/code; T=/ceph/ibmi/abi/oliver/fastag-bench/tasks-local
 S=/scratch/$USER/fastag-bench-tmp; cd $C
@@ -11,7 +11,8 @@ victim() {  # wait (<= 120 s) for a FASTag of this run; print "<worker pid> <tas
     l=$(pgrep -af "FASTag/FASTag(\.bin)? -in $S/" | head -1)
     if [ -n "$l" ]; then
       p=${l%% *}; id=$(echo "$l" | sed -E "s|.*$S/([0-9a-f]+)\..*|\1|")
-      echo "$(ps -o ppid= -p $p | tr -d ' ') $id $p"; return
+      pp=$(ps -o ppid= -p $p | tr -d ' ')
+      [ -n "$pp" ] && { echo "$pp $id $p"; return; }
     fi
     sleep 0.2
   done
@@ -23,8 +24,8 @@ check() {
   echo "  scratch leftovers of $1: $(ls -d $S/$1.* 2>/dev/null | wc -l)"
   echo "  FASTag processes still running for $1: $(pgrep -fc "$S/$1\.")"
 }
-for b in species-pilot qc-561; do
-  case $b in species-pilot) SIG=KILL ;; qc-561) SIG=TERM ;; esac
+for spec in ${@:-species-pilot:KILL qc-561:TERM}; do
+  b=${spec%%:*}; SIG=${spec##*:}
   echo "== $b: start a local run, SIG$SIG mid-task ($(date +%T))"
   python3 -I bench.py status $b --backend local
   python3 -I bench.py run $b --backend local > /tmp/killtest-$USER-$b.log 2>&1 &

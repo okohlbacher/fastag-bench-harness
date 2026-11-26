@@ -91,3 +91,17 @@ bench.py run qc-561 --backend ibmi [--wait]  # start workers (ssh: under waitche
 bench.py status qc-561 --backend ibmi [-v]
 bench.py evaluate qc-561 --backend ibmi [--partial]
 ```
+
+## Evaluation coverage (2026-11-26)
+
+| Data set | Use case | Evaluator here | Earlier script to wrap next | Missing |
+|---|---|---|---|---|
+| PXD046053 | Species workflow | `species` (wraps pxd046053-species/scripts/collect.py) | evaluate.py (custom index, needs the fgt index files) | - |
+| PXD000561, PXD000865 | run QC | `qc` (wraps features-1.16/qc-full/collect.py) | - | tag yield vs PSMs per RAW: Dave Tabb's pepXMLs have not arrived |
+| PXD001945 (+ PXD000865 ITMS) | low-res tagging | - | lowres-benchmark/scripts/score_lowres_defaults.py, harness_score.py | the Sage 0.14.7 truth search is not a harness task yet |
+| PXD045734 | blind mod search | - | features-1.16/item1-dev/compare_open.py (MSFragger open search) | MSFragger truth as a task |
+| PXD040281 | FFPE dda-PASEF | - | features-1.16/item3-bruker/scripts/ffpe_*.py | Bulk.zip members must be unpacked (or read per member) first |
+| PXD079630 | SCIEX | - | features-1.16/item6-sciex/scripts/analyze.py (deposited mzid/Mascot) | - |
+| PXD069532 | Agilent Q-TOF | - | features-1.16/item5-broccoli/scripts/05_analyze.py | - |
+| PXD045390 | metaproteomics DB reduction | - | features-1.16/item7-metaproteomics/scripts/score_heldout.py, score_reduced.py | Sage reference searches as tasks |
+| PXD031575, PXD000001, PXD067551 | label detection | - | label-discovery/eval/scripts/analyse.py, cls.py | PXD067551 (SILAC timsTOF) has no earlier evaluation; PXD031575 truth = deposited search zips, no script |
