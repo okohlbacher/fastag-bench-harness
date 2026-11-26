@@ -1,0 +1,13 @@
+PXD000001: needed     9 files, missing     5, adds      0.27 GB
+PXD000561: needed  2300 files, missing     0, adds      0.00 GB
+PXD000865: needed  1351 files, missing     0, adds      0.00 GB
+PXD001945: needed    64 files, missing    32, adds      0.55 GB
+PXD031575: needed   523 files, missing   523, adds    288.75 GB
+PXD040281: needed     5 files, missing     2, adds    234.63 GB
+PXD045390: needed   126 files, missing     0, adds      0.00 GB
+PXD045734: needed   220 files, missing     3, adds      1.02 GB
+PXD046053: needed   207 files, missing   195, adds    183.01 GB
+PXD067551: needed    48 files, missing    48, adds     21.27 GB
+PXD069532: needed    25 files, missing    24, adds      1.17 GB
+PXD079630: needed   372 files, missing   369, adds     41.33 GB
+TOTAL adds 771.99 GB
