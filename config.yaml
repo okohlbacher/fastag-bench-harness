@@ -8,6 +8,7 @@ tools:                        # non-FASTag task tools (arms with `tool:`); a bac
   sage:
     path: /ceph/ibmi/abi/oliver/opt/sage-0.14.7/sage-v0.14.7-x86_64-unknown-linux-gnu/sage
     version: 0.14.7           # directory name; the binary prints 0.14.6 (recorded in record.json)
+    env: {RUST_MIN_STACK: 268435456}   # the BoneDB search died with "thread has overflowed its stack" (SIGABRT) on 16 of ~45 runs
 
 backends:
   ibmi:                       # IBMI interactive nodes over ssh; each slot is one worker under waitcheck.sh run
@@ -23,9 +24,9 @@ backends:
   node-n05:   {type: ssh, hosts: {ibminode05: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   node-n06:   {type: ssh, hosts: {ibminode06: 2}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
-  sciex:                      # Sage BoneDB searches peak at ~400 GB resident but abort (SIGABRT) unless ~1 TB is
-    # available: 2 per node on spock/data and 1 on ibminode06 (805 GB free) failed 3 of 5; one per >= 900 GB node
-    {type: ssh, hosts: {spock: 1, data: 1, ibminode05: 1}, threads: 32, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sciex:                      # Sage BoneDB searches peak at ~400 GB resident: one per node with >= 800 GB available
+    # (the SIGABRTs of 2026-11-26 were Rust worker-stack overflows, fixed by tools.sage.env, not memory)
+    {type: ssh, hosts: {spock: 1, data: 1, ibminode05: 1, ibminode06: 1}, threads: 32, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local

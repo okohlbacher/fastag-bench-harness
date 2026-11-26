@@ -268,6 +268,14 @@ class Abort(Exception):
     pass
 
 
+def tool_env(b, t):
+    """Extra environment of a non-FASTag tool (config tools.<name>.env), e.g. RUST_MIN_STACK for Sage."""
+    if t.get("tool", "fastag") == "fastag":
+        return {}
+    c = dict(b["cfg"]["tools"][t["tool"]]); c.update(b.get("tools", {}).get(t["tool"], {}))
+    return {k: str(v) for k, v in c.get("env", {}).items()}
+
+
 def tool_exe(b, t):
     """[argv prefix], version text. FASTag from the release; other tools from config `tools:` (per backend
     `tools:` overrides), e.g. sage: {path: ..., version: 0.14.7}; `prefix` for interpreters (java -jar)."""
@@ -419,7 +427,7 @@ def run_task(b, t, log=print):
         t1 = time.time()
         with open(os.path.join(od, "fastag.log" if t.get("tool", "fastag") == "fastag" else "tool.log"), "w") as lf:
             p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, preexec_fn=_die_with_parent,
-                                 env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp))
+                                 env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp, **tool_env(b, t)))
             child["p"] = p
             _, status, ru = os.wait4(p.pid, 0)
             p.returncode = os.waitstatus_to_exitcode(status)
@@ -427,7 +435,7 @@ def run_task(b, t, log=print):
         rec = dict(id=t["id"], dataset=t["dataset"], input=t["input"], checksum=t["checksum"], size=t["size"],
                    tool=t.get("tool", "fastag"), fastag=t["fastag"], fastag_version=version,
                    refs=[{k: r.get(k) for k in ("token", "checksum")} for r in t.get("refs", [])], dep=t.get("dep"),
-                   staged_via=t.get("via", "copy"), params_name=t["params_name"], params=t["params"],
+                   staged_via=t.get("via", "copy"), tool_env=tool_env(b, t), params_name=t["params_name"], params=t["params"],
                    command=cmd, exit_code=p.returncode, wall_s=round(wall, 2), stage_s=round(stage_s, 2),
                    peak_rss_kb=ru.ru_maxrss, user_s=round(ru.ru_utime, 2), sys_s=round(ru.ru_stime, 2),
                    host=host, backend=b["name"], threads=b["threads"],
