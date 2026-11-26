@@ -1,0 +1,7 @@
+accession: PXD000561
+title: Draft map of the human proteome (Kim et al.)
+use_case: run QC, tag yield, census score fitting
+instrument: Thermo LTQ Orbitrap Velos / Elite
+fetch: ['\.raw$', '\.xml$', 'sdrf', '\.xls$']
+roles: [['\.raw$', run], ['\.xml$', truth], ['.', metadata]]
+runs: '\.raw$'

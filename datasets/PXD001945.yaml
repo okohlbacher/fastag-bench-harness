@@ -1,0 +1,8 @@
+accession: PXD001945
+title: CPTAC colon cancer (VU), ion-trap CID; the 30 fractions of 2 patients used by lowres-benchmark
+use_case: low-resolution tagging (lowres-benchmark; truth = own Sage search, deposited MS-GF+ mzid as a second)
+instrument: Thermo LTQ Orbitrap Velos (ITMS MS2)
+subset: '^(TCGA-A6-3807-01A-22_W_VU_2012(1019|1020)_A0218_4I_R|TCGA-AA-3518-01A-11_W_VU_2012(0915|0916)_A0218_3F_R)_FR'
+fetch: ['SUBSET.*\.raw$', 'SUBSET.*\.mzid\.gz$', 'sdrf', '\.xlsx$']
+roles: [['\.raw$', run], ['mzid', truth], ['.', metadata]]
+runs: 'SUBSET.*\.raw$'

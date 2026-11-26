@@ -1,0 +1,7 @@
+accession: PXD000865
+title: ProteomeTools / high-throughput Thermo (1,363 RAW)
+use_case: run QC, low-res ion-trap runs (lowres-benchmark)
+instrument: Thermo
+fetch: ['\.raw$', '\.zip$', '\.txt$']
+roles: [['\.raw$', run], ['\.zip$', truth], ['.', metadata]]
+runs: '\.raw$'

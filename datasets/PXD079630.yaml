@@ -1,0 +1,18 @@
+accession: PXD079630
+title: SCIEX ZenoTOF 7600, bone/ivory (Dave Tabb); the 55 runs of the Drive share, 48 with complete mzML
+use_case: SCIEX reader, palaeoproteomics identifiability (item6-sciex)
+instrument: SCIEX ZenoTOF 7600
+# match the runs of the Drive share (mzML names <base>__<base>_N.mzML)
+subset: '^(250226_Sterre_P(2020|4675|566)|250403_|250407_P2089|250408_|250514_Loxodonta|250704_(ED|MK))'
+fetch: ['SUBSET.*\.(wiff|wiff\.scan|wiff2|timeseries\.data|mgf|mzid|csv)$', 'sdrf']
+roles: [['\.(wiff|wiff\.scan)$', run], ['\.mgf$', run-alt], ['\.(mzid|csv)$', truth], ['.', metadata]]
+runs: 'SUBSET.*\.wiff$'
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
+    glob: '*.mzML'
+    role: run
+    provenance: SCIEX MS Data Converter mzML from Dave Tabb's Google Drive share (2026-11-19); FASTag >= 1.15.3 reads it directly (1.15.2 needed an OpenMS FileConverter mzML->mzML rewrite)
+  - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
+    glob: '*.fasta'
+    role: truth
+    provenance: BoneDB search database from the Drive share

@@ -1,0 +1,9 @@
+# Species workflow (as the GUI sends it) on the 12 PXD046053 pilot files (pxd046053-species, stock mode).
+dataset: PXD046053
+inputs: {list: inputs/pxd046053-pilot.tsv, column: file}
+fastag: ['1.16.1']
+params:
+  stock: [-in, '{input}', -out, '{out}/tags.tsv', -species, -species_out, '{out}/species.tsv',
+          -extension, '2', -species_rank, genus, -threads, '{threads}', -no_progress]
+post: {count_tags: tags.tsv, drop: [tags.tsv]}
+evaluate: {evaluator: species, selection: inputs/pxd046053-pilot.tsv}

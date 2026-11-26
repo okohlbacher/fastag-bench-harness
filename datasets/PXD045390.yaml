@@ -1,0 +1,7 @@
+accession: PXD045390
+title: Metaproteomics defined mixes, Orbitrap Exploris 480
+use_case: database reduction / species (item7-metaproteomics; truth = own Sage reference search)
+instrument: Thermo Orbitrap Exploris 480
+fetch: ['\.raw$', '\.fasta$', '\.txt$']
+roles: [['\.raw$', run], ['\.fasta$', truth], ['.', metadata]]
+runs: '\.raw$'

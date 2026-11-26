@@ -1,0 +1,7 @@
+accession: PXD031575
+title: Isobaric-label composite, 514 RAW
+use_case: isobaric label detection (label-discovery)
+instrument: Thermo
+fetch: ['.']
+roles: [['\.raw$', run], ['\.zip$', truth], ['.', metadata]]
+runs: '\.raw$'

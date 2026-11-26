@@ -1,0 +1,7 @@
+accession: PXD045734
+title: Ageing human skin (blind modification search)
+use_case: blind mod search (Dha / open-search shifts, item1)
+instrument: Thermo Orbitrap
+fetch: ['\.raw$', '\.txt$', '\.fasta$', 'sdrf']
+roles: [['\.raw$', run], ['(?i)peptides|evidence|msms|psm|\.txt$', truth], ['.', metadata]]
+runs: '\.raw$'

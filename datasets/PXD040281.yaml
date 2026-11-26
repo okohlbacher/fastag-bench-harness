@@ -1,0 +1,8 @@
+accession: PXD040281
+title: FFPE timsTOF dda-PASEF (Bulk.zip, 30 runs; the 8 diaPASEF runs in DVP.zip are skipped)
+use_case: Bruker .d reader, FFPE modifications (item3-bruker)
+instrument: Bruker timsTOF Pro (dda-PASEF)
+fetch: ['^Bulk\.zip$', '^Bulk_MaxQuant_.*\.txt$', 'sdrf', '\.csv$']
+roles: [['^Bulk\.zip$', run], ['MaxQuant', truth], ['.', metadata]]
+runs: '\.d$'          # members of Bulk.zip, unpacked to /ceph/ibmi/abi/oliver/fastag-bench/derived/PXD040281
+unpack: {archive: Bulk.zip, to: derived/PXD040281/bulk}

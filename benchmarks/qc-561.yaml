@@ -1,0 +1,8 @@
+# Run QC (-qc_out) on the 20 smallest PXD000561 runs (qc-full showcase, reduced).
+dataset: PXD000561
+inputs: {match: '\.raw$', role: run, order: size, limit: 20}
+fastag: ['1.16.1']
+params:
+  default: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: qc}

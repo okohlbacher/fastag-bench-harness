@@ -1,0 +1,32 @@
+# bench configuration. Backends are data: add a host, a node or a cluster here, not in code.
+root: /ceph/ibmi/abi/oliver/fastag-bench          # code/, plans/, fastag/<ver>/, tasks/, results/
+data: /ceph/ibmi/abi/data/PXD                     # PXD mirror (<ACC>/raw/<file>)
+manifests: /ceph/ibmi/abi/oliver/fastag-bench/manifests
+default_backend: ibmi
+
+backends:
+  ibmi:                       # IBMI interactive nodes over ssh; each slot is one worker under waitcheck.sh run
+    type: ssh
+    hosts: {kim: 3, spock: 3}
+    threads: 16
+    scratch: /scratch/{user}/fastag-bench-tmp     # node-local staging; leftovers of dead workers are swept
+    launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh
+
+  local:                      # this machine only (smoke tests); separate tasks root so results can be compared
+    type: local
+    slots: 2
+    threads: 16
+    tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-local
+
+  binac2:                     # BinAC2 Slurm: one array element per task; inputs staged with `pxd stage --to binac2j:`
+    type: slurm
+    login: binac2j
+    root: /pfs/10/work/tu_iisko01-fastag-bench    # ws_allocate fastag-bench 30 (check with ws_find fastag-bench)
+    data: /pfs/10/work/tu_iisko01-fastag-bench/data/PXD
+    partition: compute
+    cpus_per_task: 32         # logical CPUs (hyperthreading): 16 physical cores
+    threads: 16               # FASTag -threads = cpus_per_task / 2
+    mem: 64G
+    time: '04:00:00'
+    max_parallel: 40
+    setup: 'module purge'

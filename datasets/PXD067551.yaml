@@ -1,0 +1,7 @@
+accession: PXD067551
+title: SILAC, timsTOF Pro 2
+use_case: SILAC label detection on Bruker .d
+instrument: Bruker timsTOF Pro 2
+fetch: ['.']
+roles: [['\.d\.zip$', run], ['\.tsv$', truth], ['.', metadata]]
+runs: '\.d\.zip$'

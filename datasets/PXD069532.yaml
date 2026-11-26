@@ -1,0 +1,12 @@
+accession: PXD069532
+title: Agilent 6550 Q-TOF, broccoli seedlings, 12 runs
+use_case: Agilent Q-TOF, 1+ precursors, species/census (item5-broccoli)
+instrument: Agilent 6550 iFunnel Q-TOF
+fetch: ['.']
+roles: [['\.d\.rar$', raw-vendor], ['\.mgf$', run-alt], ['\.xlsx$', truth], ['.', metadata]]
+runs: '\.mgf$'
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD069532
+    glob: '*.mzML'
+    role: run
+    provenance: MassHunter -> ProteoWizard msconvert mzML (centroided) from Dave Tabb's Google Drive share (2026-11-19); 2025056(12+k).mzML = PRIDE Sample_k

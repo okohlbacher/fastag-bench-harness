@@ -1,0 +1,7 @@
+accession: PXD000001
+title: TMT reference (Erwinia spike-in)
+use_case: TMT label detection smoke test
+instrument: Thermo LTQ Orbitrap Velos
+fetch: ['.']
+roles: [['\.raw$', run], ['\.(mzxml|mgf\.gz)$', run-alt], ['(?i)\.dat$|result|\.gz$', truth], ['.', metadata]]
+runs: '\.raw$'

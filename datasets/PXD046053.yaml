@@ -1,0 +1,7 @@
+accession: PXD046053
+title: Vaginal swabs (BV metaproteomics), 202 RAW
+use_case: Species workflow (pxd046053-species)
+instrument: Thermo
+fetch: ['.']
+roles: [['\.raw$', run], ['(?i)proteinGroups|peptides|evidence|\.txt$', truth], ['.', metadata]]
+runs: '\.raw$'

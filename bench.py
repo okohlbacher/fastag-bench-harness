@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""bench: stateless, distributed FASTag benchmarks.
+
+    bench.py [--config config.yaml] plan     BENCH [--backend B]
+    bench.py [--config config.yaml] run      BENCH [--backend B] [--wait]
+    bench.py [--config config.yaml] status   BENCH [--backend B]
+    bench.py [--config config.yaml] evaluate BENCH [--backend B]
+    bench.py [--config config.yaml] worker   PLAN  --backend B (--shard K --of N | --index I)
+
+A task is (data set, input file + its checksum, FASTag version, parameter set). Its output folder is
+<tasks>/<id>, id = sha256 of exactly these fields. A worker skips a task whose folder exists, builds the
+output on node-local scratch, and renames it into place only on success, with record.json. Nothing
+depends on a coordinator: `run` only writes a content-addressed plan and starts workers; workers take a
+static shard of the plan, so any number of reruns, crashes or concurrent runs converge on the same tree.
+"""
+import argparse, glob, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, time
+import urllib.request
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TASK_FORMAT = 1
+USER = os.environ.get("USER", "user")
+
+
+# ---------------------------------------------------------------- configuration
+
+def expand(v, **kw):
+    if isinstance(v, str):
+        return os.path.expanduser(v.format(user=USER, **kw))
+    return v
+
+
+def load_config(path):
+    cfg = yaml.safe_load(open(path))
+    cfg.setdefault("root", HERE)
+    return cfg
+
+
+def backend_cfg(cfg, name):
+    name = name or cfg.get("default_backend")
+    if name not in cfg["backends"]:
+        sys.exit(f"unknown backend {name!r}; configured: {', '.join(cfg['backends'])}")
+    b = dict(cfg["backends"][name]); b["name"] = name
+    root = expand(b.get("root", cfg["root"]))
+    b["root"] = root
+    for k, d in (("data", cfg.get("data", "/ceph/ibmi/abi/data/PXD")), ("tasks", root + "/tasks"),
+                 ("fastag_dir", root + "/fastag"), ("scratch", "/scratch/{user}/fastag-bench-tmp"),
+                 ("results", root + "/results"), ("code", root + "/code")):
+        b[k] = expand(b.get(k, d), root=root)
+    b.setdefault("threads", 8)
+    return b
+
+
+def load_benchmark(cfg, name):
+    p = name if name.endswith(".yaml") else os.path.join(HERE, "benchmarks", name + ".yaml")
+    bm = yaml.safe_load(open(p)); bm.setdefault("name", os.path.basename(p)[:-5])
+    return bm
+
+
+def load_manifest(cfg, acc):
+    """manifests/<ACC>.tsv: file size checksum role path (path relative to the mirror data set, or absolute)."""
+    p = os.path.join(expand(cfg.get("manifests", os.path.join(HERE, "manifests"))), acc + ".tsv")
+    rows = {}
+    with open(p) as f:
+        head = f.readline().rstrip("\n").split("\t")
+        for line in f:
+            r = dict(zip(head, line.rstrip("\n").split("\t")))
+            rows[r["file"]] = r
+    return rows
+
+
+# ---------------------------------------------------------------- planning
+
+def task_id(spec):
+    key = {k: spec[k] for k in ("dataset", "input", "checksum", "fastag", "params", "post")}
+    key["format"] = TASK_FORMAT
+    return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:20]
+
+
+def select_inputs(bm, man):
+    sel = bm["inputs"]
+    if "list" in sel:   # TSV with a header; column `column` (default: file)
+        p = os.path.join(HERE, "benchmarks", sel["list"])
+        with open(p) as f:
+            head = f.readline().rstrip("\n").split("\t"); c = head.index(sel.get("column", "file"))
+            names = [l.rstrip("\n").split("\t")[c] for l in f if l.strip()]
+    else:
+        rx = re.compile(sel.get("match", "."))
+        names = sorted(n for n, r in man.items() if rx.search(n) and r["role"] == sel.get("role", "run"))
+        if sel.get("order") == "size":
+            names.sort(key=lambda n: (int(man[n]["size"]), n))
+        if "limit" in sel:
+            names = names[: int(sel["limit"])]
+    missing = [n for n in names if n not in man or man[n].get("status") == "missing"]
+    if missing:
+        sys.exit(f"inputs not in the mirror/manifest: {missing[:5]} ... ({len(missing)})")
+    return names
+
+
+def make_plan(cfg, bm):
+    man = load_manifest(cfg, bm["dataset"])
+    tasks = []
+    for name in select_inputs(bm, man):
+        r = man[name]
+        for ver in bm["fastag"]:
+            for pname, args in bm["params"].items():
+                spec = dict(dataset=bm["dataset"], input=name, checksum=r["checksum"], size=int(r["size"]),
+                            path=r["path"], fastag=str(ver), params=args, params_name=pname,
+                            post=bm.get("post", {}))
+                spec["id"] = task_id(spec)
+                tasks.append(spec)
+    body = json.dumps({"benchmark": bm["name"], "tasks": tasks}, sort_keys=True, indent=1)
+    return tasks, body, hashlib.sha256(body.encode()).hexdigest()[:12]
+
+
+def write_plan(cfg, bm, local_root):
+    tasks, body, h = make_plan(cfg, bm)
+    d = os.path.join(local_root, "plans"); os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, f"{bm['name']}-{h}.json")
+    if not os.path.exists(p):
+        tmp = p + f".tmp{os.getpid()}"
+        open(tmp, "w").write(body); os.replace(tmp, p)
+    return tasks, p, h
+
+
+# ---------------------------------------------------------------- FASTag installs
+
+def fastag_install(b, ver):
+    """<fastag_dir>/<ver>/ from the GitHub release tarball, installed atomically (tmp + rename)."""
+    dest = os.path.join(b["fastag_dir"], ver)
+    exe = os.path.join(dest, "FASTag", "FASTag")
+    if os.path.exists(os.path.join(dest, "VERSION.txt")):
+        return exe, open(os.path.join(dest, "VERSION.txt")).read().strip()
+    os.makedirs(b["fastag_dir"], exist_ok=True)
+    host = socket.gethostname().split(".")[0]
+    sweep(b["fastag_dir"], host)
+    tmp = f"{dest}.tmp.{host}.{os.getpid()}"
+    os.makedirs(tmp)
+    url = f"https://github.com/okohlbacher/FASTag/releases/download/v{ver}/FASTag-{ver}-linux-x64.tar.gz"
+    tb = os.path.join(tmp, "release.tar.gz")
+    urllib.request.urlretrieve(url, tb)
+    sha = hashlib.sha256(open(tb, "rb").read()).hexdigest()
+    with tarfile.open(tb) as t:
+        t.extractall(tmp, filter="data") if hasattr(tarfile, "data_filter") else t.extractall(tmp)
+    os.unlink(tb)
+    v = subprocess.run([os.path.join(tmp, "FASTag", "FASTag"), "--version"], capture_output=True, text=True)
+    open(os.path.join(tmp, "VERSION.txt"), "w").write(
+        f"{(v.stdout + v.stderr).strip().splitlines()[0] if (v.stdout + v.stderr).strip() else ver}\n"
+        f"source {url}\nsha256 {sha}\n")
+    try:
+        os.rename(tmp, dest)
+    except OSError:   # another worker won the race
+        shutil.rmtree(tmp, ignore_errors=True)
+    return exe, open(os.path.join(dest, "VERSION.txt")).read().strip()
+
+
+# ---------------------------------------------------------------- one task
+
+def pid_alive(pid):
+    try:
+        os.kill(pid, 0); return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def sweep(d, host, prefix=""):
+    """Remove leftovers (<x>.<host>.<pid>) of dead workers on this host: scratch dirs and .part folders."""
+    for p in glob.glob(os.path.join(d, f"{prefix}*.{host}.*")):
+        try:
+            pid = int(p.rsplit(".", 1)[1])
+        except ValueError:
+            continue
+        if not pid_alive(pid):
+            shutil.rmtree(p, ignore_errors=True)
+
+
+def input_path(b, t):
+    return t["path"] if os.path.isabs(t["path"]) else os.path.join(b["data"], t["dataset"], t["path"])
+
+
+class Abort(Exception):
+    pass
+
+
+def run_task(b, t, log=print):
+    out = os.path.join(b["tasks"], t["id"])
+    if os.path.exists(out):
+        return "skip"
+    host = socket.gethostname().split(".")[0]
+    os.makedirs(b["tasks"], exist_ok=True)
+    scratch = expand(os.environ.get("BENCH_SCRATCH", b["scratch"]))
+    os.makedirs(scratch, exist_ok=True)
+    sweep(scratch, host); sweep(b["tasks"], host, ".part-")
+    tag = f"{host}.{os.getpid()}"
+    tmp = os.path.join(scratch, f"{t['id']}.{tag}")
+    part = os.path.join(b["tasks"], f".part-{t['id']}.{tag}")
+    child = {}
+
+    def on_signal(sig, _):
+        p = child.get("p")
+        if p and p.poll() is None:
+            os.killpg(p.pid, signal.SIGKILL)
+        raise Abort(sig)
+
+    old = {s: signal.signal(s, on_signal) for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
+    try:
+        exe, version = fastag_install(b, t["fastag"])
+        os.makedirs(os.path.join(tmp, "in")); od = os.path.join(tmp, "out"); os.makedirs(od)
+        src = input_path(b, t); dst = os.path.join(tmp, "in", os.path.basename(src))
+        t0 = time.time()
+        (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
+        stage_s = time.time() - t0
+        if os.path.isfile(dst) and os.path.getsize(dst) != t["size"]:
+            raise RuntimeError(f"staged size {os.path.getsize(dst)} != manifest {t['size']}")
+        sub = dict(input=dst, out=od, threads=str(b["threads"]))
+        cmd = [exe] + [a.format(**sub) for a in t["params"]]
+        t1 = time.time()
+        with open(os.path.join(od, "fastag.log"), "w") as lf:
+            p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True,
+                                 env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp))
+            child["p"] = p
+            _, status, ru = os.wait4(p.pid, 0)
+            p.returncode = os.waitstatus_to_exitcode(status)
+        wall = time.time() - t1
+        rec = dict(id=t["id"], dataset=t["dataset"], input=t["input"], checksum=t["checksum"], size=t["size"],
+                   fastag=t["fastag"], fastag_version=version, params_name=t["params_name"], params=t["params"],
+                   command=cmd, exit_code=p.returncode, wall_s=round(wall, 2), stage_s=round(stage_s, 2),
+                   peak_rss_kb=ru.ru_maxrss, user_s=round(ru.ru_utime, 2), sys_s=round(ru.ru_stime, 2),
+                   host=host, backend=b["name"], threads=b["threads"],
+                   started=time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(t1)))
+        if p.returncode != 0:
+            fd = os.path.join(b["tasks"], ".failed"); os.makedirs(fd, exist_ok=True)
+            json.dump(rec, open(os.path.join(fd, f"{t['id']}.{tag}.json"), "w"), indent=1)
+            return f"failed:{p.returncode}"
+        post(t.get("post", {}), od)
+        json.dump(rec, open(os.path.join(od, "record.json"), "w"), indent=1, sort_keys=True)
+        shutil.copytree(od, part)
+        try:
+            os.rename(part, out)
+        except OSError:
+            shutil.rmtree(part, ignore_errors=True)
+            return "skip"
+        return "ok"
+    except Abort:
+        shutil.rmtree(part, ignore_errors=True)
+        raise
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        for s, h in old.items():
+            signal.signal(s, h)
+
+
+def post(steps, od):
+    """Optional reductions of the raw outputs (benchmark key `post`)."""
+    if "count_tags" in steps:   # distinct spectrum ids (first column) and rows of a tag table
+        f = os.path.join(od, steps["count_tags"]); ids, rows = set(), 0
+        with open(f) as fh:
+            fh.readline()
+            for line in fh:
+                rows += 1; ids.add(line.split("\t", 1)[0])
+        json.dump({"tag_rows": rows, "tagged_spectra": len(ids)}, open(os.path.join(od, "tags.summary.json"), "w"))
+    for g in steps.get("drop", []):
+        for f in glob.glob(os.path.join(od, g)):
+            os.unlink(f)
+
+
+# ---------------------------------------------------------------- worker and backends
+
+def cmd_worker(cfg, a):
+    b = backend_cfg(cfg, a.backend)
+    tasks = json.load(open(a.plan))["tasks"]
+    if a.index is not None:
+        mine = [tasks[a.index]]
+    else:
+        mine = [t for i, t in enumerate(tasks) if i % a.of == a.shard]
+    n = {"ok": 0, "skip": 0, "failed": 0}
+    for t in mine:
+        try:
+            r = run_task(b, t)
+        except Abort as e:
+            print(f"ABORT signal {e}", flush=True); sys.exit(143)
+        n[r.split(":")[0]] += 1
+        print(f"{time.strftime('%H:%M:%S')} {t['id']} {t['input']} {t['params_name']} {r}", flush=True)
+    print(f"WORKER_END ok={n['ok']} skip={n['skip']} failed={n['failed']}", flush=True)
+    sys.exit(1 if n["failed"] else 0)
+
+
+def worker_cmd(cfg_path, b, plan, extra):
+    return (f"{b.get('python', 'python3')} -I {b['code']}/bench.py --config {cfg_path} worker {plan} "
+            f"--backend {b['name']} {extra}")
+
+
+def cmd_run(cfg, a):
+    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    t = b["type"]
+    if t == "slurm":
+        return run_slurm(cfg, a, b, bm)
+    tasks, plan, h = write_plan(cfg, bm, b["root"])
+    todo = [x for x in tasks if not os.path.exists(os.path.join(b["tasks"], x["id"]))]
+    print(f"plan {plan}: {len(tasks)} tasks, {len(tasks) - len(todo)} done, {len(todo)} to run")
+    if not todo:
+        return
+    cfgp = os.path.abspath(a.config)
+    if t == "local":
+        n = int(b.get("slots", 1))
+        procs = [subprocess.Popen(worker_cmd(cfgp, b, plan, f"--shard {k} --of {n}").split()) for k in range(n)]
+        sys.exit(max(p.wait() for p in procs))
+    if t == "ssh":
+        slots = [(h_, k) for h_, s in b["hosts"].items() for k in range(int(s))]
+        launcher = expand(b.get("launcher", "~/.claude/skills/waiter-healthcheck/waitcheck.sh"))
+        keys = []
+        for i, (host, k) in enumerate(slots):
+            key = f"bench-{bm['name']}-{h}-{host}-{k}"
+            wc = worker_cmd(cfgp, b, plan, f"--shard {i} --of {len(slots)}")
+            target = "-" if host == socket.gethostname().split(".")[0] else host
+            subprocess.run([launcher, "run", target, key, wc], check=True)
+            keys.append((host, key))
+        json.dump(keys, open(plan[:-5] + f".{b['name']}.workers.json", "w"))
+        print("workers:", " ".join(f"{h_}:{k}" for h_, k in keys))
+        if a.wait:
+            rc = 0
+            for host, key in keys:
+                target = "-" if host == socket.gethostname().split(".")[0] else host
+                rc |= subprocess.run([launcher, "block", target, key]).returncode
+            sys.exit(rc)
+        return
+    sys.exit(f"unknown backend type {t}")
+
+
+def run_slurm(cfg, a, b, bm):
+    """Plan locally, copy code + config + plan to the cluster root, submit one array element per task."""
+    tasks, body, h = make_plan(cfg, bm)
+    login = b["login"]; R = b["root"]
+    plan = f"{R}/plans/{bm['name']}-{h}.json"
+    loc = os.path.join(HERE, ".slurm", f"{bm['name']}-{h}"); os.makedirs(loc, exist_ok=True)
+    open(os.path.join(loc, "plan.json"), "w").write(body)
+    S = b.get("cpus_per_task", 16)
+    script = f"""#!/bin/bash
+#SBATCH --job-name=bench-{bm['name']}
+#SBATCH --partition={b.get('partition', 'compute')}
+#SBATCH --array=0-{len(tasks) - 1}%{b.get('max_parallel', 50)}
+#SBATCH --cpus-per-task={S}
+#SBATCH --mem={b.get('mem', '32G')}
+#SBATCH --time={b.get('time', '02:00:00')}
+#SBATCH --output={R}/logs/%x-%A_%a.out
+export BENCH_SCRATCH=$TMPDIR
+{b.get('setup', '')}
+exec {worker_cmd(R + '/code/config.yaml', b, plan, '--index $SLURM_ARRAY_TASK_ID')}
+"""
+    open(os.path.join(loc, "job.sbatch"), "w").write(script)
+    ssh = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=30", login]
+    subprocess.run(ssh + [f"mkdir -p {R}/code/benchmarks {R}/code/evaluators {R}/plans {R}/logs {R}/tasks"], check=True)
+    files = [os.path.join(HERE, "bench.py"), os.path.abspath(a.config)]
+    subprocess.run(["scp", "-q", "-o", "BatchMode=yes", files[0], f"{login}:{R}/code/bench.py"], check=True)
+    subprocess.run(["scp", "-q", "-o", "BatchMode=yes", files[1], f"{login}:{R}/code/config.yaml"], check=True)
+    subprocess.run(["scp", "-q", "-o", "BatchMode=yes", os.path.join(loc, "plan.json"), f"{login}:{plan}"], check=True)
+    subprocess.run(["scp", "-q", "-o", "BatchMode=yes", os.path.join(loc, "job.sbatch"), f"{login}:{R}/plans/{bm['name']}-{h}.sbatch"], check=True)
+    r = subprocess.run(ssh + [f"sbatch --parsable {R}/plans/{bm['name']}-{h}.sbatch"], capture_output=True, text=True, check=True)
+    print(f"submitted array job {r.stdout.strip()} ({len(tasks)} tasks) on {login}")
+
+
+def task_states(b, tasks):
+    failed = {os.path.basename(p).split(".")[0] for p in glob.glob(os.path.join(b["tasks"], ".failed", "*.json"))}
+    st = {}
+    for t in tasks:
+        st[t["id"]] = ("done" if os.path.exists(os.path.join(b["tasks"], t["id"]))
+                       else "failed" if t["id"] in failed else "pending")
+    return st
+
+
+def cmd_plan(cfg, a):
+    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    tasks, body, h = make_plan(cfg, bm)
+    st = task_states(b, tasks) if b["type"] != "slurm" else {}
+    for t in tasks:
+        print(f"{t['id']}\t{st.get(t['id'], '?')}\t{t['dataset']}\t{t['input']}\t{t['fastag']}\t{t['params_name']}")
+    print(f"# {len(tasks)} tasks, plan hash {h}", file=sys.stderr)
+
+
+def cmd_status(cfg, a):
+    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    tasks, _, h = make_plan(cfg, bm)
+    st = task_states(b, tasks)
+    c = {k: list(st.values()).count(k) for k in ("done", "pending", "failed")}
+    print(f"{bm['name']} on {b['name']} (plan {h}): {len(tasks)} tasks, done {c['done']}, "
+          f"pending {c['pending']}, failed {c['failed']}; tasks root {b['tasks']}")
+    if a.verbose:
+        for t in tasks:
+            print(f"  {st[t['id']]:8s} {t['id']} {t['input']} {t['params_name']}")
+
+
+def cmd_evaluate(cfg, a):
+    """Stateless: reads the task folders and truth, writes <results>/<bench>/<backend>-<hash>/ atomically."""
+    import importlib.util
+    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    tasks, _, _ = make_plan(cfg, bm)
+    st = task_states(b, tasks)
+    done = [t for t in tasks if st[t["id"]] == "done"]
+    if len(done) < len(tasks) and not a.partial:
+        sys.exit(f"{len(tasks) - len(done)} of {len(tasks)} tasks not done (use --partial to evaluate anyway)")
+    ev = bm["evaluate"]; mod = os.path.join(HERE, "evaluators", ev["evaluator"] + ".py")
+    code = open(mod, "rb").read()
+    h = hashlib.sha256(code + json.dumps([t["id"] for t in done]).encode()
+                       + json.dumps(ev, sort_keys=True).encode()).hexdigest()[:12]
+    out = os.path.join(b["results"], bm["name"], f"{b['name']}-{h}")
+    if os.path.exists(out):
+        print(f"exists: {out}"); return
+    tmp = f"{out}.tmp-{socket.gethostname()}.{os.getpid()}"; os.makedirs(tmp)
+    sys.path.insert(0, os.path.join(HERE, "evaluators"))
+    spec = importlib.util.spec_from_file_location(ev["evaluator"], mod); m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    try:
+        m.evaluate([dict(t, out=os.path.join(b["tasks"], t["id"])) for t in done], bm, ev, tmp, HERE)
+        json.dump({"benchmark": bm["name"], "backend": b["name"], "tasks": [t["id"] for t in done],
+                   "evaluator": ev, "evaluator_sha256": hashlib.sha256(code).hexdigest()},
+                  open(os.path.join(tmp, "evaluation.json"), "w"), indent=1)
+        os.rename(tmp, out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(out)
+    for f in sorted(os.listdir(out)):
+        print(f"  {f}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=os.path.join(HERE, "config.yaml"))
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    for c in ("plan", "run", "status", "evaluate"):
+        p = sp.add_parser(c); p.add_argument("benchmark"); p.add_argument("--backend")
+        if c == "run": p.add_argument("--wait", action="store_true")
+        if c == "status": p.add_argument("-v", "--verbose", action="store_true")
+        if c == "evaluate": p.add_argument("--partial", action="store_true")
+    p = sp.add_parser("worker"); p.add_argument("plan"); p.add_argument("--backend", required=True)
+    p.add_argument("--shard", type=int, default=0); p.add_argument("--of", type=int, default=1)
+    p.add_argument("--index", type=int)
+    a = ap.parse_args()
+    cfg = load_config(a.config)
+    {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "evaluate": cmd_evaluate, "worker": cmd_worker}[a.cmd](cfg, a)
+
+
+if __name__ == "__main__":
+    main()
