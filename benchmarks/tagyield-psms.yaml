@@ -1,0 +1,8 @@
+# Tag yield vs PSMs per RAW. Stub: the truth (Dave Tabb's pepXMLs) has not arrived. Same tasks as qc-561-spread.
+dataset: PXD000561
+inputs: {match: '\.raw$', role: run, spread: 20}
+fastag: ['1.16.1']
+params:
+  default: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_psms}

@@ -1,0 +1,13 @@
+# FFPE mass-shift survey (features-1.16/item3-bruker, ffpe_full.sh settings) on PXD040281 Bulk dda-PASEF runs.
+# Each task reads only its own <run>.d.zip member of Bulk.zip (task id includes the member's CRC-32 and size).
+dataset: PXD040281
+inputs: {match: '_SA_0[12]_', role: run}      # slice: 2 runs; drop `match` for all 30
+fastag: ['1.16.2']
+params:
+  survey: [-in, '{input}', -out, '{out}/tags.tsv', -recon_out, '{out}/recon.tsv', -delta_out, '{out}/delta.tsv',
+           -delta_spectra_out, '{out}/spectra.tsv', -delta_counts_out, '{out}/counts.tsv',
+           -fragment_tolerance, '20', -fragment_tolerance_unit, ppm, -tag_length, '4', -extension, '6',
+           -unknown_charge, infer, -recon_localize, -recon_fasta, '{ref:UP000005640_9606.fasta}',
+           -delta_loc_null, '7.3', -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: ffpe}

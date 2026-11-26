@@ -5,3 +5,8 @@ instrument: Thermo Orbitrap
 fetch: ['\.raw$', '\.txt$', '\.fasta$', 'sdrf']
 roles: [['\.raw$', run], ['(?i)peptides|evidence|msms|psm|\.txt$', truth], ['.', metadata]]
 runs: '\.raw$'
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/item1-opensearch
+    glob: 'ah_4068_ZW_032115_*_57yo.tsv'
+    role: truth
+    provenance: MSFragger 4.4.1 open search (features-1.16/item1-dev/open.params, target + reversed decoys, opensearch.sh) on the six donor-4068 runs

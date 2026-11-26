@@ -1,0 +1,57 @@
+{
+ "database": {
+  "bucket_size": 32768,
+  "enzyme": {
+   "missed_cleavages": 2,
+   "min_len": 7,
+   "max_len": 50,
+   "cleave_at": "KR",
+   "restrict": "P"
+  },
+  "peptide_min_mass": 500,
+  "peptide_max_mass": 5000,
+  "ion_kinds": [
+   "b",
+   "y"
+  ],
+  "min_ion_index": 2,
+  "static_mods": {
+   "C": 57.021464
+  },
+  "variable_mods": {
+   "M": [
+    15.994915
+   ]
+  },
+  "max_variable_mods": 2,
+  "decoy_tag": "rev_",
+  "generate_decoys": true,
+  "fasta": "/scratch/kohlbach/meta/db/M2_full.fasta"
+ },
+ "precursor_tol": {
+  "ppm": [
+   -10,
+   10
+  ]
+ },
+ "fragment_tol": {
+  "ppm": [
+   -20,
+   20
+  ]
+ },
+ "deisotope": true,
+ "min_peaks": 15,
+ "max_peaks": 150,
+ "report_psms": 1,
+ "mzml_paths": [
+  "/scratch/kohlbach/meta/mzML/BK004_M2_7A_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_7B_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_7C_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_7D_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_8A_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_8B_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_8C_1ug_Run1.mzML",
+  "/scratch/kohlbach/meta/mzML/BK004_M2_8D_1ug_Run1.mzML"
+ ]
+}

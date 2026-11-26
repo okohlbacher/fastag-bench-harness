@@ -1,3 +1,5 @@
 Unmodified copies of earlier evaluation scripts (2026-11-26):
 pxd046053-species/collect.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/pxd046053-species/scripts/collect.py
 qc-full/collect.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/qc-full/collect.py
+item1-dev/compare_open.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item1-dev/compare_open.py
+item3-bruker/ffpe_{aggregate,stats,tables}.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item3-bruker/scripts/ (identical sha256 to ibminode05:/scratch/kohlbach/ffpe/, the copies that ran)

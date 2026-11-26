@@ -1,0 +1,12 @@
+# Blind modification search (features-1.16/item1-dev, item1_dev2.sh arguments) on PXD045734 donor-4068 runs,
+# scored against the MSFragger 4.4.1 open search (compare_open.py). Input: the mirror's OpenMS FileConverter mzML.
+dataset: PXD045734
+inputs: {match: '^ah_4068_ZW_032115_UIF_(IC|N)_57yo\.mzML$', role: run-mzml}   # slice: 2 of the 6 runs
+fastag: ['1.16.2']
+params:
+  dev2: [-in, '{input}', -out, '{out}/tags.tsv', -fragment_tolerance, '20', -fragment_tolerance_unit, ppm,
+         -extension, '3', -variable_modifications, 'Oxidation (M)', 'Deamidated (N)', 'Deamidated (Q)',
+         -recon_fasta, '{ref:uniprot-human-22.fasta}', -recon_localize, -recon_out, '{out}/recon.tsv',
+         -delta_out, '{out}/delta.tsv', -delta_spectra_out, '{out}/spectra.tsv', -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: blindmod}
