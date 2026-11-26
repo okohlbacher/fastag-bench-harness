@@ -159,7 +159,7 @@ def make_plan(cfg, bm):
     man = mans[bm["dataset"]]
     tasks, ctx, by_arm = [], {}, {}
     for arm in arms_of(bm):
-        names = select_inputs(arm.get("inputs", bm["inputs"]), man, ctx)
+        names = select_inputs(arm["inputs"] if "inputs" in arm else bm["inputs"], man, ctx)
         ctx[arm["name"]] = names
         tool = arm.get("tool", "fastag")
         vers = [str(v) for v in arm.get("versions", bm.get("fastag", []))] if tool == "fastag" else \
@@ -426,7 +426,8 @@ def run_task(b, t, log=print):
         wall = time.time() - t1
         rec = dict(id=t["id"], dataset=t["dataset"], input=t["input"], checksum=t["checksum"], size=t["size"],
                    tool=t.get("tool", "fastag"), fastag=t["fastag"], fastag_version=version,
-                   refs=[{k: r.get(k) for k in ("token", "checksum")} for r in t.get("refs", [])], dep=t.get("dep"), params_name=t["params_name"], params=t["params"],
+                   refs=[{k: r.get(k) for k in ("token", "checksum")} for r in t.get("refs", [])], dep=t.get("dep"),
+                   staged_via=t.get("via", "copy"), params_name=t["params_name"], params=t["params"],
                    command=cmd, exit_code=p.returncode, wall_s=round(wall, 2), stage_s=round(stage_s, 2),
                    peak_rss_kb=ru.ru_maxrss, user_s=round(ru.ru_utime, 2), sys_s=round(ru.ru_stime, 2),
                    host=host, backend=b["name"], threads=b["threads"],

@@ -119,7 +119,7 @@ def main():
                          https_url(e), "PRIDE"))
         for x in ds.get("external", []):
             for p in sorted(glob.glob(os.path.join(x["dir"], x["glob"]))):
-                rows.append((os.path.basename(p), str(os.path.getsize(p)), "sha256:" + sha256(p, cache), x["role"], p,
+                rows.append((x.get("name_prefix", "") + os.path.basename(p), str(os.path.getsize(p)), "sha256:" + sha256(p, cache), x["role"], p,
                              "external", "", x.get("provenance", "").replace("\t", " ").replace("\n", " ")))
         tmp = os.path.join(out, f".{acc}.tsv.tmp")
         with open(tmp, "w") as f:

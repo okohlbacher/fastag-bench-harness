@@ -18,6 +18,7 @@ external:
     provenance: 'BoneDB search database from the Drive share'
   - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD079630/fileconverter-mzml
     glob: '*.mzML'
+    name_prefix: 'fileconverter/'      # same basenames as the Drive mzML
     role: run-mzml
     provenance: 'OpenMS FileConverter mzML->mzML rewrite (OpenMS develop 70cebcd144, -threads 4) of the Drive SCIEX MS Data Converter mzML, made by features-1.16/item6-sciex run.sh step convert on 2026-11-19 (ibminode05:/scratch/kohlbach/sciex/runs/*/conv); Sage reads 0 MS2 from the unconverted SCIEX mzML (tested 2026-11-26), so the Sage arm uses these'
   - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD079630
