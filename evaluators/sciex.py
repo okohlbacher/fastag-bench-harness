@@ -21,9 +21,10 @@ def run_key(stem):
     if "__" in s:                                   # Drive: <base>__<base>_<k> or <base>__<k>-<base>_<k>
         base, rest = s.split("__", 1)
         return f"{base}#{re.search(r'_(\d+)$', rest).group(1)}"
-    m = re.match(r"^(.*?)-(.*)_(\d+)$", s)          # msconvert multi-sample: <base>-<sample name>
+    # msconvert multi-sample wiff: <base>-<sample name>.mzML, then <base>-<sample name> (k).mzML for repeats
+    m = re.match(r"^(.+?)-(.+?)(?: \((\d+)\))?$", s)
     if m and m.group(2).startswith(m.group(1)):
-        return f"{m.group(1)}#{m.group(3)}"
+        return f"{m.group(1)}#{m.group(3) or 1}"
     return f"{s}#1"
 
 

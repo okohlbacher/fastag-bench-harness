@@ -1,0 +1,8 @@
+# Label-free Orbitrap control of the PXD067551 investigation (PXD045734 ah_4068 UIF_IC, the mirror's mzML),
+# -label_format 2 on the branch build silac-v2-858b4b3a (PR #136). Development data, not a test.
+dataset: PXD045734
+inputs: {match: '^ah_4068_ZW_032115_UIF_IC_57yo\.mzML$', role: run-mzml}
+fastag: ['silac-v2-858b4b3a']
+params:
+  labels2: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -label_format, '2',
+            -digest_out, '{out}/digest.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]

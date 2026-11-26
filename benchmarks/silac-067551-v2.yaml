@@ -1,0 +1,10 @@
+# Development run of -label_format 2 (feat/silac-labels, PR #136) on all 24 PXD067551 runs: the same arm as
+# silac-067551-all plus -label_format 2, on a branch build installed by hand as fastag/silac-v2-858b4b3a
+# (CI artifact FASTag-linux-x64-portable of the PR run; VERSION.txt names it). Development data, not a test.
+dataset: PXD067551
+inputs: {role: run}
+fastag: ['silac-v2-858b4b3a']
+params:
+  labels2: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -label_format, '2',
+            -digest_out, '{out}/digest.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+evaluate: {evaluator: silac, min_heavy_entries: 20}
