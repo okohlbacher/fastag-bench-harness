@@ -482,6 +482,8 @@ def cmd_worker(cfg, a):
     else:                     # all arms of a run in one shard, so dependencies resolve in order
         k = {s_: i % a.of for i, s_ in enumerate(stems)}
         mine = [t for t in tasks if k[t.get("stem", t["input"])] == a.shard]
+    if a.reverse:   # an extra helper worker can take the plan from the end (duplicates are discarded on rename)
+        mine.reverse()
     n = {"ok": 0, "skip": 0, "failed": 0, "blocked": 0}
     for t in mine:
         try:
@@ -654,6 +656,7 @@ def main():
     p = sp.add_parser("worker"); p.add_argument("plan"); p.add_argument("--backend", required=True)
     p.add_argument("--shard", type=int, default=0); p.add_argument("--of", type=int, default=1)
     p.add_argument("--index", type=int)
+    p.add_argument("--reverse", action="store_true")
     a = ap.parse_args()
     cfg = load_config(a.config)
     {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "evaluate": cmd_evaluate, "worker": cmd_worker}[a.cmd](cfg, a)
