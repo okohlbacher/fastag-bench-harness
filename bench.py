@@ -434,6 +434,9 @@ def run_task(b, t, log=print):
                    started=time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(t1)))
         if p.returncode != 0:
             fd = os.path.join(b["tasks"], ".failed"); os.makedirs(fd, exist_ok=True)
+            for lg in ("fastag.log", "tool.log"):   # keep the tail of the tool's log with the failure record
+                if os.path.exists(os.path.join(od, lg)):
+                    rec["log_tail"] = open(os.path.join(od, lg), errors="replace").read()[-4000:]
             json.dump(rec, open(os.path.join(fd, f"{t['id']}.{tag}.json"), "w"), indent=1)
             return f"failed:{p.returncode}"
         post(t.get("post", {}), od)
