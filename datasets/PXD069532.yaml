@@ -9,4 +9,8 @@ external:
   - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD069532
     glob: '*.mzML'
     role: run
-    provenance: MassHunter -> ProteoWizard msconvert mzML (centroided) from Dave Tabb's Google Drive share (2026-11-19); 2025056(12+k).mzML = PRIDE Sample_k
+    provenance: 'MassHunter -> ProteoWizard msconvert mzML (centroided) from Dave Tabb''s Google Drive share (2026-11-19); 2025056(12+k).mzML = PRIDE Sample_k'
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD069532
+    glob: '*.fasta'
+    role: reference
+    provenance: 'item5-broccoli databases (02_build_dbs.py, 2026-11-19; copied from data:/scratch/kohlbach/broc/db): A_plant_ctrl (plant + shuffled control), B_micro (plant + microbiome fungi + out-group fungi + shuffled controls), plant/micro/outgrp for 05_analyze.py'

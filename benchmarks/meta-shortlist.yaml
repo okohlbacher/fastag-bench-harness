@@ -1,0 +1,22 @@
+# Metaproteomics database reduction (features-1.16/item7-metaproteomics, PREREG-shortlist frozen 2026-11-20).
+# Per run: FASTag shortlist -> reduced FASTA; Sage reference search on the full matrix DB; Sage on the reduced DB.
+# Slice: 2 dev runs of matrix M2 (samples M2_7, M2_8); never held-out runs. Same mzML as the prereg (pxd convert,
+# OpenMS FileConverter vendor build, no options).
+dataset: PXD045390
+inputs: {match: '^BK004_M2_(7A|8A)_1ug_Run1\.mzML$', role: run-mzml}
+fastag: ['1.16.2']
+arms:
+  - name: fastag
+    args: [-in, '{input}', -recon_fasta, '{ref:M2_full.fasta}', -recon_out, '{out}/recon.tsv', -out, '{out}/tags.tsv',
+           -shortlist_out, '{out}/shortlist.tsv', -fasta_out, '{out}/reduced.fasta', -tag_length, '4', -extension, '6',
+           -recon_min_length, '6', -shortlist_max_evalue, '100', -shortlist_min_spectra, '1', -shortlist_gapped,
+           -shortlist_parsimony, none, -recon_missed_cleavages, '2', -threads, '{threads}', -no_progress]
+    post: {drop: [tags.tsv, recon.tsv]}
+  - name: sage-full
+    tool: sage
+    args: ['{harness:benchmarks/inputs/meta-sage-M2.json}', -f, '{ref:M2_full.fasta}', -o, '{out}', '{input}']
+  - name: sage-reduced
+    tool: sage
+    after: fastag
+    args: ['{harness:benchmarks/inputs/meta-sage-M2.json}', -f, '{dep}/reduced.fasta', -o, '{out}', '{input}']
+evaluate: {evaluator: meta, group: M2, python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3}   # pandas 2.2.3

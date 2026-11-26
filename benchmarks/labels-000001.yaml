@@ -1,0 +1,10 @@
+# Label/kit detection on PXD000001 (TMT6 reference, Erwinia spike-in): FASTag -label_out (isobaric gaps at tag
+# ends, heavy Lys8/Arg10 shares) and -qc_out (isobaric reporter kits). Truth: inputs/labels-truth-PXD000001.tsv.
+dataset: PXD000001
+inputs: {match: '\.raw$', role: run}
+fastag: ['1.16.2']
+params:
+  labels: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -qc_out, '{out}/qc.tsv',
+           -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: labels, truth: inputs/labels-truth-PXD000001.tsv}

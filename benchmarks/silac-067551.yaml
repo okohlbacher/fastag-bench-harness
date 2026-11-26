@@ -1,0 +1,11 @@
+# SILAC heavy Lys8/Arg10 call from FASTag -label_out on PXD067551 (timsTOF Pro 2, .d.zip read directly).
+# Truth per run is derived at evaluation time from the deposited FragPipe protein_<sample>.tsv (role truth):
+# heavy if the razor assigned modifications hold >= 20 K(8.0142)/R(10.0083) entries (see evaluators/silac.py).
+dataset: PXD067551
+inputs: {match: '(FC_48H_PGE2_1|FiC_30SPD_MIO_48h_1)_', role: run}   # slice: 1 heavy + 1 light run; drop for all 24
+fastag: ['1.16.2']
+params:
+  labels: [-in, '{input}', -out, '{out}/tags.tsv', -label_out, '{out}/label.tsv', -qc_out, '{out}/qc.tsv',
+           -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
+evaluate: {evaluator: silac, min_heavy_entries: 20}

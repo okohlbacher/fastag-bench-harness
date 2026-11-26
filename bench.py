@@ -318,11 +318,7 @@ def stage(b, t, d):
             t["via"] = "local archive"
         else:
             def op(a, z):
-                req = urllib.request.Request(t["url"], headers={"Range": f"bytes={a}-{z}"})
-                r = urllib.request.urlopen(req, timeout=120)
-                if r.status != 206:
-                    raise RuntimeError(f"server ignored the byte range (HTTP {r.status})")
-                return r
+                return _RangeReader(t["url"], a, z)
             t["via"] = "https range"
         zip_member(op, lho, t["size"], t["checksum"].split(":", 1)[1], dst)
         return dst
@@ -332,6 +328,38 @@ def stage(b, t, d):
     if os.path.isfile(dst) and os.path.getsize(dst) != t["size"]:
         raise RuntimeError(f"staged size {os.path.getsize(dst)} != manifest {t['size']}")
     return dst
+
+
+class _RangeReader:
+    """Bytes a..z of a URL by HTTP Range; a dropped or short response resumes at the current offset
+    (up to 20 reconnects, backoff 10-60 s)."""
+    def __init__(self, url, a, z):
+        self.url, self.pos, self.z, self.r, self.fails = url, a, z, None, 0
+    def _open(self):
+        req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{self.z}"})
+        self.r = urllib.request.urlopen(req, timeout=120)
+        if self.r.status != 206:
+            raise RuntimeError(f"server ignored the byte range (HTTP {self.r.status})")
+    def read(self, k=1 << 24):
+        while self.pos <= self.z:
+            try:
+                if self.r is None:
+                    self._open()
+                b_ = self.r.read(min(k, self.z - self.pos + 1))
+                if b_:
+                    self.pos += len(b_); return b_
+                raise OSError("connection closed early")
+            except OSError as e:
+                self.fails += 1; self.r = None
+                if self.fails > 20:
+                    raise RuntimeError(f"range read failed at byte {self.pos}: {e}")
+                time.sleep(min(60, 10 * self.fails))
+        return b""
+    def __enter__(self):
+        return self
+    def __exit__(self, *a):
+        if self.r is not None:
+            self.r.close()
 
 
 class _Bounded:
@@ -456,6 +484,12 @@ def cmd_worker(cfg, a):
             r = run_task(b, t)
         except Abort as e:
             print(f"ABORT signal {e}", flush=True); sys.exit(143)
+        except Exception as e:   # staging/tool errors: record, go on with the next task
+            fd = os.path.join(b["tasks"], ".failed"); os.makedirs(fd, exist_ok=True)
+            json.dump({"id": t["id"], "input": t["input"], "error": f"{type(e).__name__}: {e}",
+                       "host": socket.gethostname().split(".")[0]},
+                      open(os.path.join(fd, f"{t['id']}.{socket.gethostname().split('.')[0]}.{os.getpid()}.json"), "w"))
+            r = "failed:error"
         n[r.split(":")[0]] += 1
         print(f"{time.strftime('%H:%M:%S')} {t['id']} {t['input']} {t['params_name']} {r}", flush=True)
     print(f"WORKER_END ok={n['ok']} skip={n['skip']} failed={n['failed']} blocked={n['blocked']}", flush=True)
@@ -585,7 +619,7 @@ def cmd_evaluate(cfg, a):
     if os.path.exists(out):
         print(f"exists: {out}"); return
     tmp = f"{out}.tmp-{socket.gethostname()}.{os.getpid()}"; os.makedirs(tmp)
-    sys.path.insert(0, os.path.join(HERE, "evaluators"))
+    sys.path[:0] = [os.path.join(HERE, "evaluators"), HERE]   # evaluators may `import bench` (-I drops the script dir)
     spec = importlib.util.spec_from_file_location(ev["evaluator"], mod); m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     try:

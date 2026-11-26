@@ -1,0 +1,20 @@
+# Low-resolution tagging (lowres-benchmark, PREREG-lowres-defaults): the four FASTag arms of defaults_arms.sh,
+# single-threaded as preregistered, plus the Sage truth search per run (sage_def.py settings).
+# PXD000865 sub-project 1818 (TMT6, ITMS MS2); one dev run of PREREG-lowres-defaults. Widen `match` for the full run list.
+dataset: PXD000865
+inputs: {match: '^1818_F1_R1_P45751B01_TMT6\.raw$', role: run}
+fastag: ['1.16.2']
+arms:
+  - {name: default-old, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -tolerance_by_analyzer, 'off']}
+  - {name: manual-best, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -fragment_tolerance, '0.5',
+                               -fragment_tolerance_unit, Da, -complement_tolerance_unit, auto, -tolerance_by_analyzer, 'off']}
+  - {name: new, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1']}
+  - {name: a-da002, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -fragment_tolerance, '0.5',
+                           -fragment_tolerance_unit, Da, -complement_tolerance_unit, Da, -tolerance_by_analyzer, 'off']}
+  - name: sage
+    tool: sage
+    inputs: {same_runs_as: new, role: run-mzml}
+    args: ['{harness:benchmarks/inputs/sage-lowres-tmt6.json}', -o, '{out}', -f, '{ref:human_sp_crap.fasta}',
+           --disable-telemetry-i-dont-want-to-improve-sage, '{input}']
+post: {}
+evaluate: {evaluator: lowres, python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3, project: PXD000865}

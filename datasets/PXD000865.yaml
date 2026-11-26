@@ -5,3 +5,8 @@ instrument: Thermo
 fetch: ['\.raw$', '\.zip$', '\.txt$']
 roles: [['\.raw$', run], ['\.zip$', truth], ['.', metadata]]
 runs: '\.raw$'
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD000865
+    glob: '*.fasta'
+    role: reference
+    provenance: UniProt SwissProt human + cRAP (human_sp_crap.fasta), the lowres-benchmark Sage truth database (PREREG-lowres-defaults), copied from ibminode05:/scratch/kohlbach/lowres/data/fasta

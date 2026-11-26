@@ -1,0 +1,20 @@
+# Low-resolution tagging (lowres-benchmark, PREREG-lowres-defaults): the four FASTag arms of defaults_arms.sh,
+# single-threaded as preregistered, plus the Sage truth search per run (sage_def.py settings).
+# CPTAC colon (VU), ion-trap CID; slice FR01 + FR02 of patient A6-3807. Widen `match` for the full run list.
+dataset: PXD001945
+inputs: {match: '^TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR0[12]\.raw$', role: run}
+fastag: ['1.16.2']
+arms:
+  - {name: default-old, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -tolerance_by_analyzer, 'off']}
+  - {name: manual-best, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -fragment_tolerance, '0.5',
+                               -fragment_tolerance_unit, Da, -complement_tolerance_unit, auto, -tolerance_by_analyzer, 'off']}
+  - {name: new, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1']}
+  - {name: a-da002, args: [-in, '{input}', -out, '{out}/tags.tsv', -threads, '1', -fragment_tolerance, '0.5',
+                           -fragment_tolerance_unit, Da, -complement_tolerance_unit, Da, -tolerance_by_analyzer, 'off']}
+  - name: sage
+    tool: sage
+    inputs: {same_runs_as: new, role: run-mzml}
+    args: ['{harness:benchmarks/inputs/sage-lowres.json}', -o, '{out}', -f, '{ref:human_sp_crap.fasta}',
+           --disable-telemetry-i-dont-want-to-improve-sage, '{input}']
+post: {}
+evaluate: {evaluator: lowres, python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3, project: PXD001945}

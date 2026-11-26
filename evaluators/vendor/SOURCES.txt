@@ -3,3 +3,9 @@ pxd046053-species/collect.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/px
 qc-full/collect.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/qc-full/collect.py
 item1-dev/compare_open.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item1-dev/compare_open.py
 item3-bruker/ffpe_{aggregate,stats,tables}.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item3-bruker/scripts/ (identical sha256 to ibminode05:/scratch/kohlbach/ffpe/, the copies that ran)
+lowres-benchmark/{score_lowres_defaults,harness_score,analyzer_map,sage_def}.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/lowres-benchmark/scripts/
+item7-metaproteomics/score_heldout.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item7-metaproteomics/scripts/score_heldout.py (sha256 683ac684... = ibminode05:/scratch/kohlbach/meta/score_heldout.py, the copy that ran; PREREG-shortlist lists ca3c2834... for it)
+item6-sciex/analyze.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item6-sciex/scripts/analyze.py (= ibminode05:/scratch/kohlbach/sciex/scripts/analyze.py, the copy that ran)
+item6-sciex/census_ident.py <- ibminode05:/scratch/kohlbach/sciex/tools/census_ident.py (the item6 run copy; not under output/)
+item5-broccoli/05_analyze.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item5-broccoli/scripts/05_analyze.py (= data:/scratch/kohlbach/broc/scripts/05_analyze.py)
+item5-broccoli/00_xlsx2tsv.py <- /Users/kohlbach/AI/OpenMS/Tools/FASTag/output/features-1.16/item5-broccoli/scripts/00_xlsx2tsv.py (= data:/scratch/kohlbach/broc/xlsx2tsv.py)

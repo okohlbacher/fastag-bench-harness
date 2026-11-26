@@ -1,0 +1,3 @@
+run	label	source
+# PXD000001: one TMT6 run; truth from the PRIDE project (MOD:01720 TMT6plex, keywords Tmt) and the run name
+TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01	TMT6	PRIDE project.json identifiedPTMStrings MOD:01720

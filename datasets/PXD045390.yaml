@@ -5,3 +5,14 @@ instrument: Thermo Orbitrap Exploris 480
 fetch: ['\.raw$', '\.fasta$', '\.txt$']
 roles: [['\.raw$', run], ['\.fasta$', truth], ['.', metadata]]
 runs: '\.raw$'
+# Truth = our own Sage reference searches (harness arms); the databases they need are not deposited as such:
+# M2_full.fasta = deposited Matrix 2 FASTA + entrapment, as used by features-1.16/item7-metaproteomics.
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD045390
+    glob: '*.fasta'
+    role: reference
+    provenance: item7-metaproteomics databases (db/<matrix>_full.fasta = deposited matrix FASTA + ENTRAP_ P. furiosus UP000001013 + P. falciparum UP000001450; db/entrapment.fasta sha256 45cfd8cb...), copied from ibminode05:/scratch/kohlbach/meta/db on 2026-11-26
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD045390
+    glob: '*.tsv'
+    role: metadata
+    provenance: splits.tsv of PREREG-shortlist (frozen 2026-11-20, sha256 51ebaf1f...), run -> group, sample, split

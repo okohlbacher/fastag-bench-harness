@@ -11,8 +11,16 @@ external:
   - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
     glob: '*.mzML'
     role: run
-    provenance: SCIEX MS Data Converter mzML from Dave Tabb's Google Drive share (2026-11-19); FASTag >= 1.15.3 reads it directly (1.15.2 needed an OpenMS FileConverter mzML->mzML rewrite)
+    provenance: 'SCIEX MS Data Converter mzML from Dave Tabb''s Google Drive share (2026-11-19); FASTag >= 1.15.3 reads it directly (1.15.2 needed an OpenMS FileConverter mzML->mzML rewrite)'
   - dir: /ceph/ibmi/abi/oliver/fastag-deepexam/data/tabb-drive/PXD079630
     glob: '*.fasta'
     role: truth
-    provenance: BoneDB search database from the Drive share
+    provenance: 'BoneDB search database from the Drive share'
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD079630/fileconverter-mzml
+    glob: '*.mzML'
+    role: run-mzml
+    provenance: 'OpenMS FileConverter mzML->mzML rewrite (OpenMS develop 70cebcd144, -threads 4) of the Drive SCIEX MS Data Converter mzML, made by features-1.16/item6-sciex run.sh step convert on 2026-11-19 (ibminode05:/scratch/kohlbach/sciex/runs/*/conv); Sage reads 0 MS2 from the unconverted SCIEX mzML (tested 2026-11-26), so the Sage arm uses these'
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD079630
+    glob: 'bonedb_td.fasta'
+    role: reference
+    provenance: '20240813-BoneDB.fasta (Drive share) + reversed decoys (DECOY_) by OpenMS DecoyDatabase, item6-sciex db/bonedb_td.fasta (sha256 7a7eef27...)'

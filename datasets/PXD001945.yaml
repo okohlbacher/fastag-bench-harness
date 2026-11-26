@@ -6,3 +6,8 @@ subset: '^(TCGA-A6-3807-01A-22_W_VU_2012(1019|1020)_A0218_4I_R|TCGA-AA-3518-01A-
 fetch: ['SUBSET.*\.raw$', 'SUBSET.*\.mzid\.gz$', 'sdrf', '\.xlsx$']
 roles: [['\.raw$', run], ['mzid', truth], ['.', metadata]]
 runs: 'SUBSET.*\.raw$'
+external:
+  - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD001945
+    glob: '*.fasta'
+    role: reference
+    provenance: UniProt SwissProt human + cRAP (human_sp_crap.fasta), the lowres-benchmark Sage truth database (PREREG-lowres-defaults), copied from ibminode05:/scratch/kohlbach/lowres/data/fasta

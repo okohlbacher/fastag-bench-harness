@@ -1,0 +1,18 @@
+# PXD069532 (Agilent 6550 Q-TOF, broccoli seedlings): features-1.16/item5-broccoli 04_run_fastag.sh runs A and B,
+# scored by 05_analyze.py against the item5 databases and the deposited Spectrum Mill sheets (TS.xlsx).
+dataset: PXD069532
+fastag: ['1.16.2']
+inputs: {match: '^20250561[34]\.mzML$', role: run}     # slice: 2 runs (= PRIDE Sample_1, Sample_2); drop for all 12
+arms:
+  - name: A
+    args: [-in, '{input}', -out, '{out}/A.tags.tsv', -extension, '3', -fragment_tolerance, '60',
+           -fragment_tolerance_unit, ppm, -recon_min_length, '6', -threads, '{threads}', -no_progress,
+           -recon_fasta, '{ref:A_plant_ctrl.fasta}', -recon_out, '{out}/A.recon.tsv',
+           -shortlist_out, '{out}/A.shortlist.tsv', -fasta_out, '{out}/A.reduced.fasta',
+           -census, -census_score, -qc_out, '{out}/A.qc.tsv',
+           -species, -species_call, decoy, -species_out, '{out}/A.species.tsv']
+  - name: B
+    args: [-in, '{input}', -out, '{out}/B.tags.tsv', -extension, '3', -fragment_tolerance, '60',
+           -fragment_tolerance_unit, ppm, -recon_min_length, '6', -threads, '{threads}', -no_progress,
+           -recon_fasta, '{ref:B_micro.fasta}', -recon_out, '{out}/B.recon.tsv', -shortlist_out, '{out}/B.shortlist.tsv']
+evaluate: {evaluator: broccoli, emax: 0.1}

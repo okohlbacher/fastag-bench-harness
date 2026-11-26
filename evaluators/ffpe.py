@@ -8,7 +8,7 @@ from _common import vendor
 
 
 def evaluate(tasks, bm, ev, out, here):
-    import bench
+    bench = sys.modules["__main__"]   # bench.py itself (python -I does not put its folder on sys.path)
     cfg = bench.load_config(os.path.join(here, "config.yaml"))
     man = bench.load_manifest(cfg, bm["dataset"])
     b = bench.backend_cfg(cfg, None)
