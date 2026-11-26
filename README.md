@@ -30,6 +30,17 @@ IBMI node (it needs the Ceph manifests); the ssh backend starts workers from the
   `<results>/<bench>/<backend>-<hash>/` (hash over evaluator code, task ids and evaluator settings) via a
   temporary folder and rename. Result tables carry no timing; timing goes to `timing.tsv`.
 
+## Inputs that are not plain files
+
+- `zip_members` in a dataset YAML lists the stored members of a deposited archive (central directory read by
+  HTTPS ranges); each becomes a manifest row with checksum `crc32:<hex>` and path `zip:raw/<archive>@<offset>`.
+  A task stages only its member: by seek when the archive is mirrored, else by HTTPS byte ranges (resuming
+  after drops), and checks the CRC-32 before the tool runs (`record.json` field `staged_via`).
+- `{ref:FILE}` / `{harness:PATH}` in arm arguments stage a manifest file or use a repository file; both
+  enter the task id with their checksum. `{dep}` is the output folder of the `after:` arm of the same run.
+- `tool: sage` (or any entry in `config.yaml` `tools:`) runs another program as a task; its version line and
+  binary sha256 go into `record.json`.
+
 ## Files
 
 | Path | What |
@@ -92,16 +103,22 @@ bench.py status qc-561 --backend ibmi [-v]
 bench.py evaluate qc-561 --backend ibmi [--partial]
 ```
 
-## Evaluation coverage (2026-11-26)
+## Evaluation coverage (2026-11-26, evaluated on 1-2 run slices)
 
-| Data set | Use case | Evaluator here | Earlier script to wrap next | Missing |
+| Benchmark | Data set | Evaluator | Reused (vendor/, unmodified) | Truth |
 |---|---|---|---|---|
-| PXD046053 | Species workflow | `species` (wraps pxd046053-species/scripts/collect.py) | evaluate.py (custom index, needs the fgt index files) | - |
-| PXD000561, PXD000865 | run QC | `qc` (wraps features-1.16/qc-full/collect.py) | - | tag yield vs PSMs per RAW: Dave Tabb's pepXMLs have not arrived |
-| PXD001945 (+ PXD000865 ITMS) | low-res tagging | - | lowres-benchmark/scripts/score_lowres_defaults.py, harness_score.py | the Sage 0.14.7 truth search is not a harness task yet |
-| PXD045734 | blind mod search | - | features-1.16/item1-dev/compare_open.py (MSFragger open search) | MSFragger truth as a task |
-| PXD040281 | FFPE dda-PASEF | - | features-1.16/item3-bruker/scripts/ffpe_*.py | Bulk.zip members must be unpacked (or read per member) first |
-| PXD079630 | SCIEX | - | features-1.16/item6-sciex/scripts/analyze.py (deposited mzid/Mascot) | - |
-| PXD069532 | Agilent Q-TOF | - | features-1.16/item5-broccoli/scripts/05_analyze.py | - |
-| PXD045390 | metaproteomics DB reduction | - | features-1.16/item7-metaproteomics/scripts/score_heldout.py, score_reduced.py | Sage reference searches as tasks |
-| PXD031575, PXD000001, PXD067551 | label detection | - | label-discovery/eval/scripts/analyse.py, cls.py | PXD067551 (SILAC timsTOF) has no earlier evaluation; PXD031575 truth = deposited search zips, no script |
+| species-pilot | PXD046053 | species | pxd046053-species/collect.py | authors' genera (evaluate.py not wrapped yet) |
+| qc-561, qc-561-spread | PXD000561 | qc | qc-full/collect.py | - (QC report) |
+| lowres-001945, lowres-000865 | PXD001945, PXD000865 | lowres | lowres-benchmark/score_lowres_defaults.py, harness_score.py, analyzer_map.py, sage_def.py | Sage arm per run (mirror mzML) |
+| blindmod-045734 | PXD045734 | blindmod | item1-dev/compare_open.py | MSFragger 4.4.1 open search (external) |
+| ffpe-survey | PXD040281 | ffpe | item3-bruker/ffpe_aggregate.py, ffpe_stats.py, ffpe_tables.py | deposited conditions CSV (hypotheses, no pass/fail) |
+| sciex-ident | PXD079630 | sciex | item6-sciex/analyze.py, census_ident.py | Sage closed arm (BoneDB t/d) + deposited Mascot mzid |
+| broccoli | PXD069532 | broccoli | item5-broccoli/05_analyze.py, 00_xlsx2tsv.py | deposited Spectrum Mill TS.xlsx |
+| meta-shortlist | PXD045390 | meta | item7-metaproteomics/score_heldout.py (dev mode, documented path substitution) | Sage full-DB arm vs Sage reduced arm (`after: fastag`) |
+| labels-000001, labels-031575 | PXD000001, PXD031575 | labels (new) | - (label-discovery scripts score -label_discovery_out, removed in FASTag 1.14) | deposited metadata / MaxQuant zips (tools/truth_labels_031575.py) |
+| silac-067551 | PXD067551 | silac (new) | - | deposited FragPipe protein tables (K8/R10 assignments) |
+| tagyield-psms | PXD000561 | tagyield_psms (stub) | - | Dave Tabb's pepXMLs (not arrived) |
+
+Evaluators that need pandas set `evaluate.python` (the mokapot env); system python3 on the nodes has none.
+Memory: a Sage BoneDB search takes ~400 GB; two in parallel on ibminode05 (1 TB) aborted one (rerun ok).
+Give such arms a backend with one slot per node.
