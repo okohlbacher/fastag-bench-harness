@@ -613,7 +613,8 @@ def cmd_evaluate(cfg, a):
     if len(done) < len(tasks) and not a.partial:
         sys.exit(f"{len(tasks) - len(done)} of {len(tasks)} tasks not done (use --partial to evaluate anyway)")
     ev = bm["evaluate"]; mod = os.path.join(HERE, "evaluators", ev["evaluator"] + ".py")
-    code = open(mod, "rb").read()
+    code = open(mod, "rb").read() + open(os.path.join(HERE, "evaluators", "_common.py"), "rb").read() + \
+        b"".join(open(f, "rb").read() for f in sorted(glob.glob(os.path.join(HERE, "evaluators", "vendor", "*", "*.py"))))
     h = hashlib.sha256(code + json.dumps([t["id"] for t in done]).encode()
                        + json.dumps(ev, sort_keys=True).encode()).hexdigest()[:12]
     out = os.path.join(b["results"], bm["name"], f"{b['name']}-{h}")

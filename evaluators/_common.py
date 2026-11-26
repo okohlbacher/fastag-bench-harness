@@ -27,5 +27,10 @@ def record(t):
     return json.load(open(os.path.join(t["out"], "record.json")))
 
 
-def vendor(here, rel, *args, stdout=None):
-    subprocess.run([sys.executable, "-I", os.path.join(here, "evaluators", "vendor", rel), *args], check=True, stdout=stdout)
+def vendor(here, rel, *args, stdout=None, python=None):
+    """Run a vendored script unchanged as __main__, isolated (-I) but with its own folder on sys.path so
+    sibling modules it imports (e.g. census_triage_eval) resolve, as when it ran in place."""
+    p = os.path.join(here, "evaluators", "vendor", rel)
+    boot = ("import runpy, sys; p = sys.argv[1]; sys.argv = sys.argv[1:]; "
+            "sys.path.insert(0, __import__('os').path.dirname(p)); runpy.run_path(p, run_name='__main__')")
+    subprocess.run([python or sys.executable, "-I", "-c", boot, p, *args], check=True, stdout=stdout)
