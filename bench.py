@@ -553,8 +553,14 @@ def cmd_run(cfg, a):
 
 
 def run_slurm(cfg, a, b, bm):
-    """Plan locally, copy code + config + plan to the cluster root, submit one array element per task."""
-    tasks, body, h = make_plan(cfg, bm)
+    """Plan locally, copy code + config + plan to the cluster root, submit one array element per run.
+    --plan-file submits a plan made elsewhere (e.g. on an IBMI node, where the manifests are) from a host
+    that holds the cluster login (the BinAC2 ssh master lives on the laptop)."""
+    if a.plan_file:
+        body = open(a.plan_file).read(); tasks = json.loads(body)["tasks"]
+        h = hashlib.sha256(body.encode()).hexdigest()[:12]
+    else:
+        tasks, body, h = make_plan(cfg, bm)
     login = b["login"]; R = b["root"]
     plan = f"{R}/plans/{bm['name']}-{h}.json"
     loc = os.path.join(HERE, ".slurm", f"{bm['name']}-{h}"); os.makedirs(loc, exist_ok=True)
@@ -659,6 +665,7 @@ def main():
         if c == "run":
             p.add_argument("--wait", action="store_true")
             p.add_argument("--dry-run", action="store_true", help="slurm: write the sbatch script, do not submit")
+            p.add_argument("--plan-file", help="slurm: submit this plan JSON instead of planning here")
         if c == "status": p.add_argument("-v", "--verbose", action="store_true")
         if c == "evaluate": p.add_argument("--partial", action="store_true")
     p = sp.add_parser("worker"); p.add_argument("plan"); p.add_argument("--backend", required=True)

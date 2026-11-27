@@ -35,6 +35,9 @@ backends:
     threads: 16
     tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-local
 
+  binac2-results:             # BinAC2 task folders synced back to Ceph (rsync), evaluated here like any backend
+    {type: local, slots: 1, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-binac2}
+
   binac2:                     # BinAC2 Slurm: one array element per task; inputs staged with `pxd stage --to binac2j:`
     type: slurm
     login: binac2j
