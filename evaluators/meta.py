@@ -6,8 +6,10 @@ unmodified source with exactly one textual substitution, META -> the view's meta
 substitution.txt with the script's sha256). The view's splits.tsv lists only the evaluated runs as `dev`, so the
 script scores exactly the slice.
 
-Not run: the two-step comparator (it needs a FASTA filter step between two Sage searches, which the harness has no
-tool for yet). Its inputs are empty placeholders and every *_twostep / t_twostep column is set to NA.
+Two-step comparator (PREREG S3): when the benchmark has the arms `twostep-db` (tools/twostep_db.py on the
+sage-full results: proteins with a target PSM at protein_q <= 0.05) and `sage-twostep` (the same Sage search on that
+database), twostep/<run>/ holds their db.fasta, results.sage.tsv and time.txt (wall of the second search plus the
+filter step). Without them its inputs are empty placeholders and every *_twostep / t_twostep column is NA.
 Writes per_run.tsv (= heldout_runs.tsv), summary.tsv (per matrix: E1 with bootstrap CI, E2 per spike organism,
 E3, E4; timing columns go to timing.tsv), gate.json (the prereg gate; needs M1 and M2, so not computed on an M2-only slice) and stdout.txt.
 """
@@ -28,6 +30,7 @@ def evaluate(tasks, bm, ev, out, here):
     g = ev["group"]
     os.symlink(man[f"{g}_full.fasta"]["path"], os.path.join(M, "db", f"{g}_full.fasta"))
     runs = []
+    two = all({"twostep-db", "sage-twostep"} <= set(a) for a in by.values())
     for run, arms in sorted(by.items()):
         if set(arms) < {"fastag", "sage-full", "sage-reduced"}:
             raise SystemExit(f"{run}: missing arms {sorted({'fastag', 'sage-full', 'sage-reduced'} - set(arms))}")
@@ -40,9 +43,15 @@ def evaluate(tasks, bm, ev, out, here):
                 os.symlink(os.path.join(arms[a]["out"], f), os.path.join(d, f))
             r = rec(a)   # time.txt as `/usr/bin/time -f "%e %M"` wrote it: wall seconds, peak KB
             open(os.path.join(d, "time.txt"), "w").write(f"{r['wall_s']} {r['peak_rss_kb']}\n")
-        d = os.path.join(R, "twostep", run); os.makedirs(d)     # comparator not run: empty placeholders
-        open(os.path.join(d, "results.sage.tsv"), "w").write("peptide\tproteins\tlabel\tpeptide_q\n")
-        open(os.path.join(d, "db.fasta"), "w").close()
+        d = os.path.join(R, "twostep", run); os.makedirs(d)
+        if two:
+            os.symlink(os.path.join(arms["sage-twostep"]["out"], "results.sage.tsv"), os.path.join(d, "results.sage.tsv"))
+            os.symlink(os.path.join(arms["twostep-db"]["out"], "db.fasta"), os.path.join(d, "db.fasta"))
+            r1, r2 = rec("twostep-db"), rec("sage-twostep")
+            open(os.path.join(d, "time.txt"), "w").write(f"{round(r1['wall_s'] + r2['wall_s'], 2)} {r2['peak_rss_kb']}\n")
+        else:   # comparator not run: empty placeholders
+            open(os.path.join(d, "results.sage.tsv"), "w").write("peptide\tproteins\tlabel\tpeptide_q\n")
+            open(os.path.join(d, "db.fasta"), "w").close()
     src_p = man["splits.tsv"]["path"]
     with open(src_p) as f, open(os.path.join(M, "splits.tsv"), "w") as o:
         rd = csv.DictReader(f, delimiter="\t"); w = csv.DictWriter(o, rd.fieldnames, delimiter="\t", lineterminator="\n")
@@ -57,7 +66,7 @@ def evaluate(tasks, bm, ev, out, here):
     assert code.count(old) == 1
     open(os.path.join(out, "substitution.txt"), "w").write(
         f"score_heldout.py sha256 {hashlib.sha256(code.encode()).hexdigest()}\nexecuted with {old!r} -> META = <view>/meta\n"
-        f"interpreter: {ev.get("python", sys.executable)}\nargv: <view>/R dev\ntwo-step comparator: not run (placeholders; *_twostep set to NA)\n")
+        f"interpreter: {ev.get("python", sys.executable)}\nargv: <view>/R dev\ntwo-step comparator: {'arms twostep-db + sage-twostep' if two else 'not run (placeholders; *_twostep set to NA)'}\n")
     patched = os.path.join(view, "score_heldout_view.py"); open(patched, "w").write(code.replace(old, f"META = {M!r}"))
     with open(os.path.join(out, "stdout.txt"), "w") as so:
         py = ev.get("python", sys.executable)   # the script needs pandas (not in the system python3)
@@ -68,7 +77,7 @@ def evaluate(tasks, bm, ev, out, here):
     res = os.path.join(R, "results")
     rows = list(csv.DictReader(open(os.path.join(res, "heldout_runs.tsv")), delimiter="\t"))
     keep = [c for c in rows[0] if c not in TIME_COLS]
-    for r in rows:
+    for r in rows if not two else []:
         for c in ("hit_twostep", "E3_twostep"):
             r[c] = "NA"
     with open(os.path.join(out, "per_run.tsv"), "w") as f:
@@ -81,7 +90,7 @@ def evaluate(tasks, bm, ev, out, here):
     with open(os.path.join(out, "summary.tsv"), "w") as f:
         f.write("group\t" + "\t".join(cols) + "\n")
         for grp, v in sorted(s.items()):
-            f.write(grp + "\t" + "\t".join("NA" if "twostep" in c else
+            f.write(grp + "\t" + "\t".join("NA" if "twostep" in c and not two else
                                            (f"{v[c]:.4f}" if isinstance(v.get(c), float) else str(v.get(c, ""))) for c in cols) + "\n")
     v = os.path.join(res, "heldout_verdict.json")
     if os.path.exists(v):

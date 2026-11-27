@@ -13,4 +13,4 @@ external:
   - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD069532
     glob: '*.fasta'
     role: reference
-    provenance: 'item5-broccoli databases (02_build_dbs.py, 2026-11-19; copied from data:/scratch/kohlbach/broc/db): A_plant_ctrl (plant + shuffled control), B_micro (plant + microbiome fungi + out-group fungi + shuffled controls), plant/micro/outgrp for 05_analyze.py'
+    provenance: 'item5-broccoli databases (02_build_dbs.py, 2026-11-19; copied from data:/scratch/kohlbach/broc/db): A_plant_ctrl (plant + shuffled control), B_micro (plant + microbiome fungi + out-group fungi + shuffled controls), plant/micro/outgrp for 05_analyze.py; G_gwh_ctrl (2026-11-27, tools/build_gwh_db.py): plant set with BRAOL replaced by the B. oleracea var. italica protein calls of NGDC GWH assembly GWHBKLA00000000 (GWH 26384, 59,398 proteins; GWHBKLA00000000.Protein.faa.gz sha256 0ca8cb13..., from Dave Tabb''s Drive share, copy in fastag-deepexam/data/tabb-drive/PXD069532-GWHBKLA00000000) + shuffled control'

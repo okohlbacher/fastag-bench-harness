@@ -9,6 +9,9 @@ tools:                        # non-FASTag task tools (arms with `tool:`); a bac
     path: /ceph/ibmi/abi/oliver/opt/sage-0.14.7/sage-v0.14.7-x86_64-unknown-linux-gnu/sage
     version: 0.14.7           # directory name; the binary prints 0.14.6 (recorded in record.json)
     env: {RUST_MIN_STACK: 268435456}   # the BoneDB search died with "thread has overflowed its stack" (SIGABRT) on 16 of ~45 runs
+  python:                     # stdlib helper scripts as task steps (args start with -I, {harness:tools/<script>.py}), e.g. the two-step DB filter
+    path: /usr/bin/python3
+    version: 3.12.3           # IBMI nodes (Ubuntu 24.04)
 
 backends:
   ibmi:                       # IBMI interactive nodes over ssh; each slot is one worker under waitcheck.sh run
@@ -28,6 +31,9 @@ backends:
   sciex:                      # Sage BoneDB searches peak at ~400 GB resident: one per node with >= 800 GB available
     # (the SIGABRTs of 2026-11-26 were Rust worker-stack overflows, fixed by tools.sage.env, not memory)
     {type: ssh, hosts: {spock: 1, data: 1, ibminode05: 1, ibminode06: 1}, threads: 32, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
+  ffpe:                       # full FFPE survey: staging a ~7.6 GB Bulk.zip member takes ~25 min, FASTag ~1 min, so many slots
+    {type: ssh, hosts: {ibminode05: 6, spock: 3}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local

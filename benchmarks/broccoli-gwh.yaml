@@ -1,0 +1,20 @@
+# Broccoli re-placement (PXD069532, all 12 runs): arm A = item5 run A (UniProt plant set + shuffled control, same
+# arguments as broccoli.yaml A); arm G = the same placement on G_gwh_ctrl.fasta (BRAOL replaced by the var. italica
+# protein calls of GWH assembly GWHBKLA00000000, Dave Tabb's pointer of 2026-11-26; tools/build_gwh_db.py).
+dataset: PXD069532
+fastag: ['1.16.3']
+inputs: {match: '^2025056\d\d\.mzML$', role: run}
+arms:
+  - name: A
+    args: [-in, '{input}', -out, '{out}/A.tags.tsv', -extension, '3', -fragment_tolerance, '60',
+           -fragment_tolerance_unit, ppm, -recon_min_length, '6', -threads, '{threads}', -no_progress,
+           -recon_fasta, '{ref:A_plant_ctrl.fasta}', -recon_out, '{out}/A.recon.tsv',
+           -shortlist_out, '{out}/A.shortlist.tsv', -fasta_out, '{out}/A.reduced.fasta',
+           -census, -census_score, -qc_out, '{out}/A.qc.tsv',
+           -species, -species_call, decoy, -species_out, '{out}/A.species.tsv']
+  - name: G
+    args: [-in, '{input}', -out, '{out}/G.tags.tsv', -extension, '3', -fragment_tolerance, '60',
+           -fragment_tolerance_unit, ppm, -recon_min_length, '6', -threads, '{threads}', -no_progress,
+           -recon_fasta, '{ref:G_gwh_ctrl.fasta}', -recon_out, '{out}/G.recon.tsv',
+           -shortlist_out, '{out}/G.shortlist.tsv', -fasta_out, '{out}/G.reduced.fasta']
+evaluate: {evaluator: broccoli_gwh, emax: [0.1, all]}

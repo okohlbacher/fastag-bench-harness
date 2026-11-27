@@ -1,0 +1,30 @@
+# Metaproteomics shortlist vs the two-step comparator (PREREG-shortlist S3), PXD045390 matrix M2, all 8 dev runs
+# (samples M2_7, M2_8; held-out runs are never scored here). Arms fastag / sage-full / sage-reduced as in
+# meta-shortlist.yaml; two-step = proteins with a target PSM at Sage protein_q <= 0.05 in the per-run full search
+# (tools/twostep_db.py, heldout.sh step 5 logic), then the same Sage search on that database.
+dataset: PXD045390
+inputs: {match: '^BK004_M2_[78][A-D]_1ug_Run1\.mzML$', role: run-mzml}
+fastag: ['1.16.3']
+arms:
+  - name: fastag
+    args: [-in, '{input}', -recon_fasta, '{ref:M2_full.fasta}', -recon_out, '{out}/recon.tsv', -out, '{out}/tags.tsv',
+           -shortlist_out, '{out}/shortlist.tsv', -fasta_out, '{out}/reduced.fasta', -tag_length, '4', -extension, '6',
+           -recon_min_length, '6', -shortlist_max_evalue, '100', -shortlist_min_spectra, '1', -shortlist_gapped,
+           -shortlist_parsimony, none, -recon_missed_cleavages, '2', -threads, '{threads}', -no_progress]
+    post: {drop: [tags.tsv, recon.tsv]}
+  - name: sage-full
+    tool: sage
+    args: ['{harness:benchmarks/inputs/meta-sage-M2.json}', -f, '{ref:M2_full.fasta}', -o, '{out}', '{input}']
+  - name: sage-reduced
+    tool: sage
+    after: fastag
+    args: ['{harness:benchmarks/inputs/meta-sage-M2.json}', -f, '{dep}/reduced.fasta', -o, '{out}', '{input}']
+  - name: twostep-db
+    tool: python
+    after: sage-full
+    args: [-I, '{harness:tools/twostep_db.py}', '{dep}/results.sage.tsv', '{ref:M2_full.fasta}', '{out}/db.fasta', '0.05']
+  - name: sage-twostep
+    tool: sage
+    after: twostep-db
+    args: ['{harness:benchmarks/inputs/meta-sage-M2.json}', -f, '{dep}/db.fasta', -o, '{out}', '{input}']
+evaluate: {evaluator: meta, group: M2, python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3}   # pandas 2.2.3
