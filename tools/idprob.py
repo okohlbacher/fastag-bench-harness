@@ -47,7 +47,7 @@ def load(path, group_of):
     med = g.transform("median"); iqr = g.transform(lambda x: x.quantile(0.75) - x.quantile(0.25))
     d["rt_dist"] = (d["rt"] - med).abs() / (iqr / 2).replace(0, np.nan)
     d["rt_dist"] = d["rt_dist"].fillna(d["rt_dist"].median())
-    d["neg_log_best_e"] = -np.log10(d["best_evalue"].where(d["best_evalue"] > 0)).fillna(-np.log10(20) - 1)
+    d["neg_log_best_e"] = (-np.log10(d["best_evalue"].where(d["best_evalue"] > 0))).fillna(-np.log10(20) - 1)
     d["tagged"] = (d["best_evalue"] <= 0.01).astype(int)
     d["group"] = d["run"].astype(str).map(group_of).astype("category")
     return d
@@ -143,19 +143,22 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pandey"); ap.add_argument("cptac"); ap.add_argument("out")
     ap.add_argument("--train-rows", type=int, default=3000000); ap.add_argument("--seed", type=int, default=20261127)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    P = load(a.pandey, pandey_group); C = load(a.cptac, cptac_group)
+    P = load(a.pandey, pandey_group); C = load(a.cptac, cptac_group) if a.cptac != "-" else None   # "-": Pandey only
+    sets = [("PXD000561", P)] + ([("PXD001945", C)] if C is not None else [])
     rows = []
-    for name, d in (("PXD000561", P), ("PXD001945", C)):
+    for name, d in sets:
         t = d["tagged"] == 1
         rows.append(dict(dataset=name, runs=d["run"].nunique(), ms2=len(d), identified=int(d["identified"].sum()),
                          tagged=int(t.sum()), p_id_given_tagged=d.loc[t, "identified"].mean(),
                          p_id_given_untagged=d.loc[~t, "identified"].mean(), p_id=d["identified"].mean()))
     pd.DataFrame(rows).to_csv(os.path.join(a.out, "p_id_tagged.tsv"), sep="\t", index=False, float_format="%.4f")
-    pd.DataFrame(feature_aucs(P, "PXD000561") + feature_aucs(C, "PXD001945")).to_csv(
+    pd.DataFrame([r for name, d in sets for r in feature_aucs(d, name)]).to_csv(
         os.path.join(a.out, "auc_features.tsv"), sep="\t", index=False, float_format="%.4f")
     res, cal, imp = [], [], []
-    for name, (tr, te) in (("pandey_by_tissue", split(P, a.seed)), ("cptac_by_patient", split(C, a.seed)),
-                           ("pandey_to_cptac", (P, C))):
+    splits = [("pandey_by_tissue", split(P, a.seed))]
+    if C is not None:
+        splits += [("cptac_by_patient", split(C, a.seed)), ("pandey_to_cptac", (P, C))]
+    for name, (tr, te) in splits:
         r, c, i = evaluate_split(name, tr, te, a.train_rows, a.seed, a.out)
         res += r; cal += c; imp += i
         print(name, [(x["model"], round(x["pooled_auc"], 4)) for x in r], flush=True)
