@@ -31,17 +31,22 @@ def fetch(item, root):
         have = os.path.getsize(part) if os.path.exists(part) else 0
         try:
             req = urllib.request.Request(url, headers={"Range": f"bytes={have}-"} if have else {})
-            with urllib.request.urlopen(req, timeout=120) as r, open(part, "ab" if have else "wb") as o:
+            r = urllib.request.urlopen(req, timeout=120)
+            if have and r.status != 206:      # server ignored the range: start over instead of appending
+                have = 0
+            with r, open(part, "ab" if have else "wb") as o:
                 for b in iter(lambda: r.read(1 << 22), b""):
                     o.write(b)
             if os.path.getsize(part) == size:
                 break
-        except OSError:
+        except OSError as e:
+            print(f"retry {path} at {have} bytes: {e}", flush=True)
             time.sleep(min(120, 15 * (attempt + 1)))
-    if not os.path.exists(part) or os.path.getsize(part) != size or md5(part) != want:
+    got = os.path.getsize(part) if os.path.exists(part) else -1
+    if got != size or md5(part) != want:
         if os.path.exists(part):
             os.unlink(part)
-        return f"FAILED {path}"
+        return f"FAILED {path} (size {got} of {size}{', md5 mismatch' if got == size else ''})"
     os.replace(part, dst)
     return f"ok {path}"
 
