@@ -41,6 +41,9 @@ backends:
   tagyield128:                # owner's request (2026-11-27): one FASTag run at a time per node at -threads 128
     {type: ssh, hosts: {data: 1}, threads: 128, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  tagyield12x16:              # owner's decision (2026-11-27, replaces tagyield128 for the Pandey census run): 12 workers x 16 threads
+    {type: ssh, hosts: {data: 12}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2
