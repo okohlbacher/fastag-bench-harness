@@ -1,0 +1,12 @@
+# Mass-shift survey on every PXD045734 run (the mirror's OpenMS FileConverter mzML), with the blindmod-045734
+# arguments (dev2) so its two donor-4068 tasks are the same tasks. For the GUI's pooled By-residue matrix
+# (FASTag PR feat/pooled-residue-matrix): the delta.tsv of each run. No truth, no evaluator.
+dataset: PXD045734
+inputs: {match: '\.mzML$', role: run-mzml}
+fastag: ['1.16.2']
+params:
+  dev2: [-in, '{input}', -out, '{out}/tags.tsv', -fragment_tolerance, '20', -fragment_tolerance_unit, ppm,
+         -extension, '3', -variable_modifications, 'Oxidation (M)', 'Deamidated (N)', 'Deamidated (Q)',
+         -recon_fasta, '{ref:uniprot-human-22.fasta}', -recon_localize, -recon_out, '{out}/recon.tsv',
+         -delta_out, '{out}/delta.tsv', -delta_spectra_out, '{out}/spectra.tsv', -threads, '{threads}', -no_progress]
+post: {drop: [tags.tsv]}
