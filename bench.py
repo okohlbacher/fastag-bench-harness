@@ -13,7 +13,7 @@ output on node-local scratch, and renames it into place only on success, with re
 depends on a coordinator: `run` only writes a content-addressed plan and starts workers; workers take a
 static shard of the plan, so any number of reruns, crashes or concurrent runs converge on the same tree.
 """
-import argparse, glob, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, time
+import argparse, glob, gzip, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, time
 import urllib.request
 
 import yaml
@@ -477,6 +477,17 @@ def post(steps, od):
             for line in fh:
                 rows += 1; ids.add(line.split("\t", 1)[0])
         json.dump({"tag_rows": rows, "tagged_spectra": len(ids)}, open(os.path.join(od, "tags.summary.json"), "w"))
+    if "top_tags" in steps:     # first n rows of each spectrum (FASTag sorts a spectrum's rows by E-value), gzipped
+        s = steps["top_tags"]; n = int(s.get("n", 5))
+        with open(os.path.join(od, s["file"])) as fh, gzip.open(os.path.join(od, s["out"]), "wt") as o:
+            o.write(fh.readline()); last, k = None, 0
+            for line in fh:
+                sid = line.split("\t", 1)[0]
+                if sid != last:
+                    last, k = sid, 0
+                if k < n:
+                    o.write(line)
+                k += 1
     for g in steps.get("drop", []):
         for f in glob.glob(os.path.join(od, g)):
             os.unlink(f)

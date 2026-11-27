@@ -35,6 +35,9 @@ backends:
   ffpe:                       # full FFPE survey: staging a ~7.6 GB Bulk.zip member takes ~25 min, FASTag ~1 min, so many slots
     {type: ssh, hosts: {ibminode05: 6, spock: 3}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  tagyield:                   # tagyield-psms full set (2205 PXD000561 RAWs, ~35 s each): data only (spock/ibminode05 carry ffpe-full)
+    {type: ssh, hosts: {data: 10}, threads: 12, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2

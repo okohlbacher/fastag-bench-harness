@@ -1,0 +1,10 @@
+# Tag yield vs PSMs, pilot: 10 PXD000561 runs spread over the 2205 runs with a Tabb MSFragger pepXML
+# (the 7 RAWs MSFragger cannot use have none and are not in the list). FASTag defaults + QC; the task keeps the
+# 5 best tags per spectrum (tags.top.tsv.gz). Truth: tabb-pepxml/<run>.psms.tsv.gz (datasets/PXD000561.yaml).
+dataset: PXD000561
+inputs: {list: inputs/tagyield-pandey-pilot.tsv}
+fastag: ['1.16.3']
+params:
+  default: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 5, out: tags.top.tsv.gz}, drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_psms, psm_q: 0.01, tag_e: 0.01}

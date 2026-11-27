@@ -5,3 +5,9 @@ instrument: Thermo LTQ Orbitrap Velos / Elite
 fetch: ['\.raw$', '\.xml$', 'sdrf', '\.xls$']
 roles: [['\.raw$', run], ['\.xml$', truth], ['.', metadata]]
 runs: '\.raw$'
+external:
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000561/refs/tabb-pepxml/psms
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb
+    name_prefix: tabb-pepxml/
+    provenance: D. Tabb MSFragger 4.4.1 pepXMLs (Drive zip sha256 26a320d3..., fetched 2026-11-27, refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py (top hit, per-RAW target-decoy q on expect)

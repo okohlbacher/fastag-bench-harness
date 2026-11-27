@@ -52,6 +52,7 @@ IBMI node (it needs the Ceph manifests); the ssh backend starts workers from the
 | `evaluators/<name>.py` | `evaluate(tasks, bm, ev, out, here)`; `vendor/` holds the unmodified earlier scripts they call |
 | `tools/survey.py` | mirror vs PRIDE file list (read-only) |
 | `tools/fetch_plan.py` | missing files per data set, sizes, 3 TB / 8 TB stop rule, `pxd get --file-list` inputs |
+| `tools/tabb_pepxml.py` | PSM tables (top hit, decoy flag, per-RAW q) from Dave Tabb's pepXML zip, read in place |
 | `tools/manifest.py` | `manifests/<ACC>.tsv`: file, size, checksum (`md5:` PRIDE or `sha256:`), role, path, status |
 
 ## Add a data set
@@ -88,6 +89,7 @@ fastag: ['1.16.1']
 params:                                     # name -> argument list; {input} {out} {threads} are filled in
   default: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -threads, '{threads}']
 post: {count_tags: tags.tsv, drop: [tags.tsv]}                    # optional reductions inside the task
+# also: top_tags: {file: tags.tsv, n: 5, out: tags.top.tsv.gz} keeps the n best rows per spectrum, gzipped
 evaluate: {evaluator: qc}
 ```
 
@@ -117,7 +119,7 @@ bench.py evaluate qc-561 --backend ibmi [--partial]
 | meta-shortlist | PXD045390 | meta | item7-metaproteomics/score_heldout.py (dev mode, documented path substitution) | Sage full-DB arm vs Sage reduced arm (`after: fastag`) |
 | labels-000001, labels-031575 | PXD000001, PXD031575 | labels (new) | - (label-discovery scripts score -label_discovery_out, removed in FASTag 1.14) | deposited metadata / MaxQuant zips (tools/truth_labels_031575.py) |
 | silac-067551 | PXD067551 | silac (new) | - | deposited FragPipe protein tables (K8/R10 assignments) |
-| tagyield-psms | PXD000561 | tagyield_psms (stub) | - | Dave Tabb's pepXMLs (not arrived) |
+| tagyield-psms-pilot, tagyield-psms | PXD000561 | tagyield_psms (new) | - | Dave Tabb's MSFragger 4.4.1 pepXMLs (2205 runs; tools/tabb_pepxml.py: per-RAW target-decoy q on expect) |
 
 Evaluators that need pandas set `evaluate.python` (the mokapot env); system python3 on the nodes has none.
 Memory: a Sage BoneDB search takes ~400 GB; two in parallel on ibminode05 (1 TB) aborted one (rerun ok).
