@@ -108,9 +108,16 @@ def one(job):
                 feat_rows += 1
         os.replace(op + ".tmp", op)
     rec = json.load(open(os.path.join(tdir, "record.json")))
+    ms2 = ""
+    for line in open(os.path.join(tdir, "qc.tsv")):
+        c = line.rstrip("\n").split("\t")
+        if len(c) > 2 and c[0] == "qc" and c[1] == "count_ms2":
+            ms2 = int(c[2])
     return dict(run=run, arm=arm, n_id=len(ids), cnt={f"{a}|{b}": v for (a, b), v in cnt.items()}, lens=lens,
-                feat_rows=feat_rows, wall_s=rec["wall_s"], rss=round(rec["peak_rss_kb"] / 1024), host=rec["host"],
-                ver=rec["fastag_version"].splitlines()[0])
+                feat_rows=feat_rows, wall_s=rec["wall_s"], user_s=rec.get("user_s", ""), sys_s=rec.get("sys_s", ""),
+                stage_s=rec.get("stage_s", ""), staged_via=rec.get("staged_via", ""), threads=rec.get("threads", ""),
+                size=rec.get("size", ""), ms2=ms2, rss=round(rec["peak_rss_kb"] / 1024), host=rec["host"],
+                started=rec.get("started", ""), ver=rec["fastag_version"].splitlines()[0])
 
 
 def evaluate(tasks, bm, ev, out, here):
@@ -175,6 +182,12 @@ def evaluate(tasks, bm, ev, out, here):
         os.unlink(os.path.join(fdir, fn))
     os.rmdir(fdir)
     with open(os.path.join(out, "timing.tsv"), "w") as f:
-        f.write("arm\trun\twall_s\tpeak_rss_mb\thost\tfastag_version\n")
+        # FASTag process only (wall, user+sys CPU, peak RSS); staging (copy from Ceph to node-local scratch) apart
+        f.write("arm\trun\thost\tthreads\tfastag_version\tstarted\tinput_bytes\tms2\twall_s\tuser_s\tsys_s\tcpu_s\t"
+                "peak_rss_mb\tspectra_per_s\tstage_s\tstaged_via\n")
         for r in res:
-            f.write(f"{r['arm']}\t{r['run']}\t{r['wall_s']}\t{r['rss']}\t{r['host']}\t{r['ver']}\n")
+            cpu = (r["user_s"] or 0) + (r["sys_s"] or 0)
+            sps = f"{r['ms2'] / r['wall_s']:.0f}" if r["ms2"] != "" and r["wall_s"] else "NA"
+            f.write(f"{r['arm']}\t{r['run']}\t{r['host']}\t{r['threads']}\t{r['ver']}\t{r['started']}\t{r['size']}\t"
+                    f"{r['ms2']}\t{r['wall_s']}\t{r['user_s']}\t{r['sys_s']}\t{cpu:.2f}\t{r['rss']}\t{sps}\t"
+                    f"{r['stage_s']}\t{r['staged_via']}\n")
