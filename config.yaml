@@ -51,6 +51,7 @@ backends:
     max_parallel: 40
     setup: 'module purge'
     path_map: {/ceph/ibmi/abi/oliver/fastag-bench/refs: /pfs/10/work/tu_iisko01-fastag-bench/refs}
+    tools: {sage: {path: /pfs/10/work/tu_iisko01-fastag-bench/tools/sage-0.14.7/sage}}   # same binary (sha256 d3820543...)
 
   binac2-smp:                 # BinAC2 high-memory nodes (smp01-16, 2 TB, 96 cores) for the ~400 GB Sage BoneDB searches
     type: slurm
@@ -65,3 +66,4 @@ backends:
     max_parallel: 8
     setup: 'module purge'
     path_map: {/ceph/ibmi/abi/oliver/fastag-bench/refs: /pfs/10/work/tu_iisko01-fastag-bench/refs}
+    tools: {sage: {path: /pfs/10/work/tu_iisko01-fastag-bench/tools/sage-0.14.7/sage}}   # same binary (sha256 d3820543...)
