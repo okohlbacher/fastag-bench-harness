@@ -331,6 +331,9 @@ def stage(b, t, d):
         zip_member(op, lho, t["size"], t["checksum"].split(":", 1)[1], dst)
         return dst
     src = path if os.path.isabs(path) else os.path.join(b["data"], t["dataset"], path)
+    for a_, z_ in b.get("path_map", {}).items():   # absolute (external) paths on another cluster
+        if src.startswith(a_):
+            src = expand(z_) + src[len(a_):]
     dst = os.path.join(d, os.path.basename(src))
     (shutil.copytree if os.path.isdir(src) else shutil.copyfile)(src, dst)
     if os.path.isfile(dst) and os.path.getsize(dst) != t["size"]:

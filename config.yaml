@@ -50,3 +50,18 @@ backends:
     time: '04:00:00'
     max_parallel: 40
     setup: 'module purge'
+    path_map: {/ceph/ibmi/abi/oliver/fastag-bench/refs: /pfs/10/work/tu_iisko01-fastag-bench/refs}
+
+  binac2-smp:                 # BinAC2 high-memory nodes (smp01-16, 2 TB, 96 cores) for the ~400 GB Sage BoneDB searches
+    type: slurm
+    login: binac2j
+    root: /pfs/10/work/tu_iisko01-fastag-bench
+    data: /pfs/10/work/tu_iisko01-fastag-bench/data/PXD
+    partition: compute
+    cpus_per_task: 96          # whole smp node: 48 physical cores; --mem above 503 GB only fits smp nodes
+    threads: 48
+    mem: 1000G
+    time: '04:00:00'
+    max_parallel: 8
+    setup: 'module purge'
+    path_map: {/ceph/ibmi/abi/oliver/fastag-bench/refs: /pfs/10/work/tu_iisko01-fastag-bench/refs}
