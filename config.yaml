@@ -38,6 +38,9 @@ backends:
   tagyield:                   # tagyield-psms full set (2205 PXD000561 RAWs, ~35 s each): data only (spock/ibminode05 carry ffpe-full)
     {type: ssh, hosts: {data: 10}, threads: 12, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  tagyield128:                # owner's request (2026-11-27): one FASTag run at a time per node at -threads 128
+    {type: ssh, hosts: {data: 1}, threads: 128, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2

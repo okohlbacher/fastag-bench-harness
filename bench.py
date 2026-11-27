@@ -488,6 +488,12 @@ def post(steps, od):
                 if k < n:
                     o.write(line)
                 k += 1
+    for g in steps.get("gzip", []):   # keep a large table gzipped (e.g. tags.census.tsv -> tags.census.tsv.gz)
+        f = os.path.join(od, g)
+        if os.path.exists(f):
+            with open(f, "rb") as fh, gzip.open(f + ".gz", "wb") as o:
+                shutil.copyfileobj(fh, o, 1 << 20)
+            os.unlink(f)
     for g in steps.get("drop", []):
         for f in glob.glob(os.path.join(od, g)):
             os.unlink(f)

@@ -1,0 +1,16 @@
+# D. Tabb follow-up (2026-11-27): top-N tag agreement and per-spectrum identification features, PXD000561 (Pandey).
+# Arm census: all 2205 runs with a Tabb pepXML, FASTag defaults + QC + -census on the census tic/xrea dev build
+# (FASTag PR feat/census-tic-xrea, CI artifact; census format 4); the 25 best tags per spectrum are kept.
+# Arm ext6: -extension 6 (the shortlist recipe's documented value) on every 10th run of the same list (221 runs).
+# Truth: tabb-pepxml/<run>.psms.tsv.gz (datasets/PXD000561.yaml). Models: tools/idprob.py on features.tsv.gz.
+dataset: PXD000561
+fastag: ['census-xrea-f2541d5a']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-pandey-all.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+  - name: ext6
+    inputs: {list: inputs/tagyield-pandey-ext.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -extension, '6', -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_topn, psm_q: 0.01, tag_e: 0.01, features_arm: census, procs: 48}
