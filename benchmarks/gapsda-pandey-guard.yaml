@@ -1,0 +1,11 @@
+# gaps-da guard G1 (PREREG-gaps-da.md): at 20 ppm (Pandey, Orbitrap HCD) -gaps_da off must leave every output
+# byte-identical. 30 runs (inputs/gapsda-pandey-guard.tsv). Whole tag TSV kept (gzipped) for the comparison.
+dataset: PXD000561
+fastag: ['gapsda-88433a73']
+interleave: true
+inputs: {list: inputs/gapsda-pandey-guard.tsv}
+arms:
+  - {name: base,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]}
+  - {name: gapsoff, args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps_da, 'off']}
+post: {gzip: [tags.tsv, tags.census.tsv, tags.census_summary.tsv]}
+evaluate: {evaluator: gaps_da_guard, baseline: base, candidate: gapsoff}
