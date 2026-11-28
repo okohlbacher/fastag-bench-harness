@@ -62,6 +62,23 @@ backends:
   gapsda-spock:               # gaps-da (2026-11-28): spock (data leased by the profiling agent), 20 workers x 8 threads
     {type: ssh, hosts: {spock: 20}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  peakbudget-spock:           # peak budget at Da, development only (2026-11-28): spock shared with gaps-da (its held-out not started), 12 workers x 8 threads
+    {type: ssh, hosts: {spock: 12}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-peakbudget, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
+  # placement experiment on data (2026-11-28, output/perf-exp/PLACEMENT.md; benchmarks placement-*): workers x threads,
+  # `pin` (bench.py placement(): numa, physical, cores, smt) and `env` for the tool; each its own tasks root
+  place-a: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # unpinned (as cptac-28x8)
+  place-b: {type: ssh, hosts: {data: 28}, threads: 8, pin: numa, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-b, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # numactl --cpunodebind/--membind, half the workers per socket
+  place-c14: {type: ssh, hosts: {data: 14}, threads: 8, pin: cores, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-c14, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 8 own physical cores per worker, no SMT sibling (112 cores)
+  place-c28: {type: ssh, hosts: {data: 28}, threads: 4, pin: cores, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-c28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 4 own physical cores per worker, no SMT sibling
+  place-p28: {type: ssh, hosts: {data: 28}, threads: 4, pin: physical, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-p28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # all workers on one hardware thread per core (shared set)
+  place-s28: {type: ssh, hosts: {data: 28}, threads: 8, pin: smt, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-s28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 4 own cores with both SMT siblings per worker
+  place-d14: {type: ssh, hosts: {data: 14}, threads: 8, pin: cores, env: {OMP_PROC_BIND: close, OMP_PLACES: cores}, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-d14, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-c14 + OMP_PROC_BIND=close OMP_PLACES=cores
+  place-d28: {type: ssh, hosts: {data: 28}, threads: 8, pin: smt, env: {OMP_PROC_BIND: close, OMP_PLACES: cores}, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-d28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-s28 + OMP_PROC_BIND=close OMP_PLACES=cores
+
+  gapsda-n06:                 # gaps-da guard G1 (byte identity only, no timing): ibminode06, 6 x 8 threads
+    {type: ssh, hosts: {ibminode06: 6}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2

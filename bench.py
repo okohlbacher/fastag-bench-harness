@@ -13,7 +13,7 @@ output on node-local scratch, and renames it into place only on success, with re
 depends on a coordinator: `run` only writes a content-addressed plan and starts workers; workers take a
 static shard of the plan, so any number of reruns, crashes or concurrent runs converge on the same tree.
 """
-import argparse, glob, gzip, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, time
+import argparse, glob, gzip, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, threading, time
 import urllib.request
 
 import yaml
@@ -279,6 +279,57 @@ def tool_env(b, t):
     return {k: str(v) for k, v in c.get("env", {}).items()}
 
 
+def _cpulist(text):
+    out = []
+    for part in text.strip().split(","):
+        if part:
+            a, _, z = part.partition("-"); out += range(int(a), int(z or a) + 1)
+    return out
+
+
+def placement(b, slot):
+    """Backend key `pin` (worker slot `slot` on its host) -> argv prefix for the tool, read from this host's
+    topology and restricted to the worker's own affinity:
+      numa      numactl --cpunodebind=N --membind=N, N = slot mod the number of NUMA nodes (half the slots per
+                socket on a 2-node host)
+      physical  numactl --physcpubind=<one hardware thread of every core> (no SMT siblings; all slots share it)
+      cores     numactl --physcpubind=<`threads` cores of its own, one hardware thread each> --localalloc
+                (disjoint per slot, cores in node order: slot k takes cores k*threads ...; wraps when over)
+      smt       numactl --physcpubind=<threads/2 cores of its own with both SMT siblings> --localalloc (disjoint)
+    Backend key `env` (e.g. {OMP_PROC_BIND: close, OMP_PLACES: cores}) is added to the tool's environment.
+    Neither enters the task id: placement must not change the output."""
+    mode = b.get("pin")
+    if not mode or mode == "none":
+        return []
+    allowed = os.sched_getaffinity(0)
+    sysd = "/sys/devices/system"
+    nodes = {}
+    for d in sorted(glob.glob(f"{sysd}/node/node[0-9]*"), key=lambda x: int(x.rsplit("node", 1)[1])):
+        cpus = [c for c in _cpulist(open(d + "/cpulist").read()) if c in allowed]
+        if cpus:
+            nodes[int(d.rsplit("node", 1)[1])] = cpus
+    if mode == "numa":
+        n = sorted(nodes)[slot % len(nodes)]
+        return ["numactl", f"--cpunodebind={n}", f"--membind={n}"]
+    node_of = {c: n for n, cs in nodes.items() for c in cs}
+    first = {}
+    for c in sorted(allowed):
+        sib = _cpulist(open(f"{sysd}/cpu/cpu{c}/topology/thread_siblings_list").read())
+        first.setdefault(min(sib), c)
+    cores = sorted(first.values(), key=lambda c: (node_of.get(c, 0), c))
+    if mode == "physical":
+        mine = cores
+    elif mode == "cores":
+        t = int(b["threads"]); mine = [cores[(slot * t + i) % len(cores)] for i in range(t)]
+    elif mode == "smt":
+        t = max(1, int(b["threads"]) // 2); own = [cores[(slot * t + i) % len(cores)] for i in range(t)]
+        mine = [x for c in own for x in _cpulist(open(f"{sysd}/cpu/cpu{c}/topology/thread_siblings_list").read())
+                if x in allowed]
+    else:
+        sys.exit(f"backend {b['name']}: unknown pin {mode!r} (numa, physical, cores, smt)")
+    return ["numactl", "--physcpubind=" + ",".join(map(str, sorted(mine))), "--localalloc"]
+
+
 def tool_exe(b, t):
     """[argv prefix], version text. FASTag from the release; other tools from config `tools:` (per backend
     `tools:` overrides), e.g. sage: {path: ..., version: 0.14.7}; `prefix` for interpreters (java -jar)."""
@@ -390,6 +441,9 @@ class _Bounded:
 def run_task(b, t, log=print):
     out = os.path.join(b["tasks"], t["id"])
     if os.path.exists(out):
+        pf = b.get("_pf", {}).pop(t["id"], None)
+        if pf:
+            pf["thread"].join(); shutil.rmtree(pf["dir"], ignore_errors=True)
         return "skip"
     host = socket.gethostname().split(".")[0]
     os.makedirs(b["tasks"], exist_ok=True)
@@ -414,7 +468,17 @@ def run_task(b, t, log=print):
         exe, version = tool_exe(b, t)
         os.makedirs(os.path.join(tmp, "in")); od = os.path.join(tmp, "out"); os.makedirs(od)
         t0 = time.time()
-        dst = stage(b, t, os.path.join(tmp, "in"))
+        pf = b.get("_pf", {}).pop(t["id"], None)   # backend key prefetch: staged while the previous task ran
+        dst = None
+        if pf:
+            pf["thread"].join()
+            if pf.get("dst"):
+                os.rmdir(os.path.join(tmp, "in")); os.rename(os.path.join(pf["dir"], "in"), os.path.join(tmp, "in"))
+                dst = os.path.join(tmp, "in", os.path.relpath(pf["dst"], os.path.join(pf["dir"], "in")))
+                t["via"] = "prefetch, " + t.get("via", "copy")
+            shutil.rmtree(pf["dir"], ignore_errors=True)
+        if dst is None:
+            dst = stage(b, t, os.path.join(tmp, "in"))
         reps = {}
         for r in t.get("refs", []):
             if "harness" in r:
@@ -429,11 +493,11 @@ def run_task(b, t, log=print):
             for k, v in reps.items():
                 a = a.replace(k, v)
             return a.format(**sub)
-        cmd = exe + [fill(a) for a in t["params"]]
+        cmd = b.get("_pin", []) + exe + [fill(a) for a in t["params"]]
         t1 = time.time()
         with open(os.path.join(od, "fastag.log" if t.get("tool", "fastag") == "fastag" else "tool.log"), "w") as lf:
             p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, preexec_fn=_die_with_parent,
-                                 env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp, **tool_env(b, t)))
+                                 env=dict(os.environ, OPENMS_TMPDIR=tmp, TMPDIR=tmp, **tool_env(b, t), **b.get("_env", {})))
             child["p"] = p
             _, status, ru = os.wait4(p.pid, 0)
             p.returncode = os.waitstatus_to_exitcode(status)
@@ -445,6 +509,7 @@ def run_task(b, t, log=print):
                    command=cmd, exit_code=p.returncode, wall_s=round(wall, 2), stage_s=round(stage_s, 2),
                    peak_rss_kb=ru.ru_maxrss, user_s=round(ru.ru_utime, 2), sys_s=round(ru.ru_stime, 2),
                    host=host, backend=b["name"], threads=b["threads"],
+                   placement=dict(pin=b.get("pin"), slot=b.get("_slot"), prefix=b.get("_pin", []), env=b.get("_env", {})),
                    started=time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(t1)))
         if p.returncode != 0:
             fd = os.path.join(b["tasks"], ".failed"); os.makedirs(fd, exist_ok=True)
@@ -506,9 +571,37 @@ def post(steps, od):
 
 # ---------------------------------------------------------------- worker and backends
 
+def prefetch(b, mine, i):
+    """Backend key `prefetch: true`: stage the input of the next unfinished task of this worker (in a thread, into
+    <scratch>/pf-<id>.<host>.<pid>/in) while task i runs; run_task takes it over by rename and records the wait
+    as stage_s. Tasks with refs or dependencies stage themselves."""
+    if b["_pf"]:   # one outstanding prefetch at a time
+        return
+    for t in mine[i + 1:]:
+        if os.path.exists(os.path.join(b["tasks"], t["id"])):
+            continue
+        if t.get("refs") or t.get("dep"):
+            return
+        host = socket.gethostname().split(".")[0]
+        scratch = expand(os.environ.get("BENCH_SCRATCH", b["scratch"]))
+        d = os.path.join(scratch, f"pf-{t['id']}.{host}.{os.getpid()}"); os.makedirs(os.path.join(d, "in"), exist_ok=True)
+        job = {"dir": d}
+
+        def go(job=job, t=t):
+            try:
+                job["dst"] = stage(b, t, os.path.join(job["dir"], "in"))
+            except Exception as e:   # run_task stages again and records the error there
+                job["error"] = f"{type(e).__name__}: {e}"
+        job["thread"] = threading.Thread(target=go, daemon=True); job["thread"].start()
+        b["_pf"][t["id"]] = job
+        return
+
+
 def cmd_worker(cfg, a):
     b = backend_cfg(cfg, a.backend)
     tasks = json.load(open(a.plan))["tasks"]
+    b["_slot"] = a.slot if a.slot is not None else a.shard
+    b["_pin"] = placement(b, b["_slot"]); b["_env"] = {k: str(v) for k, v in b.get("env", {}).items()}
     stems = sorted({t.get("stem", t["input"]) for t in tasks})
     if a.index is not None:   # Slurm array element = one run (all arms of it, in plan order)
         mine = [t for t in tasks if t.get("stem", t["input"]) == stems[a.index]]
@@ -521,7 +614,10 @@ def cmd_worker(cfg, a):
     if a.reverse:   # an extra helper worker can take the plan from the end (duplicates are discarded on rename)
         mine.reverse()
     n = {"ok": 0, "skip": 0, "failed": 0, "blocked": 0}
-    for t in mine:
+    b["_pf"] = {}
+    for i, t in enumerate(mine):
+        if b.get("prefetch"):
+            prefetch(b, mine, i)
         try:
             r = run_task(b, t)
         except Abort as e:
@@ -556,7 +652,7 @@ def cmd_run(cfg, a):
     cfgp = os.path.abspath(a.config)
     if t == "local":
         n = int(b.get("slots", 1))
-        procs = [subprocess.Popen(worker_cmd(cfgp, b, plan, f"--shard {k} --of {n}").split()) for k in range(n)]
+        procs = [subprocess.Popen(worker_cmd(cfgp, b, plan, f"--shard {k} --of {n} --slot {k}").split()) for k in range(n)]
         sys.exit(max(p.wait() for p in procs))
     if t == "ssh":
         slots = [(h_, k) for h_, s in b["hosts"].items() for k in range(int(s))]
@@ -564,7 +660,7 @@ def cmd_run(cfg, a):
         keys = []
         for i, (host, k) in enumerate(slots):
             key = f"bench-{bm['name']}-{h}-{host}-{k}"
-            wc = worker_cmd(cfgp, b, plan, f"--shard {i} --of {len(slots)}")
+            wc = worker_cmd(cfgp, b, plan, f"--shard {i} --of {len(slots)} --slot {k}")
             target = "-" if host == socket.gethostname().split(".")[0] else host
             subprocess.run([launcher, "run", target, key, wc], check=True)
             keys.append((host, key))
@@ -699,6 +795,7 @@ def main():
     p = sp.add_parser("worker"); p.add_argument("plan"); p.add_argument("--backend", required=True)
     p.add_argument("--shard", type=int, default=0); p.add_argument("--of", type=int, default=1)
     p.add_argument("--index", type=int)
+    p.add_argument("--slot", type=int, help="slot on this host (placement, backend key pin); default: --shard")
     p.add_argument("--reverse", action="store_true")
     a = ap.parse_args()
     cfg = load_config(a.config)
