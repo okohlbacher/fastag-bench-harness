@@ -450,7 +450,9 @@ def run_task(b, t, log=print):
                     rec["log_tail"] = open(os.path.join(od, lg), errors="replace").read()[-4000:]
             json.dump(rec, open(os.path.join(fd, f"{t['id']}.{tag}.json"), "w"), indent=1)
             return f"failed:{p.returncode}"
+        t2 = time.time()
         post(t.get("post", {}), od)
+        rec["post_s"] = round(time.time() - t2, 2)   # post steps (top_tags, gzip, drop), not FASTag
         json.dump(rec, open(os.path.join(od, "record.json"), "w"), indent=1, sort_keys=True)
         shutil.copytree(od, part)
         try:

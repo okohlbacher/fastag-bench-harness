@@ -44,6 +44,18 @@ backends:
   tagyield12x16:              # owner's decision (2026-11-27, replaces tagyield128 for the Pandey census run): 12 workers x 16 threads
     {type: ssh, hosts: {data: 12}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  # thread-count sweep for tagyield-census-cptac (owner, 2026-11-28): workers x threads ~ 224 CPUs on data
+  sweep-7x32: {type: ssh, hosts: {data: 7}, threads: 32, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweep-14x16: {type: ssh, hosts: {data: 14}, threads: 16, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweep-28x8: {type: ssh, hosts: {data: 28}, threads: 8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweep-56x4: {type: ssh, hosts: {data: 56}, threads: 4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweep-112x2: {type: ssh, hosts: {data: 112}, threads: 2, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
+  # second sweep pass (census arm only, scratch tasks root that no result reads): the first pass ran out of tasks at 56x4
+  sweepb-28x8: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-sweep, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweepb-56x4: {type: ssh, hosts: {data: 56}, threads: 4, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-sweep, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  sweepb-112x2: {type: ssh, hosts: {data: 112}, threads: 2, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-sweep, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2

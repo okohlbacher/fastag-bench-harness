@@ -1,0 +1,15 @@
+# Thread-count sweep only (census arm of tagyield-census-cptac, same task ids; run on the sweepb-* backends,
+# whose tasks root is tasks-sweep, so no result reads them).
+# D. Tabb follow-up (2026-11-27): top-N tag agreement and per-spectrum identification features, PXD001945 (CPTAC colon, VU; hi-lo: ITMS CID MS2).
+# Arm census: all 1425 runs with a Tabb pepXML, FASTag defaults + QC + -census on the census tic/xrea dev build
+# (FASTag PR feat/census-tic-xrea, CI artifact; census format 4); the 25 best tags per spectrum are kept.
+# Arm ext6: -extension 6 (the shortlist recipe's documented value) on every 10th run of the same list (143 runs).
+# Truth: tabb-pepxml/<run>.psms.tsv.gz (datasets/PXD001945.yaml). Models: tools/idprob.py on features.tsv.gz.
+dataset: PXD001945
+fastag: ['census-xrea-f2541d5a']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-cptac-all.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_topn, psm_q: 0.01, tag_e: 0.01, features_arm: census, procs: 48}
