@@ -5,7 +5,9 @@ output identity of every run against the 1.16.4 r1 run of its set and of that ru
 
 Throughput is over the whole set (t0 = workers started .. t1 = last worker gone): staging, post steps and the tail
 included. Per RAW: FASTag wall and CPU (user + sys) from record.json, mean over all tasks and over the census arm.
-Node load from cpusample.py: other users' CPUs (mean, max), own CPUs (mean). Identity: sha256 of the decompressed
+Node load from cpusample.py: node busy CPUs (mean, from /proc/stat); own CPUs estimated as the tasks' FASTag CPU +
+post step / elapsed; other users' CPUs = node busy - own (includes kernel I/O threads of our staging), and the median
+of the sampler's per-owner column. Identity: sha256 of the decompressed
 tags.top.tsv.gz and tags.census.tsv.gz, and of tags.census_summary.tsv and qc.tsv without their `run<TAB>version`
 line; tasks are paired by (input, arm). Any other differing line is counted and named.
 """
@@ -83,7 +85,7 @@ def main():
             recs[(b, k, rep)] = {(r["input"], r["params_name"]): r for r in p.map(task_row, ds, chunksize=4)}
     cols = ["bench", "backend", "rep", "workers", "threads", "pin", "tasks", "failed", "start", "elapsed_s", "runs_per_h",
             "spectra_per_s", "wall_per_run_s", "cpu_per_run_s", "census_wall_s", "census_cpu_s", "stage_s", "post_s",
-            "rss_med_mb", "rss_max_mb", "own_cpus_mean", "others_cpus_mean", "others_cpus_max", "load1_max",
+            "rss_med_mb", "rss_max_mb", "node_busy_mean", "own_cpus_est", "others_cpus_est", "others_cpus_median", "load1_median",
             "node_avail_min_gb", "version"]
     print("\t".join(cols))
     for b, k, rep, base, tdir in runs:
@@ -95,14 +97,16 @@ def main():
         cs = [r for r in x if r["params_name"] == "census"]
         rss = sorted(r["peak_rss_kb"] / 1024 for r in x)
         m = lambda v: round(sum(v) / len(v), 2) if v else "NA"
+        med = lambda v: sorted(v)[len(v) // 2] if v else "NA"
+        nb = m([float(c[1]) for c in cpu]); own = round(sum(r["user_s"] + r["sys_s"] + r.get("post_s", 0) for r in x) / el, 1)
         row = [b, k, rep, sum(bk["hosts"].values()), bk["threads"], bk.get("pin", "-"), n,
                len(glob.glob(tdir + "/.failed/*.json")), __import__("time").strftime("%H:%M", __import__("time").localtime(t0)),
                el, round(n / el * 3600), round(sum(r.get("ms2", 0) for r in x) / el),
                m([r["wall_s"] for r in x]), m([r["user_s"] + r["sys_s"] for r in x]),
                m([r["wall_s"] for r in cs]), m([r["user_s"] + r["sys_s"] for r in cs]),
                m([r["stage_s"] for r in x]), m([r.get("post_s", 0) for r in x]), round(rss[n // 2]), round(rss[-1]),
-               m([float(c[2]) for c in cpu]), m([float(c[3]) for c in cpu]), max((float(c[3]) for c in cpu), default="NA"),
-               max((float(c[4]) for c in cpu), default="NA"), min((int(c[6]) for c in cpu), default="NA"),
+               nb, own, round(nb - own, 1) if cpu else "NA", med([float(c[3]) for c in cpu]), med([float(c[4]) for c in cpu]),
+               min((int(c[6]) for c in cpu), default="NA"),
                sorted({r["fastag_version"].splitlines()[0] for r in x})[0]]
         print("\t".join(map(str, row)))
     print("\n# identity vs the 1.16.4 r1 run of the same set (paired by input and arm)")

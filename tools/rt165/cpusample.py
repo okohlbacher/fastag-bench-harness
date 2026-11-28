@@ -1,7 +1,9 @@
 """CPU sampler for tools/rt165/run.sh: every INTERVAL s one line
     epoch node_busy_cpus mine_cpus others_cpus load1 used_gb avail_gb
-node_busy from /proc/stat; mine/others from the per-process CPU time (utime+stime+cutime+cstime, so children reaped
-in the interval count with their parent) summed by owner, mine = this uid. Runs until SIGTERM.
+node_busy from /proc/stat (reliable); mine/others from the per-process CPU time (utime+stime) summed by owner, mine =
+this uid. The per-owner columns are indicative only: processes that start and end between samples are missed, and the
+2026-11-28 runs (with cutime+cstime added) double-counted reaped children and spiked; summary.py therefore reports other
+users' CPU as node_busy minus the own CPU of record.json. Runs until SIGTERM.
 
     python3 -I cpusample.py OUT [INTERVAL]
 """
@@ -23,7 +25,7 @@ def procs():
         try:
             uid = os.stat("/proc/" + p).st_uid
             s = open(f"/proc/{p}/stat").read(); f = s[s.rfind(")") + 2:].split()
-            out[int(p)] = (uid, int(f[11]) + int(f[12]) + int(f[13]) + int(f[14]), int(f[19]))
+            out[int(p)] = (uid, int(f[11]) + int(f[12]), int(f[19]))
         except (OSError, IndexError, ValueError):
             pass
     return out
