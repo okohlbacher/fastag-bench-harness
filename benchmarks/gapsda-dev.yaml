@@ -4,7 +4,7 @@
 # FASTag: exp/gaps-da-dev (feat/gaps-da step 0, the output-identical scoring speedup, plus Da-only dev knobs),
 # linux-x64 portable CI artifact. Every arm: defaults + QC + census, as tagyield-census-cptac; 8 threads.
 dataset: PXD001945
-fastag: ['gapsda-dev-c4907428']
+fastag: ['gapsda-dev-b4a6a507']
 interleave: true
 inputs: {list: inputs/gapsda-cptac-dev.tsv}
 arms:
