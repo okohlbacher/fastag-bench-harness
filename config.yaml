@@ -89,6 +89,13 @@ backends:
   place-d14: {type: ssh, hosts: {data: 14}, threads: 8, pin: cores, env: {OMP_PROC_BIND: close, OMP_PLACES: cores}, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-d14, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-c14 + OMP_PROC_BIND=close OMP_PLACES=cores
   place-d28: {type: ssh, hosts: {data: 28}, threads: 8, pin: smt, env: {OMP_PROC_BIND: close, OMP_PLACES: cores}, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-d28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-s28 + OMP_PROC_BIND=close OMP_PLACES=cores
 
+  # runtime rerun 1.16.4 vs 1.16.5 (2026-11-28, output/tabb-pepxml/RUNTIME-1.16.5.md; benchmarks rt165-*, driver
+  # tools/rt165/run.sh): the earlier settings (tagyield 10x12 for Pandey, cptac-28x8) and throughput-84x4, each its own
+  # tasks root (the driver renames it to <tasks>.<bench>.<rep> after a run)
+  rt-10x12: {type: ssh, hosts: {data: 10}, threads: 12, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-10x12, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  rt-28x8: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-28x8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  rt-84x4: {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-84x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   gapsda-n06:                 # gaps-da guard G1 (byte identity only, no timing): ibminode06, 6 x 8 threads
     {type: ssh, hosts: {ibminode06: 6}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 

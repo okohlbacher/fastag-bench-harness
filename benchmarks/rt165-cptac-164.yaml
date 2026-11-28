@@ -1,0 +1,15 @@
+# Runtime rerun 1.16.4 vs 1.16.5 on data (2026-11-28, output/tabb-pepxml/RUNTIME-1.16.5.md; driver tools/rt165/run.sh).
+# All 1,568 tasks of tagyield-census-cptac (as its clean 28x8 run): arm census, the 1,425 CPTAC runs, FASTag defaults +
+# QC + -census (tolerance_by_analyzer on by default: the ITMS CID MS2 are tagged at 0.5 Da), 25 best tags kept; arm
+# ext6, -extension 6 on every 10th run (143). FASTag: the paper build (1.16.4 + census PR #146, CI artifact).
+# Timing only (no evaluate); the task ids of the 1.16.4 file equal those of tagyield-census-cptac.
+dataset: PXD001945
+fastag: ['census-xrea-f2541d5a']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-cptac-all.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+  - name: ext6
+    inputs: {list: inputs/tagyield-cptac-ext.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -extension, '6', -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}

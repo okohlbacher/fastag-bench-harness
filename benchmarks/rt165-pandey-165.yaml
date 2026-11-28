@@ -1,0 +1,11 @@
+# Runtime rerun 1.16.4 vs 1.16.5 on data (2026-11-28, output/tabb-pepxml/RUNTIME-1.16.5.md; driver tools/rt165/run.sh).
+# Census arm of tagyield-census: all 2,205 Pandey runs, FASTag defaults + QC + -census (tolerance_by_analyzer on by
+# default), the 25 best tags per spectrum kept. FASTag: release v1.16.5 (CI artifact of the release-candidate run 46167182248, tree = tag 5a46db96).
+# Timing only (no evaluate); the task ids of the 1.16.4 file equal those of tagyield-census (census arm).
+dataset: PXD000561
+fastag: ['1.16.5-5a46db96']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-pandey-all.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
