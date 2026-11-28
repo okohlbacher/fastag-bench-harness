@@ -575,7 +575,7 @@ def prefetch(b, mine, i):
     """Backend key `prefetch: true`: stage the input of the next unfinished task of this worker (in a thread, into
     <scratch>/pf-<id>.<host>.<pid>/in) while task i runs; run_task takes it over by rename and records the wait
     as stage_s. Tasks with refs or dependencies stage themselves."""
-    if b["_pf"]:   # one outstanding prefetch at a time
+    if any(k != mine[i]["id"] for k in b["_pf"]):   # one prefetch ahead of the task about to run
         return
     for t in mine[i + 1:]:
         if os.path.exists(os.path.join(b["tasks"], t["id"])):

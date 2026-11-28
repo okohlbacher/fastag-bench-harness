@@ -76,6 +76,11 @@ Edit `config.yaml` only:
   `partition`, `cpus_per_task`, `threads`, `mem`, `time`, `max_parallel`, `setup`. `run` copies code,
   config and plan to `<root>` and submits one array element per task; inputs must be staged there first
   (`pxd stage ACC --files ... --to <login>:<data>/ACC`), using the mirror layout `<data>/<ACC>/raw/`.
+- placement (ssh and local backends): `pin: numa` (numactl --cpunodebind/--membind, slot k on node k mod nodes),
+  `physical` (one hardware thread per core, shared), `cores` (`threads` own physical cores per slot), `smt` (threads/2
+  own cores with both siblings); `env: {...}` for the tool (e.g. OMP_PROC_BIND); `prefetch: true` stages the next
+  input while a task runs. Recorded in record.json (`placement`), not in the task id. Measured in
+  output/perf-exp/PLACEMENT.md (winner: `throughput-84x4`).
 - `type: local` runs `slots` workers on the current machine (smoke tests). Give it its own `tasks` root
   to compare results with another backend.
 

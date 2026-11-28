@@ -65,9 +65,22 @@ backends:
   peakbudget-spock:           # peak budget at Da, development only (2026-11-28): spock shared with gaps-da (its held-out not started), 12 workers x 8 threads
     {type: ssh, hosts: {spock: 12}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-peakbudget, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  throughput-84x4:            # placement winner (2026-11-28, output/perf-exp/PLACEMENT.md): 84 workers x 4 threads, NUMA-bound;
+    # CPTAC with the PR #154 build 20,197 runs/h vs 13,962 at 28x8 (the serial post step of a worker leaves CPUs idle). Release 1.16.4 CPTAC: use place-b (28x8 numa)
+    {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   # placement experiment on data (2026-11-28, output/perf-exp/PLACEMENT.md; benchmarks placement-*): workers x threads,
-  # `pin` (bench.py placement(): numa, physical, cores, smt) and `env` for the tool; each its own tasks root
+  # `pin` (bench.py placement(): numa, physical, cores, smt), `env` for the tool, `prefetch` (stage the next input
+  # while a task runs); each its own tasks root
   place-a: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # unpinned (as cptac-28x8)
+  place-a56: {type: ssh, hosts: {data: 56}, threads: 4, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a56, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # unpinned 56 x 4 (Pandey best in the profiling report)
+  place-a-pf: {type: ssh, hosts: {data: 28}, threads: 8, prefetch: true, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a-pf, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-a + prefetch (next input staged while the current task runs)
+  place-a56-pf: {type: ssh, hosts: {data: 56}, threads: 4, prefetch: true, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a56-pf, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-a56 + prefetch
+  place-b-pf: {type: ssh, hosts: {data: 28}, threads: 8, pin: numa, prefetch: true, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-b-pf, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # as place-b + prefetch
+  place-b56-pf: {type: ssh, hosts: {data: 56}, threads: 4, pin: numa, prefetch: true, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-b56-pf, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 56 x 4, NUMA-bound, prefetch
+  place-a84: {type: ssh, hosts: {data: 84}, threads: 4, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a84, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # unpinned 84 x 4 (rep 2: the worker's serial post step leaves CPUs idle with the PR #154 build)
+  place-b84: {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-b84, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 84 x 4, NUMA-bound
+  place-a112: {type: ssh, hosts: {data: 112}, threads: 2, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a112, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # unpinned 112 x 2
   place-b: {type: ssh, hosts: {data: 28}, threads: 8, pin: numa, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-b, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # numactl --cpunodebind/--membind, half the workers per socket
   place-c14: {type: ssh, hosts: {data: 14}, threads: 8, pin: cores, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-c14, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 8 own physical cores per worker, no SMT sibling (112 cores)
   place-c28: {type: ssh, hosts: {data: 28}, threads: 4, pin: cores, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-c28, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}   # 4 own physical cores per worker, no SMT sibling

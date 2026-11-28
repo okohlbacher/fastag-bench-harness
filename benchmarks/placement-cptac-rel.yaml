@@ -1,0 +1,12 @@
+# Placement experiment on data (2026-11-28, output/perf-exp/PLACEMENT.md): whole-set throughput of one benchmark
+# under worker placements (backends place-*: pin numa/cores/physical/smt, OMP_PROC_BIND/OMP_PLACES). Placement
+# must not change the output: every placement's task folders are compared with the unpinned one (tools/placement/).
+# Arm as the census arm of tagyield-census-cptac (defaults + QC + -census, the 25 best tags per spectrum kept).
+# Inputs: 300 CPTAC runs, every 4.75th of tagyield-cptac-all.tsv; FASTag release 1.16.4.
+dataset: PXD001945
+fastag: ['1.16.4']
+arms:
+  - name: census
+    inputs: {list: inputs/placement-cptac-300.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}

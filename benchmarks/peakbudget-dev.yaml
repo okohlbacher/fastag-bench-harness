@@ -1,0 +1,28 @@
+# Peak budget at Da tolerance, development only (2026-11-28): -max_peaks (default 400) 100/150/200 and
+# -peaks_per_window (default 10) 6/8 on ion-trap MS2, alone and with gaps off (-gaps 0, the gaps-da arm gaps0).
+# PXD001945 CPTAC: every MS2 is ITMS CID, tagged at 0.5 Da under -tolerance_by_analyzer on, so the global options act
+# as Da-only options here. Same 18 development patients / 300 runs as gapsda-dev (inputs/gapsda-cptac-dev.tsv,
+# tools/gaps_da_split.py); held-out patients are not run. Same build and arm template as gapsda-dev (base and gaps0
+# have the gapsda-dev task ids; run on their own tasks root so CPU is measured in the same window).
+dataset: PXD001945
+fastag: ['gapsda-dev-b4a6a507']
+interleave: true
+inputs: {list: inputs/gapsda-cptac-dev.tsv}
+arms:
+  - {name: base,     args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]}
+  - {name: gaps0,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0']}
+  - {name: mp100,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -max_peaks, '100']}
+  - {name: mp150,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -max_peaks, '150']}
+  - {name: mp200,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -max_peaks, '200']}
+  - {name: ppw6,     args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -peaks_per_window, '6']}
+  - {name: ppw8,     args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -peaks_per_window, '8']}
+  - {name: g0mp100,  args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -max_peaks, '100']}
+  - {name: g0mp150,  args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -max_peaks, '150']}
+  - {name: g0mp200,  args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -max_peaks, '200']}
+  - {name: g0ppw6,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -peaks_per_window, '6']}
+  - {name: g0ppw8,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -peaks_per_window, '8']}
+  - {name: ppw9,     args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -peaks_per_window, '9']}   # added after the first evaluation (curve between 8 and 10)
+  - {name: g0ppw9,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0', -peaks_per_window, '9']}
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: gaps_da, psm_q: 0.01, tag_e: 0.01, baseline: base, boot: 2000, procs: 48,
+           python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3}
