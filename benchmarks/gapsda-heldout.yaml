@@ -1,9 +1,9 @@
-# gaps-da held-out test (PREREG-gaps-da.md): -gaps_da off vs the defaults on the 72 held-out CPTAC patients
-# (inputs/gapsda-cptac-heldout.tsv, 1,125 runs; tools/gaps_da_split.py). Frozen FASTag build, 8 threads, interleaved.
+# gaps-da held-out test (PREREG-gaps-da.md): -gaps_da off vs the defaults on 69 of the 72 held-out CPTAC patients
+# (inputs/gapsda-cptac-heldout-frozen.tsv, 1,080 runs: gapsda-cptac-heldout.tsv without the 3 patients measured before the freeze, PREREG-gaps-da.md). Frozen FASTag build, 8 threads, interleaved.
 dataset: PXD001945
 fastag: ['gapsda-88433a73']
 interleave: true
-inputs: {list: inputs/gapsda-cptac-heldout.tsv}
+inputs: {list: inputs/gapsda-cptac-heldout-frozen.tsv}
 arms:
   - {name: base,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]}
   - {name: gapsoff, args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps_da, 'off']}
