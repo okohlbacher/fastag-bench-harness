@@ -184,7 +184,10 @@ def make_plan(cfg, bm):
                 spec["id"] = task_id(spec)
                 by_arm[(arm["name"], spec["stem"], ver)] = spec
                 tasks.append(spec)
-    body = json.dumps({"benchmark": bm["name"], "tasks": tasks}, sort_keys=True, indent=1)
+    plan = {"benchmark": bm["name"], "tasks": tasks}
+    if bm.get("interleave"):
+        plan["interleave"] = True
+    body = json.dumps(plan, sort_keys=True, indent=1)
     return tasks, body, hashlib.sha256(body.encode()).hexdigest()[:12]
 
 
@@ -512,6 +515,9 @@ def cmd_worker(cfg, a):
     else:                     # all arms of a run in one shard, so dependencies resolve in order
         k = {s_: i % a.of for i, s_ in enumerate(stems)}
         mine = [t for t in tasks if k[t.get("stem", t["input"])] == a.shard]
+    if json.load(open(a.plan)).get("interleave"):   # benchmark key `interleave: true`: the arms of one run back to back
+        order = {s_: i for i, s_ in enumerate(stems)}
+        mine.sort(key=lambda t: order[t.get("stem", t["input"])])   # stable: arm order kept within a run
     if a.reverse:   # an extra helper worker can take the plan from the end (duplicates are discarded on rename)
         mine.reverse()
     n = {"ok": 0, "skip": 0, "failed": 0, "blocked": 0}

@@ -59,6 +59,9 @@ backends:
   cptac-28x8:                 # sweep winner (2026-11-28): clean single-setting timed run of all tagyield-census-cptac tasks
     {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-cptac-28x8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 
+  gapsda-spock:               # gaps-da (2026-11-28): spock (data leased by the profiling agent), 20 workers x 8 threads
+    {type: ssh, hosts: {spock: 20}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   local:                      # this machine only (smoke tests); separate tasks root so results can be compared
     type: local
     slots: 2

@@ -1,0 +1,21 @@
+# gaps-da development comparison (2026-11-28): gap strategies for ion-trap MS2 tagged at 0.5 Da
+# (PXD001945 CPTAC, -tolerance_by_analyzer on, every MS2 is ITMS). Development patients only
+# (inputs/gapsda-cptac-dev.tsv: 18 of 90 patients, 300 runs; tools/gaps_da_split.py).
+# FASTag: exp/gaps-da-dev (feat/gaps-da step 0, the output-identical scoring speedup, plus Da-only dev knobs),
+# linux-x64 portable CI artifact. Every arm: defaults + QC + census, as tagyield-census-cptac; 8 threads.
+dataset: PXD001945
+fastag: ['gapsda-dev-c0562c56']
+interleave: true
+inputs: {list: inputs/gapsda-cptac-dev.tsv}
+arms:
+  - {name: base,  args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]}
+  - {name: gaps0, args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps, '0']}
+  - {name: b4n,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_spellings_da, '4', -gap_nearest_da]}
+  - {name: b2n,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_spellings_da, '2', -gap_nearest_da]}
+  - {name: m1,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_masses_da, '1']}
+  - {name: m2,    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_masses_da, '2']}
+  - {name: w05,   args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_window_da, '0.5']}
+  - {name: w025,  args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gap_window_da, '0.25']}
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: gaps_da, psm_q: 0.01, tag_e: 0.01, baseline: base, boot: 2000, procs: 48,
+           python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3}
