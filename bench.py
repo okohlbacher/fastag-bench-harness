@@ -13,7 +13,7 @@ output on node-local scratch, and renames it into place only on success, with re
 depends on a coordinator: `run` only writes a content-addressed plan and starts workers; workers take a
 static shard of the plan, so any number of reruns, crashes or concurrent runs converge on the same tree.
 """
-import argparse, glob, gzip, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, threading, time
+import argparse, glob, gzip, hashlib, io, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, threading, time
 import urllib.request
 
 import yaml
@@ -38,6 +38,7 @@ def load_config(path):
 
 
 def backend_cfg(cfg, name):
+    """Backend `name`; without one (no --backend), the benchmark's `backend` key, else config `default_backend`."""
     name = name or cfg.get("default_backend")
     if name not in cfg["backends"]:
         sys.exit(f"unknown backend {name!r}; configured: {', '.join(cfg['backends'])}")
@@ -519,8 +520,10 @@ def run_task(b, t, log=print):
             json.dump(rec, open(os.path.join(fd, f"{t['id']}.{tag}.json"), "w"), indent=1)
             return f"failed:{p.returncode}"
         t2 = time.time()
-        post(t.get("post", {}), od)
+        lvl = int(b.get("gzip_level", GZ_LEVEL))
+        post(t.get("post", {}), od, lvl)
         rec["post_s"] = round(time.time() - t2, 2)   # post steps (top_tags, gzip, drop), not FASTag
+        rec["post_gzip_level"] = lvl
         json.dump(rec, open(os.path.join(od, "record.json"), "w"), indent=1, sort_keys=True)
         shutil.copytree(od, part)
         try:
@@ -538,7 +541,72 @@ def run_task(b, t, log=print):
             signal.signal(s, h)
 
 
-def post(steps, od):
+GZ_LEVEL = 1   # post-step gzip level; backend key `gzip_level` overrides (not in the task id: only the compressed
+               # bytes change, never the decompressed content; level 9 took ~90 % of the post step, PLACEMENT.md)
+_CHUNK = 1 << 24
+
+
+def _gz(path, level):
+    """gzip writer with mtime 0: the compressed bytes depend only on content and level."""
+    return gzip.GzipFile(path, "wb", compresslevel=level, mtime=0)
+
+
+def _top_tags_text(src, dst, n, level):
+    """Reference implementation (the post step up to 2026-11-30, text mode); used when a chunk holds a CR, which
+    text mode would read as a line break."""
+    with open(src) as fh, _gz(dst, level) as g, io.TextIOWrapper(g) as o:
+        o.write(fh.readline()); last, k = None, 0
+        for line in fh:
+            sid = line.split("\t", 1)[0]
+            if sid != last:
+                last, k = sid, 0
+            if k < n:
+                o.write(line)
+            k += 1
+
+
+def top_tags(src, dst, n, level=GZ_LEVEL):
+    """First n rows of each run of equal first fields (FASTag writes a spectrum's rows together, by E-value), header
+    kept, gzipped. Streams the file in 16 MB blocks as bytes, split at LF only; rows and keys as in _top_tags_text,
+    so the decompressed output is the same (a file with a CR goes to _top_tags_text)."""
+    g = _gz(dst, level)
+    try:
+        with open(src, "rb") as fh:
+            carry, last, k, head = b"", None, 0, True
+            while True:
+                chunk = fh.read(_CHUNK)
+                if b"\r" in chunk:
+                    g.close()
+                    return _top_tags_text(src, dst, n, level)
+                buf = carry + chunk
+                if chunk:
+                    cut = buf.rfind(b"\n") + 1
+                    buf, carry = buf[:cut], buf[cut:]
+                lines = buf.splitlines(True)   # bytes: LF (no CR here); each row keeps its newline, as in text mode
+                if head and lines:
+                    g.write(lines[0]); lines = lines[1:]; head = False
+                out = []
+                for line in lines:
+                    sid = line.split(b"\t", 1)[0]
+                    if sid != last:
+                        last, k = sid, 0
+                    if k < n:
+                        out.append(line)
+                    k += 1
+                g.write(b"".join(out))
+                if not chunk:
+                    return
+    finally:
+        g.close()
+
+
+def gzip_file(f, level=GZ_LEVEL):
+    with open(f, "rb") as fh, _gz(f + ".gz", level) as o:
+        shutil.copyfileobj(fh, o, _CHUNK)
+    os.unlink(f)
+
+
+def post(steps, od, level=GZ_LEVEL):
     """Optional reductions of the raw outputs (benchmark key `post`)."""
     if "count_tags" in steps:   # distinct spectrum ids (first column) and rows of a tag table
         f = os.path.join(od, steps["count_tags"]); ids, rows = set(), 0
@@ -548,22 +616,12 @@ def post(steps, od):
                 rows += 1; ids.add(line.split("\t", 1)[0])
         json.dump({"tag_rows": rows, "tagged_spectra": len(ids)}, open(os.path.join(od, "tags.summary.json"), "w"))
     if "top_tags" in steps:     # first n rows of each spectrum (FASTag sorts a spectrum's rows by E-value), gzipped
-        s = steps["top_tags"]; n = int(s.get("n", 5))
-        with open(os.path.join(od, s["file"])) as fh, gzip.open(os.path.join(od, s["out"]), "wt") as o:
-            o.write(fh.readline()); last, k = None, 0
-            for line in fh:
-                sid = line.split("\t", 1)[0]
-                if sid != last:
-                    last, k = sid, 0
-                if k < n:
-                    o.write(line)
-                k += 1
+        s = steps["top_tags"]
+        top_tags(os.path.join(od, s["file"]), os.path.join(od, s["out"]), int(s.get("n", 5)), level)
     for g in steps.get("gzip", []):   # keep a large table gzipped (e.g. tags.census.tsv -> tags.census.tsv.gz)
         f = os.path.join(od, g)
         if os.path.exists(f):
-            with open(f, "rb") as fh, gzip.open(f + ".gz", "wb") as o:
-                shutil.copyfileobj(fh, o, 1 << 20)
-            os.unlink(f)
+            gzip_file(f, level)
     for g in steps.get("drop", []):
         for f in glob.glob(os.path.join(od, g)):
             os.unlink(f)
@@ -640,7 +698,7 @@ def worker_cmd(cfg_path, b, plan, extra):
 
 
 def cmd_run(cfg, a):
-    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    bm = load_benchmark(cfg, a.benchmark); b = backend_cfg(cfg, a.backend or bm.get("backend"))
     t = b["type"]
     if t == "slurm":
         return run_slurm(cfg, a, b, bm)
@@ -726,7 +784,7 @@ def task_states(b, tasks):
 
 
 def cmd_plan(cfg, a):
-    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    bm = load_benchmark(cfg, a.benchmark); b = backend_cfg(cfg, a.backend or bm.get("backend"))
     tasks, body, h = make_plan(cfg, bm)
     st = task_states(b, tasks) if b["type"] != "slurm" else {}
     for t in tasks:
@@ -735,7 +793,7 @@ def cmd_plan(cfg, a):
 
 
 def cmd_status(cfg, a):
-    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    bm = load_benchmark(cfg, a.benchmark); b = backend_cfg(cfg, a.backend or bm.get("backend"))
     tasks, _, h = make_plan(cfg, bm)
     st = task_states(b, tasks)
     c = {k: list(st.values()).count(k) for k in ("done", "pending", "failed")}
@@ -749,7 +807,7 @@ def cmd_status(cfg, a):
 def cmd_evaluate(cfg, a):
     """Stateless: reads the task folders and truth, writes <results>/<bench>/<backend>-<hash>/ atomically."""
     import importlib.util
-    b = backend_cfg(cfg, a.backend); bm = load_benchmark(cfg, a.benchmark)
+    bm = load_benchmark(cfg, a.benchmark); b = backend_cfg(cfg, a.backend or bm.get("backend"))
     tasks, _, _ = make_plan(cfg, bm)
     st = task_states(b, tasks)
     done = [t for t in tasks if st[t["id"]] == "done"]

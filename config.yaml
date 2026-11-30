@@ -67,7 +67,23 @@ backends:
 
   throughput-84x4:            # placement winner (2026-11-28, output/perf-exp/PLACEMENT.md): 84 workers x 4 threads, NUMA-bound;
     # CPTAC with the PR #154 build 20,197 runs/h vs 13,962 at 28x8 (the serial post step of a worker leaves CPUs idle). Release 1.16.4 CPTAC: use place-b (28x8 numa)
+    # Default (benchmark key `backend`) of the large CPTAC/Pandey sets (tagyield-census, tagyield-census-cptac, tagyield-psms);
+    # tasks root = tasks/ as ibmi, so their finished tasks count. Re-measured after the post-step change (2026-11-30, postfast-*).
     {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
+  # post-step speed-up (2026-11-30, output/perf-exp/PLACEMENT.md "After the post-step change"; tools/postfast/, benchmarks
+  # postfast-*): pf-* run the new harness (code-postfast: post step in bytes, gzip level 1), pb-* the harness before it
+  # (code-postbefore = 44f4181: text mode, gzip level 9); all NUMA-bound, each its own tasks root (the driver renames it to
+  # <tasks>.<BENCH>.<REP>). postchk-*: identity and evaluator check (spock run with the new code; stored placement runs).
+  pf-28x8: {type: ssh, hosts: {data: 28}, threads: 8, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postfast, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pf-28x8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  pf-56x4: {type: ssh, hosts: {data: 56}, threads: 4, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postfast, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pf-56x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  pf-84x4: {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postfast, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pf-84x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  pb-28x8: {type: ssh, hosts: {data: 28}, threads: 8, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postbefore, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pb-28x8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  pb-56x4: {type: ssh, hosts: {data: 56}, threads: 4, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postbefore, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pb-56x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  pb-84x4: {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postbefore, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/pb-84x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  postchk-spock: {type: ssh, hosts: {spock: 24}, threads: 4, code: /ceph/ibmi/abi/oliver/fastag-bench/code-postfast, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-postfast/postchk-spock, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  postchk-ref-cptac: {type: local, slots: 1, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a.placement-cptac-pr154.r1}    # old post step (stored, 1,425 runs)
+  postchk-ref-pandey: {type: local, slots: 1, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-place/place-a.placement-pandey-pr154.r1}  # old post step (stored, 300 runs)
 
   # placement experiment on data (2026-11-28, output/perf-exp/PLACEMENT.md; benchmarks placement-*): workers x threads,
   # `pin` (bench.py placement(): numa, physical, cores, smt), `env` for the tool, `prefetch` (stage the next input
@@ -95,6 +111,8 @@ backends:
   rt-10x12: {type: ssh, hosts: {data: 10}, threads: 12, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-10x12, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   rt-28x8: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-28x8, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
   rt-84x4: {type: ssh, hosts: {data: 84}, threads: 4, pin: numa, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-84x4, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  # FASTag 1.16.6 CPTAC rerun (2026-11-30, output/tabb-pepxml/UPDATE-1.16.6.md): evaluate the finished 84x4 tasks root
+  rt166-84x4-done: {type: local, slots: 1, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-84x4.rt166-cptac-166.r1}
 
   gapsda-n06:                 # gaps-da guard G1 (byte identity only, no timing): ibminode06, 6 x 8 threads
     {type: ssh, hosts: {ibminode06: 6}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}

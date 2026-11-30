@@ -1,0 +1,9 @@
+# FASTag 1.16.6 on Pandey (2026-11-30, output/tabb-pepxml/UPDATE-1.16.6.md): census arm as rt165-pandey-165, release
+# v1.16.6. Identity check against 1.16.5 (ppm MS2: -gaps_da does not apply) and timing at rt-84x4. No evaluate.
+dataset: PXD000561
+fastag: ['1.16.6']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-pandey-all.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}

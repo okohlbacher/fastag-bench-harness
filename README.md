@@ -55,6 +55,7 @@ IBMI node (it needs the Ceph manifests); the ssh backend starts workers from the
 | `tools/tabb_pepxml.py` | PSM tables (top hit, decoy flag, per-RAW q) from Dave Tabb's pepXML zip, read in place |
 | `tools/idprob.py` | identification probability from census features: per-feature AUC, held-out logistic and boosted models, calibration (numpy/pandas/sklearn: mokapot env) |
 | `tools/manifest.py` | `manifests/<ACC>.tsv`: file, size, checksum (`md5:` PRIDE or `sha256:`), role, path, status |
+| `tools/postfast/` | post-step speed-up: throughput driver (`run.sh`, pf-*/pb-* backends), `summary.py` (runs/h, identity vs the stored placement runs), `evalcheck.py` (two evaluator result folders identical) |
 
 ## Add a data set
 
@@ -80,7 +81,9 @@ Edit `config.yaml` only:
   `physical` (one hardware thread per core, shared), `cores` (`threads` own physical cores per slot), `smt` (threads/2
   own cores with both siblings); `env: {...}` for the tool (e.g. OMP_PROC_BIND); `prefetch: true` stages the next
   input while a task runs. Recorded in record.json (`placement`), not in the task id. Measured in
-  output/perf-exp/PLACEMENT.md (winner: `throughput-84x4`).
+  output/perf-exp/PLACEMENT.md (winner: `throughput-84x4`, the default of tagyield-census, tagyield-census-cptac and
+  tagyield-psms via their `backend` key; tasks root tasks/, so `--backend ibmi` and the others still see the same tasks).
+- `code`: the harness copy the workers run (default `<root>/code`), e.g. a development copy next to a running job.
 - `type: local` runs `slots` workers on the current machine (smoke tests). Give it its own `tasks` root
   to compare results with another backend.
 
@@ -98,7 +101,16 @@ post: {count_tags: tags.tsv, drop: [tags.tsv]}                    # optional red
 # also: top_tags: {file: tags.tsv, n: 5, out: tags.top.tsv.gz} keeps the n best rows per spectrum, gzipped;
 #       gzip: [tags.census.tsv] keeps a table gzipped
 evaluate: {evaluator: qc}
+backend: throughput-84x4                    # optional: the backend when no --backend is given (else default_backend)
 ```
+
+Post steps run in the worker after the tool. `top_tags` streams the table as bytes (16 MB blocks, split at LF; a file
+with a CR takes the earlier text-mode path), and both it and `gzip` write gzip level 1 with mtime 0 (`bench.GZ_LEVEL`;
+backend key `gzip_level` overrides; recorded as `post_gzip_level` in record.json). The level is not part of the task id:
+it changes only the compressed bytes, never the decompressed content, which is what every evaluator and identity check
+reads (gzip headers carried mtimes before, so compressed bytes never compared). Level 9 took ~90 % of the step; the
+step is ~6x faster now (output/perf-exp/PLACEMENT.md). FASTag's own `-max_tags 25` gives the same tag rows but changes
+the census (n_found, n_reported, tag_cover, res_cover), qc.tsv and the census summary, so the harness filter stays.
 
 Every combination of input x version x parameter set is a task. Changing any of them (or the input's
 checksum) gives new task ids; nothing old is overwritten.
