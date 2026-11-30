@@ -1,0 +1,13 @@
+# Peak budget at Da, held-out test (PREREG-peakbudget-da.md): -gaps_da off -peaks_per_window_da 9 vs -gaps_da off on the
+# 69 held-out CPTAC patients of the gaps-da split (inputs/gapsda-cptac-heldout-frozen.tsv, 1,080 runs). Frozen FASTag
+# build (PR #179), 8 threads, both arms interleaved per run on one backend in one window.
+dataset: PXD001945
+fastag: ['peakbudget-5a088db5']
+interleave: true
+inputs: {list: inputs/gapsda-cptac-heldout-frozen.tsv}
+arms:
+  - {name: gapsoff,      args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps_da, 'off']}
+  - {name: gapsoff_ppw9, args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress, -gaps_da, 'off', -peaks_per_window_da, '9']}
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: gaps_da, psm_q: 0.01, tag_e: 0.01, baseline: gapsoff, boot: 2000, procs: 48,
+           python: /ceph/ibmi/abi/oliver/envs/mokapot/bin/python3}
