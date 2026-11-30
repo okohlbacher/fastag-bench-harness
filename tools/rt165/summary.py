@@ -1,4 +1,4 @@
-"""Runtime rerun summary (output/tabb-pepxml/RUNTIME-1.16.5.md): one row per run of tools/rt165/run.sh, then the
+"""Runtime rerun summary (output/tabb-pepxml/RUNTIME-1.16.5.md; rt166-* runs of 1.16.6: UPDATE-1.16.6.md): one row per run of tools/rt165/run.sh, then the
 output identity of every run against the 1.16.4 r1 run of its set and of that run against the paper's task folders.
 
     python3 -I tools/rt165/summary.py > logs/rt165/summary.tsv
@@ -74,7 +74,7 @@ def main():
     import yaml
     cfg = yaml.safe_load(open(R + "/code/config.yaml"))
     runs = []
-    for t0 in sorted(glob.glob(L + "/rt165-*.t0"), key=os.path.getmtime):
+    for t0 in sorted(glob.glob(L + "/rt16[56]-*.t0"), key=os.path.getmtime):
         b, k, rep = os.path.basename(t0)[:-3].rsplit(".", 2)
         if os.path.exists(t0[:-3] + ".t1"):
             runs.append((b, k, rep, t0[:-3], f"{cfg['backends'][k]['tasks']}.{b}.{rep}"))
@@ -118,6 +118,12 @@ def main():
             continue
         same, raw, diff, what, n = compare(recs[(b, k, rep)], recs[ref])
         print("\t".join(map(str, [b, k, rep, ".".join(ref), n, same, raw, diff, dict(what.most_common(8)) or "-"])))
+    print("\n# settings: each later run vs the first run of the same benchmark")
+    for b, k, rep, base, tdir in runs:
+        first = next((rb, rk, rr) for rb, rk, rr, _, _ in runs if rb == b)
+        if first != (b, k, rep):
+            same, raw, diff, what, n = compare(recs[(b, k, rep)], recs[first])
+            print("\t".join(map(str, [b, k, rep, ".".join(first), n, same, raw, diff, dict(what.most_common(8)) or "-"])))
     print("\n# 1.16.4 r1 vs the paper's task folders (tasks/, same task ids)")
     for b, k, rep, base, tdir in runs:
         if b.endswith("-164") and rep == "r1":
