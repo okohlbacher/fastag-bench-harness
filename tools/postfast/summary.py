@@ -1,5 +1,5 @@
 """Post-step speed-up summary (output/perf-exp/PLACEMENT.md "After the post-step change"): one row per run of
-tools/postfast/run.sh (columns as tools/rt165/summary.py), then the output identity of every run against the stored
+tools/postfast/run.sh (postfast-* and placement-* sets; columns as tools/rt165/summary.py), then the output identity of every run against the stored
 placement run of the same set (tasks-place/place-a.placement-<set>-pr154.r1, old post step; same task ids).
 
     python3 -I tools/postfast/summary.py > logs/postfast/summary.tsv
@@ -19,7 +19,7 @@ def main():
     import yaml
     cfg = yaml.safe_load(open(C + "/config.yaml"))
     runs = []
-    for t0 in sorted(glob.glob(L + "/postfast-*.t0"), key=os.path.getmtime):
+    for t0 in sorted((p for p in glob.glob(L + "/*.t0") if not os.path.basename(p).startswith("warm.")), key=os.path.getmtime):
         b, k, rep = os.path.basename(t0)[:-3].rsplit(".", 2)
         if os.path.exists(t0[:-3] + ".t1"):
             runs.append((b, k, rep, t0[:-3], f"{cfg['backends'][k]['tasks']}.{b}.{rep}"))
@@ -53,11 +53,12 @@ def main():
     refs = {}
     for b, k, rep, base, tdir in runs:
         s = "cptac" if "cptac" in b else "pandey"
-        if s not in refs:
-            want = {os.path.basename(r["dir"]) for r in recs[(b, k, rep)].values()}
+        have = {os.path.basename(r["dir"]) for r in refs.setdefault(s, {}).values()}
+        want = {os.path.basename(r["dir"]) for r in recs[(b, k, rep)].values()} - have
+        if want:   # reference rows of this run's tasks not read yet (the 300-run subset, then the whole set)
             with Pool(48) as p:
                 ds = [os.path.join(REF[s], i) for i in sorted(want) if os.path.exists(os.path.join(REF[s], i, "record.json"))]
-                refs[s] = {(r["input"], r["params_name"]): r for r in p.map(task_row, ds, chunksize=4)}
+                refs[s].update({(r["input"], r["params_name"]): r for r in p.map(task_row, ds, chunksize=4)})
         same, raw, diff, what, n = compare(recs[(b, k, rep)], refs[s])
         print("\t".join(map(str, [b, k, rep, os.path.basename(REF[s]), n, same, raw, diff, dict(what.most_common(8)) or "-"])))
 
