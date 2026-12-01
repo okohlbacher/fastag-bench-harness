@@ -15,13 +15,18 @@ score      RUNS_TSV: run, pxd, stratum (S1..S4|series), class, role (test|series
 selftest   reproduces PSMCOUNT summary.tsv (two_bin and ms2_rate: median abs. rel. error, Spearman of the rate)
            from its per_run.tsv, with the training rates solved from the per-run estimates (development data only).
 
-Endpoint definitions (fixed at the freeze):
+Amendment 1 (2026-12-01, before any calibration or test spectrum was searched or tagged): P3 and the P1 decision
+as below; the export of a class needs the pooled P1 pass, its stratum's rho >= 0.20, and P2a-c, P3, P4 there.
+
+Endpoint definitions (fixed at the freeze, as amended):
   rate_pred = estimate / n_ms2; rate_obs = observed / n_ms2
-  P1  Spearman(rate_pred, rate_obs)                          stratum >= 0.50; pooled >= 0.55 and boot lo >= 0.35
+  P1  Spearman(rate_pred, rate_obs)                          pooled >= 0.55 and boot lo >= 0.35; per stratum
+                                                             descriptive, but no conclusive stratum < 0.20 (Amendment 1)
   P2a median |est/obs - 1| (runs with observed >= 100)        stratum <= 0.25; pooled <= 0.20
   P2b 2^mean(log2(est/obs)) - 1                              |.| <= 0.15
   P2c 95 % limits of agreement 2^(mean +- 1.96 sd) of log2    within [1/1.6, 1.6]
-  P3  share of runs with obs in [est/factor, est*factor]     0.80 .. 0.97
+  P3  share of runs with obs in [est/factor, est*factor]     >= 0.80 and Wilson 95 % interval contains 0.90
+                                                             (Amendment 1; the 0.97 cap is dropped)
   P4  P2a(two_bin) - P2a(baseline)                           <= +0.02
   PS  Spearman(tag_yield, rate_obs) within a series           >= 0.50 (series other than PXD001006)
   Bootstrap: 2,000 resamples of PXDs (cluster bootstrap), seed 20261201, percentile 95 % interval.
@@ -35,7 +40,7 @@ SEED, BOOT = 20261201, 2000
 Z90 = 1.6448536269514722
 MIN_OBS = 100
 TH = dict(p1_stratum=0.50, p1_pooled=0.55, p1_pooled_lo=0.35, p2a_stratum=0.25, p2a_pooled=0.20, p2b=0.15,
-          p2c=1.6, p3_lo=0.80, p3_hi=0.97, p4=0.02, ps=0.50)
+          p2c=1.6, p3_lo=0.80, p3_target=0.90, p4=0.02, ps=0.50, p1_floor=0.20)
 STRATA = ["S1", "S2", "S3", "S4"]
 NEAR_TRAINING_SERIES = {"PXD001006"}
 
@@ -151,7 +156,8 @@ def endpoint_rows(d, scope, est, base="baseline", pooled=False):
         r["P2a_pass"] = r["P2a_mdape"] <= p2a_need
         r["P2b_pass"] = abs(r["P2b_bias"]) <= TH["p2b"]
         r["P2c_pass"] = r["P2c_loa_lo"] >= 1 / TH["p2c"] and r["P2c_loa_hi"] <= TH["p2c"]
-        r["P3_pass"] = TH["p3_lo"] <= r.get("P3_cov", np.nan) <= TH["p3_hi"]
+        r["P3_pass"] = (r.get("P3_cov", np.nan) >= TH["p3_lo"]
+                        and r.get("P3_lo", np.nan) <= TH["p3_target"] <= r.get("P3_hi", np.nan))
         r["P4_pass"] = r.get("P4_diff", np.inf) <= TH["p4"]
         r["conclusive"] = len(q) >= 10 and d.pxd.nunique() >= 3
     return r
@@ -195,22 +201,26 @@ def verdict(ep, out):
     tb = ep[ep.estimator == "two_bin"].set_index("scope")
     lines = []
     concl = [s for s in STRATA if s in tb.index and tb.loc[s, "conclusive"]]
-    p1_strata = [s for s in concl if tb.loc[s, "P1_rho"] >= TH["p1_stratum"]]
-    low = [s for s in concl if tb.loc[s, "P1_rho"] < 0.35]
+    p1_strata = [s for s in concl if tb.loc[s, "P1_rho"] >= TH["p1_stratum"]]   # descriptive (Amendment 1)
+    low = [s for s in concl if tb.loc[s, "P1_rho"] < TH["p1_floor"]]
     series = ep[ep.scope.str.startswith("series:") & ~ep.get("near_training", False).astype(bool)]
     ps_ok = bool(len(series)) and bool(series.PS_pass.all())
-    ty = bool(tb.loc["pooled", "P1_pass"]) and len(p1_strata) >= 3 and not low and ps_ok
+    ty = bool(tb.loc["pooled", "P1_pass"]) and not low and ps_ok
     lines.append(f"tag yield linked to identification: {'PASS' if ty else 'FAIL'} (pooled P1 "
                  f"{tb.loc['pooled', 'P1_rho']:.3f} [{tb.loc['pooled', 'P1_lo']:.3f}, {tb.loc['pooled', 'P1_hi']:.3f}]; "
-                 f"strata with rho >= 0.50: {p1_strata}; conclusive: {concl}; below 0.35: {low}; series ok: {ps_ok})")
+                 f"strata with rho >= 0.50 (descriptive): {p1_strata}; conclusive: {concl}; below 0.20: {low}; "
+                 f"series ok: {ps_ok})")
     for s in STRATA:
         if s not in tb.index:
             lines.append(f"{s}: no runs")
             continue
         r = tb.loc[s]
-        allp = all(bool(r[k]) for k in ("P1_pass", "P2a_pass", "P2b_pass", "P2c_pass", "P3_pass", "P4_pass"))
+        floor_ok = r["P1_rho"] >= TH["p1_floor"]
+        allp = bool(tb.loc["pooled", "P1_pass"]) and floor_ok and all(
+            bool(r[k]) for k in ("P2a_pass", "P2b_pass", "P2c_pass", "P3_pass", "P4_pass"))
         state = "INCONCLUSIVE" if not r["conclusive"] else ("PASS" if allp else "FAIL")
-        lines.append(f"{s} estimated identified MS2 export: {state} "
+        lines.append(f"{s} estimated identified MS2 export: {state} pooledP1={'y' if bool(tb.loc['pooled', 'P1_pass']) else 'n'} "
+                     f"rho>=0.20={'y' if floor_ok else 'n'} (stratum P1 descriptive) "
                      + " ".join(f"{k}={'y' if bool(r[k]) else 'n'}" for k in
                                 ("P1_pass", "P2a_pass", "P2b_pass", "P2c_pass", "P3_pass", "P4_pass")))
     open(os.path.join(out, "verdict.txt"), "w").write("\n".join(lines) + "\n")

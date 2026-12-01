@@ -37,9 +37,26 @@ this point; any later change is a listed deviation in the result. Drafts: `PRERE
 - D. Tabb's additions (relayed before the freeze): instrument model and serial number per run; the
   predicted-vs-observed figure; a descriptive residual analysis by model and serial (§5.3).
 
-**Needs the owner's OK** (frozen as written below unless the owner changes it before G2; listed in §9):
+**Owner's OK items** (resolved by Amendment 1; listed in §9):
 OK-1 mirror runs touched by earlier unrelated surveys are used as test runs; OK-2 the mirror pass takes W1/W2
 projects in every stratum, and S4 downloads widen to W2; OK-3 P3's upper cap at n ≈ 15; OK-4 per-stratum P1 power.
+
+## Amendment 1 (2026-12-01, pre-data)
+
+Made on the owner's answers to the G1 report, **before any calibration, interval, test or series spectrum had been
+searched or tagged for this study and before any of those runs was downloaded** (only metadata had been read).
+Freeze commit 0d33cad3; this amendment is the commit that adds this section. It overrides the sections it names; the
+scorer (`qcval/score_qcval.py`) implements it.
+
+1. **OK-1 accepted:** mirror runs touched by earlier unrelated surveys are used as test runs.
+2. **OK-2 accepted:** the mirror pass takes W1/W2 projects in every stratum, and S4 downloads widen to W2.
+3. **P3 (§5.1, §6), replacing the 0.80–0.97 band:** P3 passes if the coverage of the stated 90 % interval is
+   ≥ 0.80 **and** its Wilson 95 % interval contains 0.90. The 0.97 cap is dropped.
+4. **P1 (§5.1, §6), replacing the per-stratum ρ ≥ 0.50 bar and the "3 of 4 strata" rule:** per-stratum ρ is
+   descriptive. The tag-yield claim is decided on the pooled ρ ≥ 0.55 with cluster-bootstrap 95 % lower bound
+   ≥ 0.35, plus no conclusive stratum below ρ 0.20. The series clause (PS for PXD011069) is unchanged.
+   Consequence for the per-class export (§6): a class needs the pooled P1 pass, its stratum's ρ ≥ 0.20, and P2a,
+   P2b, P2c, P3 and P4 in its stratum.
 
 ## 1. What is tested
 
@@ -369,7 +386,7 @@ Sage measured on PXD001945 runs on `data`: ~20 s wall, ~1,300–1,700 CPU-s, 5 G
 | FASTag on new runs | < 5 CPU-h |
 | Total | ≈ 200–300 CPU-h; ~4–6 h wall on one node; 2–3 working days with the gates |
 
-## 9. Needs the owner's OK (frozen as written unless changed before G2)
+## 9. Items put to the owner at the freeze (all resolved by Amendment 1)
 
 - **OK-1 Touched mirror runs as test runs.** Using the mirror means using the runs already on it, which earlier
   FASTag surveys touched (species, alkylation, label, charge work; none in a preregistered test, a default-setting
