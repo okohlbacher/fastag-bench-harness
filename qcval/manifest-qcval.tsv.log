@@ -1,0 +1,135 @@
+S4	PXD074627	skip	0 eligible files
+S4	PXD071864	test	tier A, level W0, 3 runs; download
+S4	PXD068960	skip	1 eligible files
+S4	PXD068007	skip	0 eligible files
+S4	PXD064613	test	tier A, level W0, 3 runs; download
+S4	PXD062492	skip	0 eligible files
+S4	PXD054449	skip	0 eligible files
+S4	PXD047450	skip	an organism without a UniProt reference proteome
+S4	PXD077797	skip	0 eligible files
+S4	PXD066229	skip	an organism without a UniProt reference proteome
+S4	PXD063506	skip	an organism without a UniProt reference proteome
+S4	PXD087013	skip	an organism without a UniProt reference proteome
+S4	PXD084437	test	tier A, level W2, 3 runs; download
+S4	PXD084351	skip	same lab as an earlier pick
+S4	PXD083384	skip	an organism without a UniProt reference proteome
+S4	PXD079406	skip	an organism without a UniProt reference proteome
+S4	PXD071549	test	tier B, level W2, 3 runs; download
+S4	PXD070997	test	tier A, level W2, 3 runs; download
+S4	PXD074627	skip	0 eligible files (calibration)
+S4	PXD068960	skip	1 eligible files (calibration)
+S4	PXD068007	skip	0 eligible files (calibration)
+S4	PXD062492	skip	0 eligible files (calibration)
+S4	PXD054449	skip	0 eligible files (calibration)
+S4	PXD047450	skip	an organism without a UniProt reference proteome
+S4	PXD077797	skip	0 eligible files (calibration)
+S4	PXD066229	skip	an organism without a UniProt reference proteome
+S4	PXD063506	skip	an organism without a UniProt reference proteome
+S4	PXD087013	skip	an organism without a UniProt reference proteome
+S4	PXD084351	skip	same lab as an earlier pick
+S4	PXD083384	skip	an organism without a UniProt reference proteome
+S4	PXD079406	skip	an organism without a UniProt reference proteome
+S4	PXD070540	calibration	tier A, level W2, 3 runs; calibration
+S4	PXD070324	calibration	tier A, level W2, 3 runs; calibration
+S4	PXD087013	skip	an organism without a UniProt reference proteome
+S4	PXD084351	skip	same lab as an earlier pick
+S4	PXD083384	skip	an organism without a UniProt reference proteome
+S4	PXD079406	skip	an organism without a UniProt reference proteome
+S4	PXD068827	reserve	tier A, level W2
+S4	PXD066229	skip	an organism without a UniProt reference proteome
+S4	PXD063506	skip	an organism without a UniProt reference proteome
+S4	PXD061105	reserve	tier A, level W2
+S4	PXD059610	reserve	tier A, level W2
+S4	-	summary	test 15 runs in 5 PXDs; calibration 2 PXDs
+S3	PXD074707	skip	an organism without a UniProt reference proteome
+S3	PXD072994	test	tier B, level W2, 1 runs; mirror
+S3	PXD069035	skip	an organism without a UniProt reference proteome
+S3	PXD055136	skip	an organism without a UniProt reference proteome
+S3	PXD085007	test	tier A, level W0, 3 runs; download
+S3	PXD084305	test	tier A, level W0, 3 runs; download
+S3	PXD084081	test	tier A, level W0, 3 runs; download
+S3	PXD082285	test	tier A, level W0, 3 runs; download
+S3	PXD082090	skip	an organism without a UniProt reference proteome
+S3	PXD081070	skip	an organism without a UniProt reference proteome
+S3	PXD080998	skip	0 eligible files
+S3	PXD080067	skip	0 eligible files
+S3	PXD079835	skip	an organism without a UniProt reference proteome
+S3	PXD079050	test	tier A, level W0, 3 runs; download
+S3	PXD078702	skip	an organism without a UniProt reference proteome
+S3	PXD074707	skip	an organism without a UniProt reference proteome
+S3	PXD069035	skip	an organism without a UniProt reference proteome
+S3	PXD074553	calibration	tier B, level W2, 3 runs; calibration
+S3	PXD055136	skip	an organism without a UniProt reference proteome
+S3	PXD082090	skip	an organism without a UniProt reference proteome
+S3	PXD081070	skip	an organism without a UniProt reference proteome
+S3	PXD080998	skip	0 eligible files (calibration)
+S3	PXD080067	skip	0 eligible files (calibration)
+S3	PXD079835	skip	an organism without a UniProt reference proteome
+S3	PXD078702	skip	an organism without a UniProt reference proteome
+S3	PXD077382	calibration	tier A, level W0, 3 runs; calibration
+S3	PXD077246	skip	an organism without a UniProt reference proteome
+S3	PXD082090	skip	an organism without a UniProt reference proteome
+S3	PXD081070	skip	an organism without a UniProt reference proteome
+S3	PXD079835	skip	an organism without a UniProt reference proteome
+S3	PXD078702	skip	an organism without a UniProt reference proteome
+S3	PXD077246	skip	an organism without a UniProt reference proteome
+S3	PXD077038	reserve	tier A, level W0
+S3	PXD075284	reserve	tier A, level W0
+S3	PXD075276	reserve	tier A, level W0
+S3	-	summary	test 16 runs in 6 PXDs; calibration 2 PXDs
+S2	PXD045331	test	tier B, level W2, 1 runs; mirror
+S2	PXD042904	test	tier B, level W2, 1 runs; mirror
+S2	PXD024702	test	tier B, level W1, 1 runs; mirror
+S2	PXD000136	test	tier B, level W2, 2 runs; mirror
+S2	PXD005137	test	tier B, level W1, 1 runs; mirror
+S2	PXD005129	skip	same lab as an earlier pick
+S2	PXD085650	test	tier A, level W0, 3 runs; download
+S2	PXD084213	skip	an organism without a UniProt reference proteome
+S2	PXD083552	test	tier A, level W0, 3 runs; download
+S2	PXD082879	test	tier A, level W0, 3 runs; download
+S2	PXD005129	skip	same lab as an earlier pick
+S2	PXD084213	skip	an organism without a UniProt reference proteome
+S2	PXD082336	interval	tier A, level W0, 3 runs; calibration
+S2	PXD078397	interval	tier A, level W0, 3 runs; calibration
+S2	PXD086239	skip	an organism without a UniProt reference proteome
+S2	PXD084213	skip	an organism without a UniProt reference proteome
+S2	PXD083904	reserve	tier A, level W2
+S2	PXD083136	skip	an organism without a UniProt reference proteome
+S2	PXD082340	reserve	tier A, level W1
+S2	PXD080466	skip	an organism without a UniProt reference proteome
+S2	PXD080257	reserve	tier A, level W2
+S2	-	summary	test 15 runs in 8 PXDs; interval 2 PXDs
+S1	PXD087517	test	tier B, level W0, 1 runs; mirror
+S1	PXD085135	test	tier B, level W1, 1 runs; mirror
+S1	PXD082567	test	tier B, level W2, 1 runs; mirror
+S1	PXD075029	test	tier B, level W0, 1 runs; mirror
+S1	PXD067072	test	tier B, level W2, 1 runs; mirror
+S1	PXD066108	test	tier B, level W1, 1 runs; mirror
+S1	PXD063744	test	tier B, level W0, 1 runs; mirror
+S1	PXD063740	skip	same lab as an earlier pick
+S1	PXD061695	skip	an organism without a UniProt reference proteome
+S1	PXD057432	test	tier B, level W2, 1 runs; mirror
+S1	PXD046455	skip	an organism without a UniProt reference proteome
+S1	PXD043676	test	tier B, level W0, 1 runs; mirror
+S1	PXD036512	test	tier B, level W1, 1 runs; mirror
+S1	PXD028672	test	tier B, level W0, 1 runs; mirror
+S1	PXD026806	skip	an organism without a UniProt reference proteome
+S1	PXD026214	test	tier B, level W1, 1 runs; mirror
+S1	PXD018332	skip	an organism without a UniProt reference proteome
+S1	PXD017303	skip	same lab as an earlier pick
+S1	PXD006745	skip	an organism without a UniProt reference proteome
+S1	PXD004143	test	tier B, level W1, 1 runs; mirror
+S1	PXD002767	test	tier B, level W0, 1 runs; mirror
+S1	PXD086807	test	tier A, level W0, 3 runs; download
+S1	PXD063740	skip	same lab as an earlier pick
+S1	PXD046455	skip	an organism without a UniProt reference proteome
+S1	PXD026806	skip	an organism without a UniProt reference proteome
+S1	PXD018332	skip	an organism without a UniProt reference proteome
+S1	PXD084665	interval	tier B, level W2, 3 runs; calibration
+S1	PXD083028	interval	tier B, level W2, 3 runs; calibration
+S1	PXD061695	skip	an organism without a UniProt reference proteome
+S1	PXD086642	reserve	tier A, level W0
+S1	PXD086559	skip	an organism without a UniProt reference proteome
+S1	PXD086304	reserve	tier A, level W0
+S1	PXD086050	reserve	tier A, level W0
+S1	-	summary	test 17 runs in 15 PXDs; interval 2 PXDs
