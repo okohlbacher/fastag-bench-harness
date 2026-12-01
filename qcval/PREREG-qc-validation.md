@@ -45,7 +45,7 @@ projects in every stratum, and S4 downloads widen to W2; OK-3 P3's upper cap at 
 
 Made on the owner's answers to the G1 report, **before any calibration, interval, test or series spectrum had been
 searched or tagged for this study and before any of those runs was downloaded** (only metadata had been read).
-Freeze commit 0d33cad3; this amendment is the commit that adds this section. It overrides the sections it names; the
+Freeze commit 0d33cad3; this amendment is commit 3bd0879f. It overrides the sections it names; the
 scorer (`qcval/score_qcval.py`) implements it.
 
 1. **OK-1 accepted:** mirror runs touched by earlier unrelated surveys are used as test runs.
@@ -57,6 +57,18 @@ scorer (`qcval/score_qcval.py`) implements it.
    ≥ 0.35, plus no conclusive stratum below ρ 0.20. The series clause (PS for PXD011069) is unchanged.
    Consequence for the per-class export (§6): a class needs the pooled P1 pass, its stratum's ρ ≥ 0.20, and P2a,
    P2b, P2c, P3 and P4 in its stratum.
+
+## Amendment 2 (2026-12-01, pre-data)
+
+Made on the owner's answers to the Amendment 1 report, **before any series or test spectrum had been searched,
+tagged or downloaded** (G2 had only begun on the development subsample PXD000561/PXD001945). This amendment is
+the commit that adds this section; the scorer implements it.
+
+1. **Series (§5.1 PS, §6):** the within-series ρ of PXD011069 (RawTools) is **descriptive**; it is no longer a
+   condition of the tag-yield claim. The claim rests on Amendment 1, item 4 alone (pooled ρ ≥ 0.55 with lower
+   bound ≥ 0.35, no conclusive stratum below 0.20).
+2. **Per-class export (§6), confirmed as stated in Amendment 1, item 4:** pooled P1 pass, the class's stratum
+   ρ ≥ 0.20, and P2a, P2b, P2c, P3 and P4 in that stratum.
 
 ## 1. What is tested
 

@@ -17,6 +17,8 @@ selftest   reproduces PSMCOUNT summary.tsv (two_bin and ms2_rate: median abs. re
 
 Amendment 1 (2026-12-01, before any calibration or test spectrum was searched or tagged): P3 and the P1 decision
 as below; the export of a class needs the pooled P1 pass, its stratum's rho >= 0.20, and P2a-c, P3, P4 there.
+Amendment 2 (2026-12-01, before any series or test spectrum was searched, tagged or downloaded): the series rho (PS)
+is descriptive and no longer a condition of the tag-yield claim.
 
 Endpoint definitions (fixed at the freeze, as amended):
   rate_pred = estimate / n_ms2; rate_obs = observed / n_ms2
@@ -28,7 +30,7 @@ Endpoint definitions (fixed at the freeze, as amended):
   P3  share of runs with obs in [est/factor, est*factor]     >= 0.80 and Wilson 95 % interval contains 0.90
                                                              (Amendment 1; the 0.97 cap is dropped)
   P4  P2a(two_bin) - P2a(baseline)                           <= +0.02
-  PS  Spearman(tag_yield, rate_obs) within a series           >= 0.50 (series other than PXD001006)
+  PS  Spearman(tag_yield, rate_obs) within a series           descriptive (Amendment 2; was >= 0.50)
   Bootstrap: 2,000 resamples of PXDs (cluster bootstrap), seed 20261201, percentile 95 % interval.
 """
 import os, sys
@@ -205,11 +207,11 @@ def verdict(ep, out):
     low = [s for s in concl if tb.loc[s, "P1_rho"] < TH["p1_floor"]]
     series = ep[ep.scope.str.startswith("series:") & ~ep.get("near_training", False).astype(bool)]
     ps_ok = bool(len(series)) and bool(series.PS_pass.all())
-    ty = bool(tb.loc["pooled", "P1_pass"]) and not low and ps_ok
+    ty = bool(tb.loc["pooled", "P1_pass"]) and not low          # series rho descriptive (Amendment 2)
     lines.append(f"tag yield linked to identification: {'PASS' if ty else 'FAIL'} (pooled P1 "
                  f"{tb.loc['pooled', 'P1_rho']:.3f} [{tb.loc['pooled', 'P1_lo']:.3f}, {tb.loc['pooled', 'P1_hi']:.3f}]; "
                  f"strata with rho >= 0.50 (descriptive): {p1_strata}; conclusive: {concl}; below 0.20: {low}; "
-                 f"series ok: {ps_ok})")
+                 f"series rho >= 0.50 (descriptive): {ps_ok})")
     for s in STRATA:
         if s not in tb.index:
             lines.append(f"{s}: no runs")
