@@ -1,0 +1,4 @@
+FASTag 1.16.10 (OpenMS 3.7.0-pre-HEAD-2026-11-02)
+source https://github.com/okohlbacher/FASTag/releases/download/v1.16.10/FASTag-1.16.10-linux-x64.tar.gz (release asset; tag v1.16.10 133223e4); frozen for PREREG-qc-validation
+sha256 ab2ac13e2ec0fe2752797b28828667c2bf9730714af07b465719af644991d4a8
+binary_sha256 881a2b61e585a239a2a3099c768d2b4c2faad303e45e8e3d0d73900d54476098

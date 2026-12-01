@@ -1,0 +1,50 @@
+{
+ "rates": {
+  "FTMS": {
+   "p_tagged": 0.5154775043560169,
+   "p_untagged": 0.20794251876344347,
+   "p_all": 0.3774494812338974,
+   "n_tagged": 989436,
+   "n_untagged": 805689
+  },
+  "ITMS": {
+   "p_tagged": 0.4985152792623598,
+   "p_untagged": 0.1304721339228629,
+   "p_all": 0.347819321878164,
+   "n_tagged": 800824,
+   "n_untagged": 555245
+  }
+ },
+ "rates_msfragger": {
+  "FTMS": {
+   "p_tagged": 0.5344155660396428,
+   "p_untagged": 0.2073628906439085
+  },
+  "ITMS": {
+   "p_tagged": 0.5064945606025794,
+   "p_untagged": 0.11048456086952607
+  }
+ },
+ "crosscheck": {
+  "PXD000561": {
+   "runs": 150,
+   "spearman_counts": 0.9892714945685794,
+   "spearman_rates": 0.9815209564869549,
+   "median_ratio_sage_over_msfragger": 0.9710550887021475
+  },
+  "PXD001945": {
+   "runs": 150,
+   "spearman_counts": 0.9121278360408668,
+   "spearman_rates": 0.767512127216737,
+   "median_ratio_sage_over_msfragger": 1.0486194477791115
+  }
+ },
+ "identity_gate": {
+  "runs": 40,
+  "identical": 20
+ },
+ "stop_rule_triggered": false,
+ "status_counts": {
+  "ok": 300
+ }
+}
