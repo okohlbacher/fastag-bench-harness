@@ -1,0 +1,19 @@
+run	pxd	stratum	class	role	status	header_class	dia	header_ms2	n_ms2	n_tagged	census_rows	observed	sage_ids_all	joined_share	count_mismatch	instrument_model	instrument_serial_number
+09abril24_AnaEJulia_C12_2ug	PXD082336	S2	ITMS	interval	ok	ITMS	False	54665	54665	6824	54665	3547	3547	1.0	0	LTQ Orbitrap Velos	30684
+12abril24_AnaEJulia_C15_2ug	PXD082336	S2	ITMS	interval	ok	ITMS	False	49354	49354	5575	49354	1997	1997	1.0	0	LTQ Orbitrap Velos	30684
+15abril24_AnaEJulia_C27_2ug	PXD082336	S2	ITMS	interval	ok	ITMS	False	50709	50709	8390	50709	2380	2380	1.0	0	LTQ Orbitrap Velos	30684
+KO-1	PXD078397	S2	ITMS	interval	ok	ITMS	False	16324	16324	9327	16324	9887	9887	1.0	0	Thermo Fisher Scientific instrument model	635
+KO-5	PXD078397	S2	ITMS	interval	ok	ITMS	False	18968	18968	9735	18968	10166	10166	1.0	0	Thermo Fisher Scientific instrument model	635
+WT-5	PXD078397	S2	ITMS	interval	ok	ITMS	False	18121	18121	9340	18121	10429	10429	1.0	0	Thermo Fisher Scientific instrument model	635
+20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_NonDe_F01	PXD083028	S1	FTMS	interval	ok	FTMS	False	26735	26735	11009	26735	2980	2980	1.0	0	Q Exactive HF-X	Exactive Series slot #6206
+20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F01	PXD083028	S1	FTMS	interval	ok	FTMS	False	27270	27270	10592	27270	3255	3255	1.0	0	Q Exactive HF-X	Exactive Series slot #6206
+20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F20	PXD083028	S1	FTMS	interval	ok	FTMS	False	23322	23322	14783	23322	4821	4821	1.0	0	Q Exactive HF-X	Exactive Series slot #6206
+240605_Veronica_100_2_Slot2-31_1_7795	PXD077038	S3	timsTOF	calibration	ok	timsTOF	False	197775	197768	42973	197768	72247	72247	1.0	0	timsTOF Pro 2	1875087.10477
+240605_Veronica_51_2_Slot1-31_1_7711	PXD077038	S3	timsTOF	calibration	ok	timsTOF	False	220323	220323	47327	220323	69819	69819	1.0	0	timsTOF Pro 2	1875087.10477
+240605_Veronica_97_2_Slot2-30_1_7793	PXD077038	S3	timsTOF	calibration	ok	timsTOF	False	197010	197000	43958	197000	71516	71516	1.0	0	timsTOF Pro 2	1875087.10477
+32_PEG_8000_1	PXD086642	S1	FTMS	interval	ok	FTMS	False	20078	20078	8861	20078	882	882	1.0	0	Q Exactive HF	Exactive Series slot #1
+NIBRT_51_qs21_2	PXD086642	S1	FTMS	interval	ok	FTMS	False	24911	24911	6798	24911	415	415	1.0	0	Q Exactive HF	Exactive Series slot #1
+noAddition_3	PXD086642	S1	FTMS	interval	ok	FTMS	False	21189	21189	10547	21189	696	696	1.0	0	Q Exactive HF	Exactive Series slot #1
+2022_11_15_KU_01_S2-A1_7403	PXD075284	S3	timsTOF	calibration	ok	timsTOF	False	87468	87468	28331	87468	36484	36484	1.0	0	timsTOF Pro	1854399.00224
+2022_11_15_KU_13_S2-B1_7415	PXD075284	S3	timsTOF	calibration	ok	timsTOF	False	87353	87353	30468	87353	37055	37055	1.0	0	timsTOF Pro	1854399.00224
+2022_11_15_KU_24_S2-B12_7426	PXD075284	S3	timsTOF	calibration	ok	timsTOF	False	84778	84777	28508	84777	40334	40334	1.0	0	timsTOF Pro	1854399.00224

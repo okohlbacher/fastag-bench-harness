@@ -1,0 +1,4 @@
+role	stratum	pxd	file	class	cam	label
+calibration	S3	PXD075284	2022_11_15_KU_01_S2-A1_7403.d.zip	timsTOF	1	
+calibration	S3	PXD075284	2022_11_15_KU_13_S2-B1_7415.d.zip	timsTOF	1	
+calibration	S3	PXD075284	2022_11_15_KU_24_S2-B12_7426.d.zip	timsTOF	1	

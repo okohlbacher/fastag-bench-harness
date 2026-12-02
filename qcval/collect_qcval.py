@@ -1,5 +1,6 @@
 """Collect per-run and per-spectrum tables from run_qcval.py outputs (PREREG-qc-validation).
 
+    python3 -I collect_qcval.py runs RUNS_ROOT TASKS_TSV OUT_DIR --roles R1,R2 --tag NAME [--spectra]
     python3 -I collect_qcval.py dev RUNS_ROOT TASKS_TSV OUT_DIR [--plans P1.json,P2.json] [--tasks-root DIR]
         [--tabb PXD=DIR,...] [--gate-n 20]
 
@@ -17,8 +18,17 @@ from collections import defaultdict
 
 
 def scan_of(s):
+    """Spectrum key shared by FASTag (census/tags) and Sage: Thermo scan number, else index, else the id."""
+    m = re.search(r"precursor=(\d+)", s)       # Bruker: FASTag's precursor id == Sage/timsrust scannr (checked G3)
+    if m:
+        return int(m.group(1))
+    if s.strip().isdigit():
+        return int(s.strip())
     m = re.search(r"scan=(\d+)", s)
-    return int(m.group(1)) if m else None
+    if m:
+        return int(m.group(1))
+    m = re.search(r"index=(\d+)", s)
+    return ("i", int(m.group(1))) if m else s.strip()
 
 
 def qc_values(path):
@@ -88,13 +98,61 @@ def spearman(x, y):
     return num / den if den else float("nan")
 
 
+def collect_runs(a):
+    """Any role: per-run table and per-spectrum table (tagged, identified) for the tasks of the given roles."""
+    roles = set(a.roles.split(","))
+    tasks = [t for t in csv.DictReader(open(a.tasks), delimiter="\t") if t["role"] in roles]
+    rows = []
+    sp = gzip.open(os.path.join(a.out, f"spectra-{a.tag}.tsv.gz"), "wt")
+    sp.write("run\tpxd\tclass\trole\ttagged\tidentified\n")
+    for t in tasks:
+        stem = re.sub(r"(\.d)?\.(raw|zip|7z|rar|tar|tar\.gz)$", "", t["file"], flags=re.I)
+        d = os.path.join(a.runs_root, t["role"], t["pxd"], stem)
+        rp = os.path.join(d, "record.json")
+        rec = json.load(open(rp)) if os.path.exists(rp) else {}
+        hp = os.path.join(d, "header.json")
+        h = json.load(open(hp)) if os.path.exists(hp) else {}
+        row = dict(run=stem, pxd=t["pxd"], stratum=t["stratum"], role=t["role"], status=rec.get("status", "missing"),
+                   header_class=h.get("class", ""), header_ms2=h.get("ms2", ""), dia=h.get("dia", ""))
+        row["class"] = t["class"] if t["class"] != "auto" else h.get("class", "")
+        if row["status"] == "ok" and os.path.exists(os.path.join(d, "qc.tsv")):
+            qc = qc_values(os.path.join(d, "qc.tsv"))
+            row["n_tagged"] = int(qc["ms2_tagged_e001"][0]); row["n_ms2"] = int(qc["ms2_tagged_e001"][1])
+            row["instrument_model"] = qc.get("instrument_model", ("", ""))[0]
+            row["instrument_serial_number"] = qc.get("instrument_serial_number", ("", ""))[0]
+            if os.path.exists(os.path.join(d, "results.sage.tsv.gz")):
+                ids = sage_ids(os.path.join(d, "results.sage.tsv.gz"))
+                tg = census_tagged(os.path.join(d, "tags.census.tsv.gz"))
+                row["observed"] = len(ids & set(tg)); row["sage_ids_all"] = len(ids); row["census_rows"] = len(tg)
+                row["joined_share"] = round(len(ids & set(tg)) / len(ids), 4) if ids else ""
+                if a.spectra:
+                    for k, g in tg.items():
+                        sp.write(f"{stem}\t{t['pxd']}\t{row['class']}\t{t['role']}\t{g}\t{int(k in ids)}\n")
+            if row["header_ms2"] and row.get("n_ms2"):
+                row["count_mismatch"] = int(abs(row["header_ms2"] / row["n_ms2"] - 1) > 0.10)
+        rows.append(row)
+    sp.close()
+    cols = ["run", "pxd", "stratum", "class", "role", "status", "header_class", "dia", "header_ms2", "n_ms2",
+            "n_tagged", "census_rows", "observed", "sage_ids_all", "joined_share", "count_mismatch",
+            "instrument_model", "instrument_serial_number"]
+    with open(os.path.join(a.out, f"runs-{a.tag}.tsv"), "w") as o:
+        o.write("\t".join(cols) + "\n")
+        for r in rows:
+            o.write("\t".join(str(r.get(c, "")) for c in cols) + "\n")
+    print({s_: sum(1 for r in rows if r["status"] == s_) for s_ in {r["status"] for r in rows}})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode"); ap.add_argument("runs_root"); ap.add_argument("tasks"); ap.add_argument("out")
     ap.add_argument("--plans", default=""); ap.add_argument("--tasks-root", default="")
     ap.add_argument("--tabb", default=""); ap.add_argument("--gate-n", type=int, default=20)
+    ap.add_argument("--roles", default=""); ap.add_argument("--tag", default="")
+    ap.add_argument("--spectra", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.mode == "runs":
+        return collect_runs(a)
     tabb = dict(x.split("=", 1) for x in a.tabb.split(",") if x)
     tasks = [t for t in csv.DictReader(open(a.tasks), delimiter="\t") if t["role"] == "dev"]
     runs, rates = [], defaultdict(lambda: [0, 0, 0, 0, 0, 0])  # class: t_n, t_id, u_n, u_id, t_idF, u_idF

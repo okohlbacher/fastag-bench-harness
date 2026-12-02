@@ -269,7 +269,7 @@ def main():
         # reserves: the next 3 eligible PXDs (replacement at the header check, in this order)
         r = 0
         for acc, tier, lvl in candidates(stratum, max_level):
-            if r >= 3:
+            if r >= int(os.environ.get("QCVAL_RESERVES", "3")):   # G3 deviation: longer reserve list on demand
                 break
             fs = eligible(acc, stratum, False)
             if len(fs) < DL_RUNS:

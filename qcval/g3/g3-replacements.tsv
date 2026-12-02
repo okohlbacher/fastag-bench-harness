@@ -1,0 +1,4 @@
+S4	calibration	PXD061105	3 of 3 runs narrow-window DIA (2 Th windows)	PXD059610 (S4 reserve 3)
+S4	calibration	PXD059610	2 of 2 readable runs narrow-window DIA (Z0572LD has PRIDE's SHA-1 but the Thermo reader cannot open it)	PXD056894 (S4 reserve 4)
+S4	calibration	PXD056894	3 of 3 runs DIA (4 Th windows)	PXD054065 (S4 reserve 5, the last of the frozen ordering)
+S4	calibration	PXD054065	3 of 3 runs narrow-window DIA	none: frozen Astral candidates exhausted; Astral has no calibration (owner: score S4 inconclusive, no Astral export, no search beyond the frozen list)

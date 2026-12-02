@@ -1,0 +1,8 @@
+role	stratum	pxd	file	class	cam	label
+calibration	S4	PXD061105	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_AKT_1uM_01.raw	Astral	1	
+calibration	S4	PXD061105	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_SP60_1uM_03.raw	Astral	1	
+calibration	S4	PXD061105	20250209_AST1_Evo7_ES8cm_ML_22min_OT-PISA_SCC25_Tha_5uM_4.raw	Astral	1	
+calibration	S4	PXD059610	Z0551LD.raw	Astral	1	
+calibration	S4	PXD059610	Z0560LD.raw	Astral	1	
+calibration	S4	PXD059610	Z0572LD.raw	Astral	1	
+calibration	S3	PXD077382	2020-10-08_SC04_DA1-3.d.zip	timsTOF	1	

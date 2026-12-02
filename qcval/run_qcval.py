@@ -24,6 +24,9 @@ MIRROR = "/ceph/ibmi/abi/data/PXD"
 FASTAG = "/ceph/ibmi/abi/oliver/fastag-bench/fastag/qcval-1.16.10/FASTag/FASTag"
 SAGE = "/ceph/ibmi/abi/oliver/opt/sage-0.14.7/sage-v0.14.7-x86_64-unknown-linux-gnu/sage"
 SCRATCH = "/scratch/kohlbach/qcval-work"
+DOWNLOADS = "/scratch/kohlbach/qcval-downloads"
+MZML_MOVED = "/scratch/kohlbach/qcval-mzml"
+CONVERTER = "/ceph/ibmi/abi/opt/pxd-mirror/tools/openms-develop-70cebcd144-vendor"   # tree sha256 eb7c3b8b (pinned)
 NICE = ["nice", "-n", "10"]
 
 
@@ -49,20 +52,35 @@ def stage(t, work, log):
     """Return the input file both tools read (mzML for Thermo, unpacked .d for Bruker), staged on node scratch."""
     name, pxd = t["file"], t["pxd"]
     low = name.lower()
+    raw = os.path.join(MIRROR, pxd, "raw", name)
+    if not os.path.exists(raw):                       # G3 deviation: fetched to node scratch (Ceph quota full)
+        raw = os.path.join(DOWNLOADS, pxd, name)
+        if not os.path.exists(raw + ".sha1"):
+            raise RuntimeError("input neither in the mirror nor verified in the scratch downloads")
     if low.endswith(".raw"):
+        dst = os.path.join(work, re.sub(r"\.raw$", ".mzML", name, flags=re.I))
+        moved = os.path.join(MZML_MOVED, pxd, os.path.basename(dst))   # conversions moved off Ceph (verified)
+        if os.path.exists(moved):
+            if not os.path.exists(dst):
+                shutil.copyfile(moved, dst + ".part"); os.replace(dst + ".part", dst)
+            return dst, moved
         q = subprocess.run([PXD, "path", pxd, name, "--kind", "mzML"], capture_output=True, text=True)
         src = q.stdout.strip() if q.returncode == 0 else ""
-        if not src or not os.path.exists(src):
-            r = run(NICE + [PXD, "convert", pxd, "--files", name, "--to", "mzML", "--threads", "4"], log)
+        if src and os.path.exists(src):               # an existing mirror conversion (same pinned recipe)
+            if not os.path.exists(dst):
+                shutil.copyfile(src, dst + ".part"); os.replace(dst + ".part", dst)
+            return dst, src
+        if not os.path.exists(dst):                   # pinned FileConverter, same argv and env as the pxd recipe,
+            tj = json.load(open("/ceph/ibmi/abi/opt/pxd-mirror/site/tools.json"))["openms-fileconverter"]
+            env = dict(os.environ, **tj["env"])          # the registry's environment, as pxd uses it
+            r = run(NICE + [os.path.join(CONVERTER, "bin", "FileConverter"), "-in", raw, "-out", dst + ".part.mzML",
+                            "-out_type", "mzML", "-no_progress", "-threads", "4"], log, env=env)
             if r["rc"] != 0:
                 raise RuntimeError(f"convert failed rc={r['rc']}")
-            src = subprocess.run([PXD, "path", pxd, name, "--kind", "mzML"], capture_output=True, text=True).stdout.strip()
-        dst = os.path.join(work, os.path.basename(src))
-        if not os.path.exists(dst):
-            shutil.copyfile(src, dst + ".part"); os.replace(dst + ".part", dst)
-        return dst, src
-    # Bruker archive in the mirror raw/ tree: unpack once into node scratch (members checked, no escapes)
-    src = os.path.join(MIRROR, pxd, "raw", name)
+            os.replace(dst + ".part.mzML", dst)
+        return dst, raw
+    # Bruker archive: unpack once into node scratch (members checked, no escapes)
+    src = raw
     outd = os.path.join(work, "unpacked")
     if not os.path.isdir(outd):
         os.makedirs(outd + ".part", exist_ok=True)
@@ -71,7 +89,9 @@ def stage(t, work, log):
                 for m in z.namelist():
                     if m.startswith("/") or ".." in m.split("/"):
                         raise RuntimeError(f"unsafe member {m}")
-                z.extractall(outd + ".part")
+            r = run(NICE + ["7z", "x", "-y", "-o" + outd + ".part", src], log)   # 7z: zipfile chokes on some .d zips
+            if r["rc"] != 0:
+                raise RuntimeError("7z failed")
         elif low.endswith((".7z", ".rar")):
             r = run(NICE + ["7z", "x", "-y", "-o" + outd + ".part", src], log)
             if r["rc"] != 0:
@@ -91,11 +111,12 @@ MS2_RE = re.compile(rb'<spectrum [^>]*>(.*?)</spectrum>', re.S)
 
 
 def header_thermo(mzml):
-    tok, widths, n2 = {}, [], 0
+    tok, widths, n2, targets = {}, [], 0, []
     lvl = re.compile(rb'accession="MS:1000511"[^>]*value="(\d+)"')
     flt = re.compile(rb'accession="MS:1000512"[^>]*value="([^"]*)"')
     lo = re.compile(rb'accession="MS:1000828"[^>]*value="([0-9.eE+-]+)"')
     hi = re.compile(rb'accession="MS:1000829"[^>]*value="([0-9.eE+-]+)"')
+    tg = re.compile(rb'accession="MS:1000827"[^>]*value="([0-9.eE+-]+)"')
     buf = b""
     with open(mzml, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 24), b""):
@@ -116,9 +137,15 @@ def header_thermo(mzml):
                 a, b = lo.search(s), hi.search(s)
                 if a and b and len(widths) < 20000:
                     widths.append(float(a.group(1)) + float(b.group(1)))
+                c = tg.search(s)
+                if c and len(targets) < 20000:
+                    targets.append(round(float(c.group(1)), 1))
     widths.sort()
     med = widths[len(widths) // 2] if widths else None
-    return dict(ms2=n2, analyser=tok, median_isolation_width=med, dia=bool(med and med > 4.0))
+    # DIA: wide windows, or (narrow-window DIA, G3 fix) isolation targets repeating in a cycle
+    distinct = len(set(targets)) / len(targets) if targets else None
+    dia = bool(med and med > 4.0) or bool(len(targets) >= 1000 and distinct < 0.05)
+    return dict(ms2=n2, analyser=tok, median_isolation_width=med, distinct_target_share=distinct, dia=dia)
 
 
 def header_bruker(d):
@@ -166,6 +193,9 @@ def one(t, a):
             r = run(NICE + [FASTAG, "-in", inp, "-out", os.path.join(work, "tags.tsv"), "-qc_out",
                             os.path.join(work, "qc.tsv"), "-census", "-threads", str(a.threads), "-no_progress"], log)
             rec["fastag"] = r
+            refused = re.findall(r"FASTAG_REFUSED [^\n]*", open(log, errors="replace").read())
+            if refused:
+                rec["fastag_refused"] = refused[-1]
             if r["rc"] != 0:
                 raise RuntimeError(f"FASTag rc={r['rc']}")
             with open(os.path.join(work, "tags.census.tsv"), "rb") as f, \

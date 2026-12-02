@@ -1,0 +1,618 @@
+stratum	role	pxd	tier	level	lab	file	size	checksum	source	mirror_path
+S4	test	PXD071864	A	0	2022d44fa8	OM016_C01_500ng_70min.raw	4983140289		download	
+S4	test	PXD071864	A	0	2022d44fa8	OM016_D01_500ng_70min.raw	4830888191		download	
+S4	test	PXD071864	A	0	2022d44fa8	OM016_DP4_500ng_70min.raw	4893179557		download	
+S4	test	PXD064613	A	0	b4dc57dba7	yisuan_CHI123_01_ECKO_1.raw	961453687		download	
+S4	test	PXD064613	A	0	b4dc57dba7	yisuan_CHI123_03_WT_3.raw	2081311387		download	
+S4	test	PXD064613	A	0	b4dc57dba7	yisuan_CHI123_06_ECKO_3.raw	2064895563		download	
+S4	test	PXD084437	A	2	7d145d7f3c	251219_NS-12405_MF_WCL_WT_01.raw	8519140020		download	
+S4	test	PXD084437	A	2	7d145d7f3c	251219_NS-12405_MF_WCL_delta_BT1221_12.raw	7648098551		download	
+S4	test	PXD084437	A	2	7d145d7f3c	251219_NS-12405_MF_WCL_ppGpp_30.raw	7430140960		download	
+S4	test	PXD071549	B	2	bcb23dcb09	Leia_20191126_SN_HS_depl_Human_Plasma_hpH_F01.raw	542322838		download	
+S4	test	PXD071549	B	2	bcb23dcb09	Leia_20191126_SN_HS_depl_Human_Plasma_hpH_F27.raw	492750497		download	
+S4	test	PXD071549	B	2	bcb23dcb09	Leia_20191126_SN_HS_depl_Human_Plasma_hpH_F53AZ.raw	452557532		download	
+S4	test	PXD070997	A	2	00564a94c7	Palbociclib_pr-1.raw	2935991291		download	
+S4	test	PXD070997	A	2	00564a94c7	Palbociclib_pr-3.raw	2914145680		download	
+S4	test	PXD070997	A	2	00564a94c7	control_pr-3.raw	2959016635		download	
+S4	calibration	PXD070540	A	2	78ebce7580	20240703_AST2_EVO3_PRI_60SPD_8cmPepSep_X1913_P377_R1315_S1.raw	3809689581		download	
+S4	calibration	PXD070540	A	2	78ebce7580	20240725_AST2_EVO3_PRI_60SPD_8cmPepSep_X1954_P377_R1366_S_006.raw	2250560511		download	
+S4	calibration	PXD070540	A	2	78ebce7580	20250114_AST2_EVO3_60SPD_8cmPS_P307_R1466_X2395_E00000316_H9_S224.raw	3139299321		download	
+S4	calibration	PXD070324	A	2	8202d7da22	20241018_AST1_Evo7_AHK_100SPD_Cohort_neat250X_PPP_36.raw	2174538949		download	
+S4	calibration	PXD070324	A	2	8202d7da22	20250204_AST1_Evo7_EaS_ES8cm-C10_OOE_22min_PerCP-R-50_500ng_E06_056.raw	5163649623		download	
+S4	calibration	PXD070324	A	2	8202d7da22	20250414_AST1_Evo7_EaS_ES8cm-C10_OOE_22min_SER-72_PerCAN_500ng_074.raw	2722939769		download	
+S4	reserve	PXD068827	A	2	68947ec3c4	202405022_EXPL5_EVO10_60SPD_TSB_SA_LysC100_TrypsinON_01.raw	467819291		download	
+S4	reserve	PXD068827	A	2	68947ec3c4	20240508_EXPL5_EVO5_60SPD_TSB_SA_LysC_Promega_240min_01.raw	384941933		download	
+S4	reserve	PXD068827	A	2	68947ec3c4	20241003_EXPL5_Evo1_ML_LysC_UREA_6M_AL_HeLa_04.raw	491604717		download	
+S4	reserve	PXD061105	A	2	d9ebf1bd30	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_AKT_1uM_01.raw	4395697859		download	
+S4	reserve	PXD061105	A	2	d9ebf1bd30	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_SP60_1uM_03.raw	4868463995		download	
+S4	reserve	PXD061105	A	2	d9ebf1bd30	20250209_AST1_Evo7_ES8cm_ML_22min_OT-PISA_SCC25_Tha_5uM_4.raw	7440384655		download	
+S4	reserve	PXD059610	A	2	4026f5bb50	Z0551LD.raw	7913306862		download	
+S4	reserve	PXD059610	A	2	4026f5bb50	Z0560LD.raw	8463924254		download	
+S4	reserve	PXD059610	A	2	4026f5bb50	Z0572LD.raw	9124728852		download	
+S4	reserve	PXD056894	A	2	2fe08a2389	20240727_AST5_Evo3_IO5cmL_ML_80SPD_4Th_6ms_Prot_PISA_AKT_1uM_1.raw	4470780271		download	
+S4	reserve	PXD056894	A	2	2fe08a2389	20240727_AST5_Evo3_IO5cmL_ML_80SPD_4Th_6ms_Prot_PISA_MK22_1uM_1.raw	4536991149		download	
+S4	reserve	PXD056894	A	2	2fe08a2389	20240727_AST5_Evo3_IO5cmL_ML_80SPD_4Th_6ms_Prot_PISA_WORT_5uM_4.raw	4932990569		download	
+S4	reserve	PXD054065	A	2	4026f5bb50	Z0554LD.raw	7553309949		download	
+S4	reserve	PXD054065	A	2	4026f5bb50	Z0559LD.raw	9730296976		download	
+S4	reserve	PXD054065	A	2	4026f5bb50	Z0572LD.raw	9124728852		download	
+S3	test	PXD072994	B	2	271e1c4fdf	tims_23oct1338_Slot1-26_1_6271.d.zip	5709539929	md5:ed4f518ea6fbd6923a1c9be29bee0f83	mirror	raw/tims_23oct1338_Slot1-26_1_6271.d.zip
+S3	test	PXD085007	A	0	b45825fdd8	P00093_30min_DDA003_A17273_25ng_A1_1_1375.d.zip	4139904058		download	
+S3	test	PXD085007	A	0	b45825fdd8	P00093_30min_DDA037_A17307_25ng_C5_1_1463.d.zip	3507918536		download	
+S3	test	PXD085007	A	0	b45825fdd8	P00093_Mix_25ng_30min_DDA003_H9_1_1521.d.zip	3690642638		download	
+S3	test	PXD084305	A	0	b2c8380676	100nM-ARi_p300CBPi-12h-1_M25204060aP1_TSBD-24-689-07-a_DDA_Pro2_Slot2-10_1_19481.d.zip	2466524307		download	
+S3	test	PXD084305	A	0	b2c8380676	100nM-JZY3032-4h-1_M25204054aP1_TSBD-24-689-07-a_DDA_Pro2_Slot2-4_1_19473.d.zip	2438813337		download	
+S3	test	PXD084305	A	0	b2c8380676	DMSO-3_M25204053aP1_TSBD-24-689-07-a_DDA_Pro2_Slot2-3_1_19472.d.zip	2522099739		download	
+S3	test	PXD084081	A	0	3006e9d169	Perr41_ASO_Ww21_2_SP3L_Try_inj2ul_200522_Slot2-30_1_6261.d.zip	2177939221		download	
+S3	test	PXD084081	A	0	3006e9d169	Perr51_ASO_Ww44_1_SP3L_Try_inj2ul_200522_Slot2-40_1_6277.d.zip	728709367		download	
+S3	test	PXD084081	A	0	3006e9d169	Perr60_ASO_Ww45_20_SP3L_Try_inj2ul_200522_Slot2-49_1_6287.d.zip	769286731		download	
+S3	test	PXD082285	A	0	72ad8c7b16	20260707_C1_DDA_RS_i01_Slot2-10_1_9017.d.zip	803492313		download	
+S3	test	PXD082285	A	0	72ad8c7b16	20260707_L1_DDA_RS_i01_Slot2-17_1_9045.d.zip	587380302		download	
+S3	test	PXD082285	A	0	72ad8c7b16	20260708_L5_DDA_RS_i01_Slot2-19_1_9057.d.zip	548981042		download	
+S3	test	PXD079050	A	0	78b1cb8d3a	241126-ULB-DJ-T91_Slot1-10_1_98.d.zip	2717612210		download	
+S3	test	PXD079050	A	0	78b1cb8d3a	241126-ULB-DJ-T93_Slot1-12_1_102.d.zip	2624084326		download	
+S3	test	PXD079050	A	0	78b1cb8d3a	241126-ULB-DJ-WT3_Slot1-15_1_108.d.zip	2326761546		download	
+S3	calibration	PXD074553	B	2	3ce0ac7ab5	FleR_1DE04_lect-B_1_Slot1-19_01_2811.d.zip	2956975676		download	
+S3	calibration	PXD074553	B	2	3ce0ac7ab5	FleR_1DE04_lect-non-B_4_Slot1-22_01_2814.d.zip	4159873673		download	
+S3	calibration	PXD074553	B	2	3ce0ac7ab5	FleR_1DE04_sans-lect_pool_7-8-9_Slot1-25_01_2847.d.zip	3616548421		download	
+S3	calibration	PXD077382	A	0	4974105cf7	2020-10-08_SC03_DA1-2.d.zip	4909005011		download	
+S3	calibration	PXD077382	A	0	4974105cf7	2020-11-19_SC06_BR6_PVN_2_5_m_crown_ether_new_capillary_BR7.d.zip	3940973337		download	
+S3	calibration	PXD077382	A	0	4974105cf7	20251105_CJ04_kgluc_1-2_1.d.zip	445610372		download	
+S3	reserve	PXD077038	A	0	e15afe7b25	240605_Veronica_100_2_Slot2-31_1_7795.d.zip	1946341830		download	
+S3	reserve	PXD077038	A	0	e15afe7b25	240605_Veronica_51_2_Slot1-31_1_7711.d.zip	2801098383		download	
+S3	reserve	PXD077038	A	0	e15afe7b25	240605_Veronica_97_2_Slot2-30_1_7793.d.zip	1998122136		download	
+S3	reserve	PXD075284	A	0	c29f091dac	2022_11_15_KU_01_S2-A1_7403.d.zip	1809360479		download	
+S3	reserve	PXD075284	A	0	c29f091dac	2022_11_15_KU_13_S2-B1_7415.d.zip	1823783618		download	
+S3	reserve	PXD075284	A	0	c29f091dac	2022_11_15_KU_24_S2-B12_7426.d.zip	1647230177		download	
+S3	reserve	PXD075276	A	0	a06822f21c	XA01653B1LPMa_C1_Slot1-22_1_3931.d.zip	936624406		download	
+S3	reserve	PXD075276	A	0	a06822f21c	XA01653B1LQ_C1_Slot1-14_1_8348.d.zip	2702178644		download	
+S3	reserve	PXD075276	A	0	a06822f21c	XA01653B1LQ_EXP3_Slot1-13_1_8346.d.zip	2763329123		download	
+S3	reserve	PXD074903	A	0	16a769753c	GE044ELQB2_Cko_1_Slot2-6_1_22925.d.zip	926987944		download	
+S3	reserve	PXD074903	A	0	16a769753c	GE044ELQB2_Cko_3_Slot2-8_1_22927.d.zip	1298229942		download	
+S3	reserve	PXD074903	A	0	16a769753c	GE044ELQB2_Ctrl_3_Slot2-5_1_22921.d.zip	1054766305		download	
+S3	reserve	PXD072200	A	0	b0db76d118	1022_211-218_18C_1_GA1_1_11041.d.zip	210540305		download	
+S3	reserve	PXD072200	A	0	b0db76d118	1022_343-350_Media_18C_2_GB9_1_11072.d.zip	208668996		download	
+S3	reserve	PXD072200	A	0	b0db76d118	1022_361-368_Media_17B_8_GH11_1_11098.d.zip	175357678		download	
+S3	reserve	PXD071911	A	0	0c91d72062	1_HGE_1_S1-A8_1_2037.d.zip	373424879		download	
+S3	reserve	PXD071911	A	0	0c91d72062	1_HGE_3_S1-A10_1_2039.d.zip	361607056		download	
+S3	reserve	PXD071911	A	0	0c91d72062	2_UGE_3_S1-B1_1_2042.d.zip	400165551		download	
+S3	reserve	PXD071722	A	0	028843e67d	20231026_tims_FBU_LT_Bovine_oocytes_10_hom_0208_1_Slot1-01_1_5495.d.zip	2672112338		download	
+S3	reserve	PXD071722	A	0	028843e67d	20231026_tims_FBU_LT_Bovine_oocytes_11_hom_0908_3_Slot1-25_1_5499.d.zip	2860584093		download	
+S3	reserve	PXD071722	A	0	028843e67d	20231026_tims_FBU_LT_Bovine_oocytes_9_hom_1309_4_Slot1-37_1_5501.d.zip	2406208788		download	
+S3	reserve	PXD071403	A	0	9b7cac6d9b	KX_12232023_IPI_F58.d.zip	756961105		download	
+S3	reserve	PXD071403	A	0	9b7cac6d9b	QZ_02172024_IPI_F51.d.zip	671237272		download	
+S3	reserve	PXD071403	A	0	9b7cac6d9b	SF_02162024_IPI_F17.d.zip	254976633		download	
+S3	reserve	PXD071388	A	0	53727dcb7e	PROMTI_DX_20250312_LF_AMPP2_5_2_2_50ng_1ul_Slot2-15_1_12478.d.zip	1624490857		download	
+S3	reserve	PXD071388	A	0	53727dcb7e	PROMTI_DX_20250314_LF_AMPP2_5_2_1_50ng_1ul_Slot2-14_1_12477.d.zip	1617948867		download	
+S3	reserve	PXD071388	A	0	53727dcb7e	PROMTI_DX_20250314_LF_GNAT7_9_2_1_50ng_1ul_Slot2-18_1_12482.d.zip	2030099774		download	
+S3	reserve	PXD071199	A	0	442a77b202	P25923-Mild-1_Slot1-18_1_6687.d.rar	1586830159		download	
+S3	reserve	PXD071199	A	0	442a77b202	P25923-Mild-3_Slot1-20_1_6689.d.rar	1644992821		download	
+S3	reserve	PXD071199	A	0	442a77b202	P25923-Severe-3_Slot1-23_1_6693.d.rar	1553842936		download	
+S3	reserve	PXD071155	A	0	da452c4fa4	A549_R1_S2-A1_1_10090.d.zip	5218430103		download	
+S3	reserve	PXD071155	A	0	da452c4fa4	NCIH226_R3_S2-A7_1_10096.d.zip	5240377712		download	
+S3	reserve	PXD071155	A	0	da452c4fa4	T47D_R3_S2-B3_1_10104.d.zip	5416380260		download	
+S3	reserve	PXD069989	A	0	4419ede83d	XA02052B2LQ_S1_1_Slot2-1_1_10372.d.zip	2662919680		download	
+S3	reserve	PXD069989	A	0	4419ede83d	XA02052B2LQ_S3_10_Slot2-20_1_10398.d.zip	2140083488		download	
+S3	reserve	PXD069989	A	0	4419ede83d	XA02052B2LQ_S4_8_Slot2-32_1_10416.d.zip	2807499402		download	
+S3	reserve	PXD068742	A	0	359f309991	20210930_PRI_TIMS4_PRIEvo1_P094_R0275_44min_S10_S2-D10_1_2795.d.rar	3581436343		download	
+S3	reserve	PXD068742	A	0	359f309991	20210930_PRI_TIMS4_PRIEvo1_P094_R0275_44min_S21_S2-E9_1_2806.d.rar	3231727860		download	
+S3	reserve	PXD068742	A	0	359f309991	20210930_PRI_TIMS4_PRIEvo1_P094_R0275_44min_S9_S2-D9_1_2794.d.rar	2964536788		download	
+S3	reserve	PXD067998	A	0	460735e2ee	XA07863DPPr_LKB1_KO1_Slot1-11_1_1214.d.zip	3368763676		download	
+S3	reserve	PXD067998	A	0	460735e2ee	XA07863DPPr_LKB1_KO3_Slot1-11_1_1218.d.zip	717619197		download	
+S3	reserve	PXD067998	A	0	460735e2ee	XA07863DPPr_LKB1_WT3_Slot1-10_1_1212.d.zip	3271840802		download	
+S3	reserve	PXD067252	A	0	1ce30d5dc9	URBM-HK-241025-10_Slot1-35_1_11580.d.zip	1540261629		download	
+S3	reserve	PXD067252	A	0	1ce30d5dc9	URBM-HK-241025-A_Slot1-44_1_11593.d.zip	1135466413		download	
+S3	reserve	PXD067252	A	0	1ce30d5dc9	URBM-HK-241025-R_Slot2-7_1_11615.d.zip	867655195		download	
+S2	test	PXD045331	B	2	1a602b4004	wo_nucs_Base6_L03618.RAW	158959743	md5:bfd9affccccbf8032d12aa1ed0b937cd	mirror	raw/wo_nucs_Base6_L03618.RAW
+S2	test	PXD042904	B	2	ae02d58413	Ctrl-19-01.raw	49614902	md5:7fb95aa0272efa83d96c960607f94c06	mirror	raw/Ctrl-19-01.raw
+S2	test	PXD024702	B	1	35698c6054	NP32.RAW	285783982	md5:a7f99f5b842be8edfd024d64151ff8b4	mirror	raw/NP32.RAW
+S2	test	PXD000136	B	2	369bf86cab	EUJU593.RAW	94911488	md5:95286de1d41d055208a7f2481d1436b0	mirror	raw/EUJU593.RAW
+S2	test	PXD000136	B	2	369bf86cab	EUJU691.RAW	102395256	md5:c2c02fffc528835048f27ea12ed7faf4	mirror	raw/EUJU691.RAW
+S2	test	PXD005137	B	1	cb7fe229ac	280_bobe_B17.RAW	545538894	md5:9a4c547a5346c8ee2a9fd7d0011c6b16	mirror	raw/280_bobe_B17.RAW
+S2	test	PXD085650	A	0	e602dfa169	Bay_May_1.raw	511960158		download	
+S2	test	PXD085650	A	0	e602dfa169	GD_Nov_2.raw	491593274		download	
+S2	test	PXD085650	A	0	e602dfa169	Santan_Sample_03_newColumn.raw	395838000		download	
+S2	test	PXD083552	A	0	6e2d275e43	US_11_P12.raw	867678464		download	
+S2	test	PXD083552	A	0	6e2d275e43	US_25_C22.raw	875115047		download	
+S2	test	PXD083552	A	0	6e2d275e43	US_7_P12.raw	860907006		download	
+S2	test	PXD082879	A	0	2ad10122ec	Cat_1_U_R.raw	661911032		download	
+S2	test	PXD082879	A	0	2ad10122ec	New_POAG_2.raw	1507891443		download	
+S2	test	PXD082879	A	0	2ad10122ec	POAG_4_long2.raw	1660745294		download	
+S2	interval	PXD082336	A	0	73bee4945b	09abril24_AnaEJulia_C12_2ug.raw	766300029		download	
+S2	interval	PXD082336	A	0	73bee4945b	12abril24_AnaEJulia_C15_2ug.raw	903473542		download	
+S2	interval	PXD082336	A	0	73bee4945b	15abril24_AnaEJulia_C27_2ug.raw	1057654053		download	
+S2	interval	PXD078397	A	0	0027e108fe	KO-1.raw	338381376		download	
+S2	interval	PXD078397	A	0	0027e108fe	KO-5.raw	359747208		download	
+S2	interval	PXD078397	A	0	0027e108fe	WT-5.raw	358308713		download	
+S2	reserve	PXD083904	A	2	9f44e81e07	BMSC_CM.raw	1123156704		download	
+S2	reserve	PXD083904	A	2	9f44e81e07	DPSC_CM_D3.raw	1122298460		download	
+S2	reserve	PXD083904	A	2	9f44e81e07	SHED_CM_D3.raw	1103281056		download	
+S2	reserve	PXD082340	A	1	125f39d3b2	N315-10_240521.raw	526295139		download	
+S2	reserve	PXD082340	A	1	125f39d3b2	N315-18_240521.raw	560273297		download	
+S2	reserve	PXD082340	A	1	125f39d3b2	N315-9_240521.raw	564526301		download	
+S2	reserve	PXD080257	A	2	0226b98361	122124_71418_3T3_1ug.raw	1889071674		download	
+S2	reserve	PXD080257	A	2	0226b98361	122124_71418_C2C12_1ug.raw	1936037828		download	
+S2	reserve	PXD080257	A	2	0226b98361	122124_71418_MMT_1ug.raw	1922813457		download	
+S2	reserve	PXD080181	A	2	800a1a53b7	150609_YSH_LIVER_GG5_7_01.raw	196804829		download	
+S2	reserve	PXD080181	A	2	800a1a53b7	150626_YSH_LIVER_GG5_9_01.raw	206336586		download	
+S2	reserve	PXD080181	A	2	800a1a53b7	150811_YSH_LIVER_NCD_10_10.raw	184789713		download	
+S2	reserve	PXD079323	A	2	7401d58d86	tc_2025June04_Hess_Nouran_BM111_Combo.raw	1267784157		download	
+S2	reserve	PXD079323	A	2	7401d58d86	tc_2025June04_Hess_Nouran_BM124_CIHR.raw	1216909359		download	
+S2	reserve	PXD079323	A	2	7401d58d86	tc_2025June04_Hess_Nouran_BM129_Untreated_20250606055130.raw	1053208201		download	
+S2	reserve	PXD077767	A	0	bd8ae8e2ce	102721.raw	178199576		download	
+S2	reserve	PXD077767	A	0	bd8ae8e2ce	102728.raw	191524378		download	
+S2	reserve	PXD077767	A	0	bd8ae8e2ce	102955.raw	199030536		download	
+S2	reserve	PXD077765	A	0	ebb001a9bb	R2653dtest1.RAW	51872585		download	
+S2	reserve	PXD077765	A	0	ebb001a9bb	R265_3d_1b05.RAW	119994073		download	
+S2	reserve	PXD077765	A	0	ebb001a9bb	lung_control3b11.RAW	91501963		download	
+S2	reserve	PXD076266	A	0	781ab22f3e	ff_eGFP961-2.raw	1094642144		download	
+S2	reserve	PXD076266	A	0	781ab22f3e	ff_iCre963-2.raw	1281159208		download	
+S2	reserve	PXD076266	A	0	781ab22f3e	ff_iCre964-3.raw	1328739168		download	
+S2	reserve	PXD075406	A	0	3277f244d3	118322.raw	594337486		download	
+S2	reserve	PXD075406	A	0	3277f244d3	118326.raw	642183460		download	
+S2	reserve	PXD075406	A	0	3277f244d3	118331.raw	668120305		download	
+S2	reserve	PXD075129	A	0	1d8a5d07f5	QinZ_102623_01.raw	1765914760		download	
+S2	reserve	PXD075129	A	0	1d8a5d07f5	QinZ_102623_03.raw	1767800614		download	
+S2	reserve	PXD075129	A	0	1d8a5d07f5	QinZ_102623_04.raw	1796943735		download	
+S2	reserve	PXD074925	A	2	c984fc1413	191018_INCA_CS01_rep01bis.raw	535344210		download	
+S2	reserve	PXD074925	A	2	c984fc1413	191018_INCA_CS06_rep02bis.raw	544727354		download	
+S2	reserve	PXD074925	A	2	c984fc1413	191018_INCA_CS12_rep03bis.raw	495026716		download	
+S2	reserve	PXD074652	B	3	279824d7d4	107395.raw	180658208		download	
+S2	reserve	PXD074652	B	3	279824d7d4	108731.raw	190221214		download	
+S2	reserve	PXD074652	B	3	279824d7d4	108742.raw	217474732		download	
+S2	reserve	PXD074452	A	0	d456583ebc	kif11-ctrl1.raw	629211465		download	
+S2	reserve	PXD074452	A	0	d456583ebc	kif11-ctrl3.raw	641065227		download	
+S2	reserve	PXD074452	A	0	d456583ebc	kif11-kd3.raw	623492173		download	
+S2	reserve	PXD074417	A	2	4f883337c4	20220524_Sample1_500ng_28.raw	1341346699		download	
+S2	reserve	PXD074417	A	2	4f883337c4	20220527_Sample6_500ng_21.raw	1346935093		download	
+S2	reserve	PXD074417	A	2	4f883337c4	20221031_SM_43.raw	1342337291		download	
+S2	reserve	PXD073709	A	3	845e1ce627	Rep.1_01.raw	75120908		download	
+S2	reserve	PXD073709	A	3	845e1ce627	Rep.2_03.raw	66454521		download	
+S2	reserve	PXD073709	A	3	845e1ce627	Rep.3_06.raw	46047682		download	
+S1	test	PXD087517	B	0	c81857243e	12_KL_MVIC_A722_sph.raw	654700661	md5:ea2678c805ca1a005eac147098b130a7	mirror	raw/12_KL_MVIC_A722_sph.raw
+S1	test	PXD085135	B	1	52fc3f9488	oecf3-SP0612-30.raw	3170600651	md5:10529559a9b635bba8a652a1ba058d4c	mirror	raw/oecf3-SP0612-30.raw
+S1	test	PXD082567	B	2	d9c2edbc5e	2_2.raw	969869070	md5:8d4c3419b05710fbaed9287649d12559	mirror	raw/2_2.raw
+S1	test	PXD075029	B	0	0d0e5eff65	PIA25_000464_eighth_MIC_L1_2.raw	1398706188	md5:1152f2c672b75fb59e5592b3df8bf94a	mirror	raw/PIA25_000464_eighth_MIC_L1_2.raw
+S1	test	PXD067072	B	2	b14fa1ce2d	SG36.raw	68157440	md5:183b6a316486df673f350838116fc0d2	mirror	raw/SG36.raw
+S1	test	PXD066108	B	1	c88c28880a	Uterus_FPEP191626083_X16086.raw	2014498133	md5:806f89dc30ccdccea36b53c4707758cf	mirror	raw/Uterus_FPEP191626083_X16086.raw
+S1	test	PXD063744	B	0	e716d636a8	PP_0368_PP_0814_PP_0815-R2.raw	127964391	md5:d2601d5d960815426de60f08e7c46dba	mirror	raw/PP_0368_PP_0814_PP_0815-R2.raw
+S1	test	PXD057432	B	2	9fca81e4e2	QEHF_2022122_PHaque_983984MVMD.raw	271625574	md5:a66150b4be6e4202d3f249ad5b38a3c9	mirror	raw/QEHF_2022122_PHaque_983984MVMD.raw
+S1	test	PXD043676	B	0	1f2b37e79e	IA2736_kallemw_12.raw	1893639349	md5:72cec5042e6b3f1fb4dbe0587cfbe797	mirror	raw/IA2736_kallemw_12.raw
+S1	test	PXD036512	B	1	e4fdb9c33b	20201110_LUMOS1_LC4_SCL_SA_collab_S2R_DMSO_R1_F3.raw	328450738	md5:684e370a98209d16716f71644bcd8a90	mirror	raw/20201110_LUMOS1_LC4_SCL_SA_collab_S2R_DMSO_R1_F3.raw
+S1	test	PXD028672	B	0	25e7c55dd7	20200916_112_S223624_Chol_ToMV_8_4_Day8-Chol-TomV.raw	1516424426	md5:8b2db1c127aa9822bd565ead84f6b60a	mirror	raw/20200916_112_S223624_Chol_ToMV_8_4_Day8-Chol-TomV.raw
+S1	test	PXD026214	B	1	f90983f5a2	150930_RK_P450_WT_PYMT_12_03.raw	1302017598	md5:bd5b2bf034fb7790645fd27dc04fbcbb	mirror	raw/150930_RK_P450_WT_PYMT_12_03.raw
+S1	test	PXD004143	B	1	761f345200	OS02252_01_LyscTrypsin.raw	310287806	md5:10c316349f36c153d4215321aff0af8f	mirror	raw/OS02252_01_LyscTrypsin.raw
+S1	test	PXD002767	B	0	bf84ea8391	Sar_S258_2446_3.raw	1463101049	md5:5ce845938ccd294f8086b136452642fb	mirror	raw/Sar_S258_2446_3.raw
+S1	test	PXD086807	A	0	0beb77ce37	20180208_Q4_JW_ColID_524_Mettl21e_proteome_Soleus_ingel_HEKoe_1.raw	1266350278		download	
+S1	test	PXD086807	A	0	0beb77ce37	20180208_Q4_JW_ColID_524_Mettl21e_proteome_Soleus_ingel_KO3_5.raw	1071585442		download	
+S1	test	PXD086807	A	0	0beb77ce37	20180208_Q4_JW_ColID_524_Mettl21e_proteome_Soleus_ingel_WT3_8.raw	1060832343		download	
+S1	interval	PXD084665	B	2	6efc744c83	EVs_D21_R1.raw	1202565665		download	
+S1	interval	PXD084665	B	2	6efc744c83	Secretome_D28_R1.raw	1139059860		download	
+S1	interval	PXD084665	B	2	6efc744c83	Tissue_D35_R3.raw	1069966563		download	
+S1	interval	PXD083028	B	2	c0516db48b	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_NonDe_F01.raw	561293450		download	
+S1	interval	PXD083028	B	2	c0516db48b	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F01.raw	592308227		download	
+S1	interval	PXD083028	B	2	c0516db48b	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F20.raw	805725151		download	
+S1	reserve	PXD086642	A	0	ac5678c46e	32_PEG_8000_1.raw	739044759		download	
+S1	reserve	PXD086642	A	0	ac5678c46e	NIBRT_51_qs21_2.raw	567179810		download	
+S1	reserve	PXD086642	A	0	ac5678c46e	noAddition_3.raw	629720934		download	
+S1	reserve	PXD086304	A	0	4ae2bb4daf	ICV-STZ-3W-6-96H.raw	649903904		download	
+S1	reserve	PXD086304	A	0	4ae2bb4daf	ICVV--6W-6-106H.raw	981813671		download	
+S1	reserve	PXD086304	A	0	4ae2bb4daf	ICVV-6W-5-105H.raw	765265996		download	
+S1	reserve	PXD086050	A	0	8615bb83f4	Vcan-01.raw	1044335166		download	
+S1	reserve	PXD086050	A	0	8615bb83f4	Vcan-08.raw	1114500047		download	
+S1	reserve	PXD086050	A	0	8615bb83f4	Vcan-15.raw	1141075559		download	
+S1	reserve	PXD085265	A	0	8b593ac8e9	20220126_002_S355023_Pellet_0491_cKO_Fed_Knock-out_rep.raw	930774967		download	
+S1	reserve	PXD085265	A	0	8b593ac8e9	20220126_007_S355021_Pellet_0221_WT_Fed_Control.raw	899872491		download	
+S1	reserve	PXD085265	A	0	8b593ac8e9	20220126_010_S355026_Pellet_0438_cKO_Fed_Knock-out.raw	910003830		download	
+S1	reserve	PXD084037	A	0	ca81bebfb9	S1.raw	656121825		download	
+S1	reserve	PXD084037	A	0	ca81bebfb9	S3.raw	678643510		download	
+S1	reserve	PXD084037	A	0	ca81bebfb9	S5.raw	687016813		download	
+S1	reserve	PXD083861	A	0	c662914291	q231103_KS1870_01.raw	4205093519		download	
+S1	reserve	PXD083861	A	0	c662914291	q231103_KS1870_17.raw	4195104347		download	
+S1	reserve	PXD083861	A	0	c662914291	q231103_KS1870_32.raw	4525521792		download	
+S1	reserve	PXD083664	A	0	96dd953e35	Diff_G144A_n1.raw	1763843030		download	
+S1	reserve	PXD083664	A	0	96dd953e35	Stem_G144B_n1.raw	1713367409		download	
+S1	reserve	PXD083664	A	0	96dd953e35	Stem_G144B_n4.raw	2192954164		download	
+S1	reserve	PXD083366	A	0	93824dd18f	20260615-T1-06.raw	2396728555		download	
+S1	reserve	PXD083366	A	0	93824dd18f	20260615-T31-36.raw	2731809650		download	
+S1	reserve	PXD083366	A	0	93824dd18f	20260615-T9-14.raw	2493857041		download	
+S1	reserve	PXD082934	A	0	3b3531c091	20230406_AE_ex_vivo_brainocyte_rep1_01.raw	664604527		download	
+S1	reserve	PXD082934	A	0	3b3531c091	20240404_AE_brainocyte_WX-03-57_59_58_60_WX-03-338_340_339_341_rep2_07.raw	825052477		download	
+S1	reserve	PXD082934	A	0	3b3531c091	20260522_AE_SHSY5Y_PDE7B_stable_WX-03-338_340_339_341_10.raw	853701632		download	
+S1	reserve	PXD082649	A	0	d539402baa	sa06752.raw	631722172		download	
+S1	reserve	PXD082649	A	0	d539402baa	sa06810.raw	434115115		download	
+S1	reserve	PXD082649	A	0	d539402baa	sa06845.raw	308356340		download	
+S1	reserve	PXD082271	A	0	181cf1d234	25BK1_Hepg2.raw	2762978508		download	
+S1	reserve	PXD082271	A	0	181cf1d234	CTRL1_HSMC.raw	2912725424		download	
+S1	reserve	PXD082271	A	0	181cf1d234	SIM253_HSMC.raw	2634478338		download	
+S1	reserve	PXD082007	A	0	3a8c1094d1	1498678730_Yang_Asyn_2.raw	1078202642		download	
+S1	reserve	PXD082007	A	0	3a8c1094d1	Yang0086_aSyn_4531_150min_b.raw	1108640505		download	
+S1	reserve	PXD082007	A	0	3a8c1094d1	Yang0086_aSyn_6313_150min_c.raw	1169559862		download	
+S1	reserve	PXD081904	A	0	5e0cfe35ea	1390-10.raw	1540464931		download	
+S1	reserve	PXD081904	A	0	5e0cfe35ea	1390-16.raw	1420236592		download	
+S1	reserve	PXD081904	A	0	5e0cfe35ea	1390-9.raw	1619140715		download	
+S1	reserve	PXD081856	A	0	e41449946c	260123_KQY-12492_1.raw	537016008		download	
+S1	reserve	PXD081856	A	0	e41449946c	260123_KQY-12492_5.raw	516488083		download	
+S1	reserve	PXD081856	A	0	e41449946c	260123_KQY-12492_8.raw	511764518		download	
+S1	reserve	PXD081768	A	0	5c4712c17c	HM1_982.raw	1051207474		download	
+S1	reserve	PXD081768	A	0	5c4712c17c	HM2_988.raw	917626527		download	
+S1	reserve	PXD081768	A	0	5c4712c17c	HM3_994.raw	928765110		download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_1.raw	184300284	sha1:e9510546d46a4ead373123f8834b5cc153b7576c	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_8.raw	186834796	sha1:be52f422e3a3e28317779e1d78d881497c0ebaf1	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_16.raw	171295236	sha1:8f37efe722c45de3cf2484f6e8a75002978cb3b6	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_23.raw	170147910	sha1:22d0e9a43e0f9ea7960a581b4c5a12343108fc5a	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_30.raw	166771158	sha1:f754018e3835ef8cad73670443bed9ff97af43c7	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_38.raw	180690976	sha1:f8624aaeee435586e1ef5988d3d42f5ca68cb732	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_45.raw	181512864	sha1:56f3414991dddc32e679b2f973fde50457fdbfd0	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_52.raw	182207288	sha1:58aab2819dcf9d5b6155c90a7c0c4b15bb0a5314	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_60.raw	183661816	sha1:76cc314883512569fbaee81eb2bb620025221b19	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_67.raw	183718182	sha1:025f93026e7f807cb6d60d57472f3bd23fbcf87b	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_74.raw	176152532	sha1:82fb4ec1f09cc4a12906a3e57297fcf6c8ed7338	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_81.raw	179104386	sha1:2a8077a95f371ca85e152bb7ca259087e08efe86	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_89.raw	178429506	sha1:5628cb4cd2f1a34806a0c959900c12eab0e5548d	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_96.raw	167371444	sha1:d1700630a4b5e57f44bea346ce91bcb4d39970de	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_103.raw	159051620	sha1:d2d38eb1810a61f798cf3dfa5092e791edca03dc	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_111.raw	152491222	sha1:373936a440309228846ceec6491490b9139b9cab	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_118.raw	142887992	sha1:53039184bf0da36682bd3d940c6cef502fa24d1d	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_125.raw	140826402	sha1:fa4e18d32d486b51c68bc0aa0336f97f143e4208	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_133.raw	138839194	sha1:57b6a1857b72eaa67754d9fe7f3b510c44292b90	download	
+series	series	PXD011069	A	0	46652a9ad1	ch_23Aug2018_HeLa_Std_140.raw	136649022	sha1:17f15157b7840de4fbdccebc00429c2829b14f2f	download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120605_r_klc_X_A3_t1_fr01.raw	414686256		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120605_r_klc_X_A3_t1_fr06.raw	384721944		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120605_r_klc_X_A3_t1_fr10.raw	417951536		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120605_r_klc_X_A3_t1_fr15.raw	416932232		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A1_t1_fr05.raw	470945378		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A1_t1_fr09.raw	456187616		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A1_t1_fr14.raw	452370556		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A2_t1_fr04.raw	494755952		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A2_t1_fr08.raw	470118324		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM16-P6-3_bhplc_20120620_r_klc_X_A2_t1_fr13.raw	513750830		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120605_r_klc_X_B3_t1_fr03.raw	430312876		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120605_r_klc_X_B3_t1_fr08.raw	464492550		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120605_r_klc_X_B3_t1_fr12.raw	463048690		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B1_t1_fr02.raw	419197350		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B1_t1_fr07.raw	397555388		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B1_t1_fr11.raw	409663076		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B2_t1_fr01.raw	490263494		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B2_t1_fr06.raw	482058802		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B2_t1_fr10.raw	502625094		download	
+series	series	PXD001006	A	0	4b8ccb0bb2	A0214_WHIM2-P5-11_bhplc_20120620_r_klc_X_B2_t1_fr15.raw	505851130		download	
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f19.raw	906961416	md5:1a644effd4187729074dc13a5146decd	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Adrenalgland_Gel_Elite_49_f24.raw	1157808707	md5:81d898fea7e2e1499981e49b829e9216	mirror	raw/Adult_Adrenalgland_Gel_Elite_49_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Monocytes_bRP_Elite_33_f02.raw	457298512	md5:c6cedc4abc6730c3bb06159fc5213435	mirror	raw/Adult_Monocytes_bRP_Elite_33_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD8Tcells_bRP_Velos_43_f23.raw	180895962	md5:219fb4c83bf7e76c00141e8b831943be	mirror	raw/Adult_CD8Tcells_bRP_Velos_43_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_NKcells_Gel_Velos_47_f26.raw	208960510	md5:025aaf7a2d3e032834619cacac0af293	mirror	raw/Adult_NKcells_Gel_Velos_47_f26.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Gut_bRP_Elite_17_f20.raw	652603028	md5:edd757414b0ffc3e410714af160f8da7	mirror	raw/Fetal_Gut_bRP_Elite_17_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Lung_Gel_Velos_13_f01.raw	234625145	md5:b2239cf2fbaae10342165428a01147d0	mirror	raw/Adult_Lung_Gel_Velos_13_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Pancreas_Gel_Elite_60_f20.raw	950964411	md5:af4d20ccfece152a63bed9604159213c	mirror	raw/Adult_Pancreas_Gel_Elite_60_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Platelets_bRP_Velos_35_f22.raw	143451108	md5:640ed942f0cd1d89bcc9f03c5c5f78aa	mirror	raw/Adult_Platelets_bRP_Velos_35_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Heart_bRP_Elite_81_f07.raw	817381513	md5:2348035c8a595d4f57526f9359e1a50b	mirror	raw/Adult_Heart_bRP_Elite_81_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Testis_bRP_Elite_68_f11.raw	635263584	md5:bd6e60001db1f0e95b91fb39cca0cd32	mirror	raw/Adult_Testis_bRP_Elite_68_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Retina_Gel_Velos_5_f26.raw	549222693	md5:80fdf159699e551897a96e15a7c41834	mirror	raw/Adult_Retina_Gel_Velos_5_f26.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Prostate_Gel_Elite_62_f17.raw	697350922	md5:9c219f31a5b3e0ab74ecb4154467164c	mirror	raw/Adult_Prostate_Gel_Elite_62_f17.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Rectum_Gel_Elite_63_f15.raw	692637668	md5:940762db59d494da91cce9c003d48e23	mirror	raw/Adult_Rectum_Gel_Elite_63_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Kidney_Gel_Elite_55_f13.raw	249639330	md5:5cdb2bd0136d79bbc5163233fa10cf7a	mirror	raw/Adult_Kidney_Gel_Elite_55_f13.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Brain_Gel_Velos_16_f22.raw	209555169	md5:b08acd0e604e94cc32d2e98d0f331909	mirror	raw/Fetal_Brain_Gel_Velos_16_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Ovary_bRP_Elite_57_f01.raw	703433889	md5:df1e93f22d7b91c9ccc5f01f81c5378c	mirror	raw/Adult_Ovary_bRP_Elite_57_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Bcells_bRP_Velos_42_f13.raw	157863320	md5:1bdd3af553ebfc3a7d41810be5f49139	mirror	raw/Adult_Bcells_bRP_Velos_42_f13.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Liver_Gel_Elite_83_f16.raw	1022814240	md5:6078f674d2a7b089c4f7173d2eb95854	mirror	raw/Adult_Liver_Gel_Elite_83_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Liver_bRP_Elite_23_f24.raw	524662960	md5:192aac4d3a593eb4e321de5b07c9ffb4	mirror	raw/Fetal_Liver_bRP_Elite_23_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Heart_Gel_Velos_21_f03.raw	209204301	md5:a95c15ce61c0680ddfb471ccfbffefd6	mirror	raw/Fetal_Heart_Gel_Velos_21_f03.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Urinarybladder_Gel_Elite_40_f19.raw	641856768	md5:20092f1356131eab498422fa77093c5a	mirror	raw/Adult_Urinarybladder_Gel_Elite_40_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD4Tcells_bRP_Elite_28_f20.raw	443232827	md5:bc7b485cc28a6c30409d2a5b58e5068a	mirror	raw/Adult_CD4Tcells_bRP_Elite_28_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Esophagus_bRP_Velos_3_f20.raw	225158750	md5:a1a5945a9a2d36e265cd6b292164b3f4	mirror	raw/Adult_Esophagus_bRP_Velos_3_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Frontalcortex_bRP_Elite_85_f16.raw	920288235	md5:33a1869244cd1a28ae6a2181c782db07	mirror	raw/Adult_Frontalcortex_bRP_Elite_85_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Ovary_Gel_Velos_74_f10.raw	362588516	md5:41398c5ee38521231a2a3a0f722a2bb5	mirror	raw/Fetal_Ovary_Gel_Velos_74_f10.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Testis_bRP_Elite_26_f17.raw	816475369	md5:cab592aa815a70ffa122a399204415ed	mirror	raw/Fetal_Testis_bRP_Elite_26_f17.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Gallbladder_Gel_Elite_52_f11.raw	749137129	md5:e69655efa9400727afa4da108904ae15	mirror	raw/Adult_Gallbladder_Gel_Elite_52_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Placenta_Gel_Velos_14_f04.raw	248999612	md5:6976291e95223c731df6da7f540fe967	mirror	raw/Fetal_Placenta_Gel_Velos_14_f04.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Colon_bRP_Elite_50_f15.raw	610918864	md5:c0f9bc8b666013218b11f35b3c164c45	mirror	raw/Adult_Colon_bRP_Elite_50_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f22.raw	715635927	md5:9a3eb261e2ad78e5c0d7eca3c4b1d987	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Adrenalgland_Gel_Elite_49_f02.raw	803544627	md5:b4b4637e8df8355884f96828bac27c16	mirror	raw/Adult_Adrenalgland_Gel_Elite_49_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Monocytes_Gel_Velos_32_f37.raw	252506375	md5:e0b6a2fde1ba1bc1c429895dcb63f980	mirror	raw/Adult_Monocytes_Gel_Velos_32_f37.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD8Tcells_Gel_Elite_44_f07.raw	719349543	md5:1c614f7fb0d254b61b7fbac36a53acce	mirror	raw/Adult_CD8Tcells_Gel_Elite_44_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_NKcells_Gel_Elite_78_f11.raw	656329364	md5:5f9d9387f34bed3e6a6e84dbf534337b	mirror	raw/Adult_NKcells_Gel_Elite_78_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Gut_bRP_Elite_17_f15.raw	650229237	md5:0af5c4c6a4897b9cefbe58e410eca9c2	mirror	raw/Fetal_Gut_bRP_Elite_17_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Lung_Gel_Velos_13_f21.raw	209470595	md5:d5644a34bacef3b948ad036e52a3efcf	mirror	raw/Adult_Lung_Gel_Velos_13_f21.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Pancreas_Gel_Elite_60_f24.raw	867244044	md5:7d89420264d50f9fe41a5dfbb3764938	mirror	raw/Adult_Pancreas_Gel_Elite_60_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Platelets_Gel_Velos_36_f38.raw	231088233	md5:82958c6a5b0bfadd39fb9c5654a69175	mirror	raw/Adult_Platelets_Gel_Velos_36_f38.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Heart_bRP_Elite_81_f16.raw	736206791	md5:92be136ac6f656b3e7d70d5df426becd	mirror	raw/Adult_Heart_bRP_Elite_81_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Testis_bRP_Elite_68_f20.raw	658652399	md5:e52023d9307a0bf5790a5137c7ac8882	mirror	raw/Adult_Testis_bRP_Elite_68_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Retina_bRP_Elite_64_f19.raw	634797301	md5:fb92bede805582ca86067847a28669c7	mirror	raw/Adult_Retina_bRP_Elite_64_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Prostate_bRP_Elite_61_f21.raw	623667070	md5:35f87423ee3df81d4b1b2fe018d57fe0	mirror	raw/Adult_Prostate_bRP_Elite_61_f21.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Rectum_Gel_Elite_63_f21.raw	670313096	md5:1786430df749067cff9dab5b89d05458	mirror	raw/Adult_Rectum_Gel_Elite_63_f21.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Kidney_bRP_Velos_8_f20.raw	216056057	md5:5ef7e8213dec661ed759da178786b832	mirror	raw/Adult_Kidney_bRP_Velos_8_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Brain_Gel_Velos_16_f11.raw	259024518	md5:6d9dd014fe28cca9ea81afb709b4e838	mirror	raw/Fetal_Brain_Gel_Velos_16_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Ovary_bRP_Elite_57_f07.raw	623466091	md5:7e3ca43ffa15b1cae80c8b06c0bcc0f3	mirror	raw/Adult_Ovary_bRP_Elite_57_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Bcells_bRP_Velos_42_f30.raw	150065562	md5:7646e1eb273adc35ef5c0a4c774545c0	mirror	raw/Adult_Bcells_bRP_Velos_42_f30.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Liver_Gel_Velos_11_f08.raw	381719035	md5:e4ea4478e52c6bd9e86af60e86de821e	mirror	raw/Adult_Liver_Gel_Velos_11_f08.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Liver_bRP_Elite_23_f15.raw	501309690	md5:cce7db97e6f60769e126ee0ce253878f	mirror	raw/Fetal_Liver_bRP_Elite_23_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Heart_Gel_Velos_73_f14.raw	416420088	md5:523e85bc2900a25f76ea48fd33a9f634	mirror	raw/Fetal_Heart_Gel_Velos_73_f14.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Urinarybladder_Gel_Elite_70_f25.raw	915198563	md5:714677544dce30f0faef4bc640c2302e	mirror	raw/Adult_Urinarybladder_Gel_Elite_70_f25.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD4Tcells_Gel_Velos_30_f04.raw	322545889	md5:0ab9c4031fd01656b71140f5a7e3cc4d	mirror	raw/Adult_CD4Tcells_Gel_Velos_30_f04.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Esophagus_bRP_Velos_3_f13.raw	286330408	md5:0d293073b6bda24d3041935029c52eaa	mirror	raw/Adult_Esophagus_bRP_Velos_3_f13.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Frontalcortex_Gel_Elite_80_f10.raw	785093173	md5:92d52d42429b34bd851c4fff523217d8	mirror	raw/Adult_Frontalcortex_Gel_Elite_80_f10.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Ovary_bRP_Elite_25_f22.raw	445976906	md5:2e182a503db2d193643d7131f9f9d73c	mirror	raw/Fetal_Ovary_bRP_Elite_25_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Testis_Gel_Velos_27_f17.raw	397707696	md5:17962c3b0de377a9cbf7f8a52f0eb283	mirror	raw/Fetal_Testis_Gel_Velos_27_f17.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Gallbladder_Gel_Elite_52_f18.raw	723727361	md5:3379fc732150042cdd6ec48bb20bf896	mirror	raw/Adult_Gallbladder_Gel_Elite_52_f18.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Placenta_bRP_Elite_79_f20.raw	955087175	md5:7b650ce90fc5d32c04c6389b7b5935bd	mirror	raw/Fetal_Placenta_bRP_Elite_79_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Colon_bRP_Elite_50_f02.raw	472225156	md5:d4216c1ac1dbaac6798370300130b0c9	mirror	raw/Adult_Colon_bRP_Elite_50_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f16.raw	639037629	md5:0d819f81d01ec4fa0d2098291f1a677d	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Adrenalgland_bRP_Velos_1_f30.raw	246708322	md5:e68321b18797d729f7ad35b8be35e5e4	mirror	raw/Adult_Adrenalgland_bRP_Velos_1_f30.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Monocytes_Gel_Velos_32_f39.raw	247065497	md5:ebe4a70ea840ee8a61e5506c5aa27e0e	mirror	raw/Adult_Monocytes_Gel_Velos_32_f39.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD8Tcells_Gel_Elite_44_f16.raw	525790369	md5:49c2fa3722bac0dd5abb2b5dba217e08	mirror	raw/Adult_CD8Tcells_Gel_Elite_44_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_NKcells_Gel_Velos_47_f29.raw	310415346	md5:3a8315ac82295231621618c2af9fb170	mirror	raw/Adult_NKcells_Gel_Velos_47_f29.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Gut_Gel_Velos_72_f22.raw	351625294	md5:cff8c6093138bc2f6af05458a67e3335	mirror	raw/Fetal_Gut_Gel_Velos_72_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Lung_bRP_Velos_12_f02.raw	226178427	md5:a2f4d8ef587a291905ee949f589d31ad	mirror	raw/Adult_Lung_bRP_Velos_12_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Pancreas_bRP_Elite_59_f24.raw	494168528	md5:ea830b816d42bc435a1cca619aa9287d	mirror	raw/Adult_Pancreas_bRP_Elite_59_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Platelets_bRP_Velos_35_f10.raw	156102925	md5:1f117718f9231fa0d158ece973fabd29	mirror	raw/Adult_Platelets_bRP_Velos_35_f10.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Heart_Gel_Velos_7_f20.raw	204608154	md5:c4e4ed02865dd18422a08cba18ec6cd8	mirror	raw/Adult_Heart_Gel_Velos_7_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Testis_bRP_Elite_68_f16.raw	633987758	md5:2595d963463b0728d75d354756b34746	mirror	raw/Adult_Testis_bRP_Elite_68_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Retina_Gel_Velos_5_f21.raw	322776215	md5:8a4ab972bd81fb53cf8159cb798574a3	mirror	raw/Adult_Retina_Gel_Velos_5_f21.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Prostate_bRP_Elite_61_f11.raw	542072816	md5:f0cd8f1dfe21d50bd556b9f03f573b48	mirror	raw/Adult_Prostate_bRP_Elite_61_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Rectum_bRP_Elite_84_f18.raw	1192382636	md5:ce0284af0fea29e714d695f47df41a14	mirror	raw/Adult_Rectum_bRP_Elite_84_f18.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Kidney_Gel_Elite_55_f29.raw	762593205	md5:5cbbdb7b7a0d81de4007ca97feb23d0c	mirror	raw/Adult_Kidney_Gel_Elite_55_f29.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Brain_Gel_Velos_16_f28.raw	222408257	md5:40bebe083dc56130fad15648fc5f3b1d	mirror	raw/Fetal_Brain_Gel_Velos_16_f28.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Ovary_bRP_Elite_57_f04.raw	744474242	md5:c9821465768c481dd365cf2b1561e508	mirror	raw/Adult_Ovary_bRP_Elite_57_f04.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Bcells_bRP_Elite_75_f09.raw	570464432	md5:095ebb1ae87b556d1fb11d81539eb9d1	mirror	raw/Adult_Bcells_bRP_Elite_75_f09.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Liver_bRP_Elite_82_f04.raw	758527558	md5:69460ba938f130532e54edb11af250b1	mirror	raw/Adult_Liver_bRP_Elite_82_f04.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Liver_Gel_Velos_24_f01.raw	388947933	md5:1338a34feed8243fe8e4fbab1fcd7d15	mirror	raw/Fetal_Liver_Gel_Velos_24_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Heart_bRP_Elite_19_f20.raw	680424955	md5:29d652160f6558cb98064e28d6070955	mirror	raw/Fetal_Heart_bRP_Elite_19_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Urinarybladder_Gel_Elite_70_f16.raw	520583612	md5:e7a929df09ff616cae45a262cbee79c6	mirror	raw/Adult_Urinarybladder_Gel_Elite_70_f16.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD4Tcells_Gel_Velos_30_f15.raw	452937892	md5:75320e0eedd79d4a03dd8914b165af2e	mirror	raw/Adult_CD4Tcells_Gel_Velos_30_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Esophagus_bRP_Velos_3_f23.raw	220878742	md5:2011a8b053c212ebb6b259e35f093aae	mirror	raw/Adult_Esophagus_bRP_Velos_3_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Frontalcortex_bRP_Elite_38_f10.raw	564867550	md5:fee551f68a313e6028c97f6563d647ce	mirror	raw/Adult_Frontalcortex_bRP_Elite_38_f10.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Ovary_bRP_Velos_41_f10.raw	178974130	md5:3fce98b88c6d63abbe59f5cb3654ef92	mirror	raw/Fetal_Ovary_bRP_Velos_41_f10.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Testis_Gel_Velos_27_f03.raw	381361968	md5:4f727b61f9c3b9c3af2a932b94df1640	mirror	raw/Fetal_Testis_Gel_Velos_27_f03.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Gallbladder_Gel_Elite_52_f12.raw	741307295	md5:e93996025a17bc659328e783316d3839	mirror	raw/Adult_Gallbladder_Gel_Elite_52_f12.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Placenta_bRP_Elite_79_f24.raw	1116093340	md5:05c31f2ec6dd5850fab9780250e49dbe	mirror	raw/Fetal_Placenta_bRP_Elite_79_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Colon_Gel_Elite_51_f01.raw	887582435	md5:4bdba2d8132461641cc5e3d5a957287a	mirror	raw/Adult_Colon_Gel_Elite_51_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f15.raw	711754328	md5:a461ce4006e2b19214a52fa447256412	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Adrenalgland_bRP_Velos_1_f31.raw	254941534	md5:49ec1110748a2714fb0473568f7e44a3	mirror	raw/Adult_Adrenalgland_bRP_Velos_1_f31.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Monocytes_bRP_Elite_33_f22.raw	397210247	md5:8d81247e255c98225b440146f0bfb147	mirror	raw/Adult_Monocytes_bRP_Elite_33_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD8Tcells_bRP_Velos_43_f08.raw	128141086	md5:d09fbdab3f8e7d75395a24b4a443a580	mirror	raw/Adult_CD8Tcells_bRP_Velos_43_f08.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_NKcells_Gel_Elite_78_f15.raw	657846184	md5:2adac1620018684e6ff49ea7ad23c573	mirror	raw/Adult_NKcells_Gel_Elite_78_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Gut_bRP_Elite_17_f03.raw	617746264	md5:b05f4f3b9285ec054258dc10ff4aa5dc	mirror	raw/Fetal_Gut_bRP_Elite_17_f03.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Lung_Gel_Elite_56_f09.raw	767091189	md5:57b863d4ae8c54433ba78844a0005ff0	mirror	raw/Adult_Lung_Gel_Elite_56_f09.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Pancreas_Gel_Elite_60_f02.raw	1207249109	md5:a1bc8546e4d70f318a2b24e7aa8d0759	mirror	raw/Adult_Pancreas_Gel_Elite_60_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Platelets_Gel_Elite_48_f22.raw	574738786	md5:bb0950d5ec10c1daddc784953b23c7f0	mirror	raw/Adult_Platelets_Gel_Elite_48_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Heart_bRP_Elite_81_f19.raw	715972404	md5:233115d899576e12b468d1e2aa129bb5	mirror	raw/Adult_Heart_bRP_Elite_81_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Testis_bRP_Elite_68_f21.raw	657633102	md5:6b95ab630a7360f7bb99afd757586d0a	mirror	raw/Adult_Testis_bRP_Elite_68_f21.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Retina_bRP_Elite_64_f14.raw	652960295	md5:3542cfce252e71bfc6e7a5318a7aeb35	mirror	raw/Adult_Retina_bRP_Elite_64_f14.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Prostate_bRP_Elite_61_f05.raw	688625573	md5:a89ce8fd0012417aae6d5c64d824a4c5	mirror	raw/Adult_Prostate_bRP_Elite_61_f05.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Rectum_bRP_Elite_84_f05.raw	1189252733	md5:717e90d40fccdea0e3479eebade6946c	mirror	raw/Adult_Rectum_bRP_Elite_84_f05.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Kidney_bRP_Velos_8_f07.raw	184087800	md5:0661b19fe953bef3a199baa34bdfc381	mirror	raw/Adult_Kidney_bRP_Velos_8_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Brain_bRP_Elite_15_f02.raw	480874377	md5:5ecea6fb949f6c11c0b8ccd44552d3b0	mirror	raw/Fetal_Brain_bRP_Elite_15_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Ovary_Gel_Elite_58_f07.raw	614937282	md5:834dfd85c885aae4f3eb4d30f46b8c6d	mirror	raw/Adult_Ovary_Gel_Elite_58_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Bcells_bRP_Velos_42_f26.raw	141901433	md5:9ad978b28de7644b1d3e7df05a6c35a9	mirror	raw/Adult_Bcells_bRP_Velos_42_f26.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Liver_Gel_Velos_11_f25.raw	407331282	md5:ddabe12a92be7e342682116e413e3f90	mirror	raw/Adult_Liver_Gel_Velos_11_f25.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Liver_bRP_Elite_23_f09.raw	529823692	md5:5a09e3cd4f357903254c1fe4252cfb89	mirror	raw/Fetal_Liver_bRP_Elite_23_f09.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Heart_bRP_Elite_19_f22.raw	36055941	md5:e77ea5edd451f56e66f31fbb1b6b5239	mirror	raw/Fetal_Heart_bRP_Elite_19_f22.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Urinarybladder_Gel_Elite_70_f07.raw	1159833815	md5:52d4ff6928546af21c9748ca2ff34714	mirror	raw/Adult_Urinarybladder_Gel_Elite_70_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD4Tcells_Gel_Velos_30_f38.raw	313413772	md5:e35b34b25cda20b36220b80939c5d638	mirror	raw/Adult_CD4Tcells_Gel_Velos_30_f38.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Esophagus_bRP_Elite_37_f13.raw	346060456	md5:75c42823f683a09ae73943b2df08de70	mirror	raw/Adult_Esophagus_bRP_Elite_37_f13.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Frontalcortex_Gel_Elite_80_f01.raw	834113840	md5:c3cb92140e73018c44d68cfa181eaee6	mirror	raw/Adult_Frontalcortex_Gel_Elite_80_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Ovary_bRP_Elite_25_f19.raw	417118742	md5:38ee17ea070885259b03de69f19c422a	mirror	raw/Fetal_Ovary_bRP_Elite_25_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Testis_Gel_Velos_27_f01.raw	369039184	md5:001c195742b40fbcd773b713a0682fb8	mirror	raw/Fetal_Testis_Gel_Velos_27_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Gallbladder_Gel_Elite_52_f14.raw	669169111	md5:04a9111936c8669925edbac845612785	mirror	raw/Adult_Gallbladder_Gel_Elite_52_f14.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Placenta_Gel_Velos_14_f15.raw	232662632	md5:d427dc567387fb371576379513b479bd	mirror	raw/Fetal_Placenta_Gel_Velos_14_f15.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Colon_Gel_Elite_51_f07.raw	694942009	md5:37cd851e5a32cccb0cbc58ad5816034f	mirror	raw/Adult_Colon_Gel_Elite_51_f07.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f23.raw	1279171386	md5:9dee7438d3a08e66eeb32a4d2e9c6144	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Adrenalgland_Gel_Velos_2_f06.raw	431477216	md5:e85787ee4985294567de4f1bb41126a3	mirror	raw/Adult_Adrenalgland_Gel_Velos_2_f06.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Monocytes_Gel_Velos_32_f29.raw	289310840	md5:c688d8221624dd8148cc9a68b373e468	mirror	raw/Adult_Monocytes_Gel_Velos_32_f29.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD8Tcells_Gel_Velos_45_f13.raw	257752781	md5:1b5c2f17b73d0a0e031c428142428cab	mirror	raw/Adult_CD8Tcells_Gel_Velos_45_f13.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_NKcells_Gel_Elite_78_f20.raw	761036747	md5:23e15be16cd90a12a6d7bae7f7351e0b	mirror	raw/Adult_NKcells_Gel_Elite_78_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Gut_bRP_Elite_18_f24.raw	637445877	md5:d57a5836fa6ffe3c036255f916d5b079	mirror	raw/Fetal_Gut_bRP_Elite_18_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Lung_Gel_Velos_13_f11.raw	221923301	md5:d69a817474dd12bd29de95eea607840a	mirror	raw/Adult_Lung_Gel_Velos_13_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Pancreas_bRP_Elite_59_f01.raw	715418651	md5:ba392f131feeff6928f089af07bdefbe	mirror	raw/Adult_Pancreas_bRP_Elite_59_f01.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Platelets_Gel_Elite_48_f19.raw	609185795	md5:67a2eba16f1cc1671adcd19d35030b9f	mirror	raw/Adult_Platelets_Gel_Elite_48_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Heart_bRP_Elite_39_f24.raw	374517767	md5:9719aa58c6e876f7d07bbd8beac1bf9a	mirror	raw/Adult_Heart_bRP_Elite_39_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Testis_Gel_Elite_69_f20.raw	548322506	md5:22179108969324a8d84b097175cb9107	mirror	raw/Adult_Testis_Gel_Elite_69_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Retina_bRP_Elite_64_f08.raw	637941543	md5:7d3ab157f3f942d252e8459c4c6d10c2	mirror	raw/Adult_Retina_bRP_Elite_64_f08.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Prostate_Gel_Elite_62_f19.raw	709421399	md5:d2da0df646dca596ea193645c7169d02	mirror	raw/Adult_Prostate_Gel_Elite_62_f19.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Rectum_Gel_Elite_63_f06.raw	679888334	md5:1923cd2ed0d03ec36517d17958d4c819	mirror	raw/Adult_Rectum_Gel_Elite_63_f06.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Kidney_Gel_Elite_55_f25.raw	768188429	md5:34e738deb1eba849f80dda30945e57e6	mirror	raw/Adult_Kidney_Gel_Elite_55_f25.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Brain_Gel_Velos_16_f25.raw	207532028	md5:2acdabc845f981d652ae78df2d0c3bb1	mirror	raw/Fetal_Brain_Gel_Velos_16_f25.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Ovary_bRP_Elite_57_f24.raw	709906653	md5:c853c02bb20560656311ebdf15e85fce	mirror	raw/Adult_Ovary_bRP_Elite_57_f24.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Bcells_bRP_Elite_75_f12.raw	545464270	md5:8a407bfc206537fa1a0e78c4ce21f1cc	mirror	raw/Adult_Bcells_bRP_Elite_75_f12.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Liver_bRP_Elite_82_f12.raw	692256027	md5:dcc4ff128bb47fae06f990d7ca55ff42	mirror	raw/Adult_Liver_bRP_Elite_82_f12.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Liver_bRP_Elite_23_f23.raw	463800754	md5:6275280c11e88bee7842fa4c5931df3e	mirror	raw/Fetal_Liver_bRP_Elite_23_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Heart_bRP_Elite_20_f17.raw	467126101	md5:f76ffc08523e7e1b92841421ee05deae	mirror	raw/Fetal_Heart_bRP_Elite_20_f17.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Urinarybladder_Gel_Elite_70_f12.raw	638094168	md5:e5fcc831c71d4d9eaa6275639cfc9ef2	mirror	raw/Adult_Urinarybladder_Gel_Elite_70_f12.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_CD4Tcells_bRP_Velos_29_f18.raw	198661429	md5:5e9601dd9c9d7279bd6f58332863dd92	mirror	raw/Adult_CD4Tcells_bRP_Velos_29_f18.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Esophagus_bRP_Elite_37_f20.raw	358170309	md5:d7df53006a1c318acb8084e4d86a9ae5	mirror	raw/Adult_Esophagus_bRP_Elite_37_f20.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Frontalcortex_bRP_Elite_38_f02.raw	596213218	md5:49eeb9779259c80d62d7f174f1ac3d86	mirror	raw/Adult_Frontalcortex_bRP_Elite_38_f02.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Ovary_Gel_Velos_74_f23.raw	338857302	md5:9df21c39ce1fc7320723c961e3116284	mirror	raw/Fetal_Ovary_Gel_Velos_74_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Testis_Gel_Velos_27_f11.raw	394228203	md5:abeb0f74df71ae74a29b84dab67312fd	mirror	raw/Fetal_Testis_Gel_Velos_27_f11.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Gallbladder_bRP_Elite_53_f23.raw	826515504	md5:c25c98452034169007a23ff648382dc7	mirror	raw/Adult_Gallbladder_bRP_Elite_53_f23.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Fetal_Placenta_Gel_Velos_14_f17.raw	225213498	md5:24fb08c3316533a172627e624262f65e	mirror	raw/Fetal_Placenta_Gel_Velos_14_f17.raw
+dev	dev	PXD000561	-	0	d6cd1ed1b5	Adult_Colon_bRP_Elite_50_f19.raw	484776567	md5:e42cd3a002400000aca0376fe1557461	mirror	raw/Adult_Colon_bRP_Elite_50_f19.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f10.raw	645726693	md5:215a670ab14df589216097985a935beb	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f10.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f19.raw	715251252	md5:2e9c342cd0e3ae4bb54940b4a2645303	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f19.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f15.raw	908922127	md5:e5d9c8640fa5d3e0fcbde56ba2d34729	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f15.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f20.raw	652231479	md5:1cc3cea518776ed02c23de14f617d69f	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f20.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f21.raw	857017576	md5:82a1eac2a6ccaf25591de58a35b668b8	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f21.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f04.raw	758230011	md5:dd51686b7c7134c302f26cf531e3b4b2	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f04.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f01.raw	1355610370	md5:33cea4dc92efde1f4f24fcdb96240c72	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f01.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f14.raw	674921123	md5:796c0e2e171ceafe1d52c9c403184ddd	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f14.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f16.raw	946370737	md5:75f9f527bd9eb793444743a5d4c42864	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f16.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f11.raw	662705459	md5:58edc33458367ee57d3130004d137f88	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f11.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f05.raw	733269482	md5:6f48568fd7baced0b2003b10d083e410	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f05.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f24.raw	696912512	md5:94f6ee0ecc932a8d74eec929d53b6798	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f24.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f14.raw	905841226	md5:44863b59c290c92a05ab6b251743ba1b	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f14.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f01.raw	651071931	md5:5366a3998be0ea33c56c26b535af803b	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f01.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f09.raw	751493403	md5:010a6049ad4221b17b7d094d6522357e	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f09.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f23.raw	726789026	md5:b98e34bab584e17ea40aa78ea900c2b9	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f23.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f07.raw	698703430	md5:08e9001e8b5c8eba5eccbfef64ff3137	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f07.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f07.raw	753302943	md5:112fbfceb1e72aca573d83551f32f162	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f07.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_Gel_Elite_67_f06.raw	742722864	md5:9f53210febecbaca8f743fe79822ca5e	mirror	raw/Adult_Spinalcord_Gel_Elite_67_f06.raw
+dev	dev-reserve	PXD000561	-	0	d6cd1ed1b5	Adult_Spinalcord_bRP_Elite_66_f06.raw	739141852	md5:efed70457a20700385f4b415f09c3e62	mirror	raw/Adult_Spinalcord_bRP_Elite_66_f06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR05.raw	510365170	md5:7ba3d08ed5c33c43c9de5f77c4b7a59d	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR09.raw	406911654	md5:6d089948be8da89f9618f20e72076556	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3561-01A-22_W_VU_20120809_A0218_1I_R_FR12.raw	417772966	md5:93ab8c17269395df1a09c414093012c5	mirror	raw/TCGA-AA-3561-01A-22_W_VU_20120809_A0218_1I_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3864-01A-22_W_VU_20121226_A0218_8D_R_FR04.raw	500741700	md5:8ed56a5134446bf102c5fc3765d786f2	mirror	raw/TCGA-AA-3864-01A-22_W_VU_20121226_A0218_8D_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3525-01A-12_W_VU_20121210_A0218_7F_R_FR08.raw	533560982	md5:2df5f218f703536d3f0c48535320f2ca	mirror	raw/TCGA-AA-3525-01A-12_W_VU_20121210_A0218_7F_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3695-01A-22_W_VU_20130131_A0218_9I_R_FR04.raw	452722710	md5:4bf035617d5d1d1c518c6b625c9a3759	mirror	raw/TCGA-AA-3695-01A-22_W_VU_20130131_A0218_9I_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01P-01A-23_W_VU_20121215_A0218_7I_R_FR08.raw	452696700	md5:8483fc885614a422913b678e24d06dc3	mirror	raw/TCGA-AA-A01P-01A-23_W_VU_20121215_A0218_7I_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3715-01A-22_W_VU_20120822_A0218_2E_R_FR09.raw	427286890	md5:ac3ea554f273b084bfb420c9c1ed3262	mirror	raw/TCGA-AA-3715-01A-22_W_VU_20120822_A0218_2E_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A020-01A-23_W_VU_20130215_A0218_10E_R_FR08.raw	531868988	md5:45fb16b2c39e4c7774255ff12f597342	mirror	raw/TCGA-AG-A020-01A-23_W_VU_20130215_A0218_10E_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A02N-01A-31_W_VU_20120819_A0218_2C_R_FR03.raw	448983130	md5:864ab0e0c7680d8ada07fa69cf4eb36b	mirror	raw/TCGA-AG-A02N-01A-31_W_VU_20120819_A0218_2C_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00U-01A-41_W_VU_20130202_A0218_9J_R_FR12.raw	434808306	md5:e1129c33ef12648452b8722e3f02d66e	mirror	raw/TCGA-AA-A00U-01A-41_W_VU_20130202_A0218_9J_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A002-01A-23_W_VU_20121212_A0218_7G_R_FR08.raw	499221384	md5:30873b6cb6b6e00554e5cfd361000a0d	mirror	raw/TCGA-AG-A002-01A-23_W_VU_20121212_A0218_7G_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01D-01A-23_W_VU_20121106_A0218_5I_R_FR14.raw	307652514	md5:0ca892dd36fc9e7356e376e102369c3f	mirror	raw/TCGA-AA-A01D-01A-23_W_VU_20121106_A0218_5I_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A011-01A-32_W_VU_20120829_A0218_2I_R_FR14.raw	390175220	md5:13c60c538d6031f007e172f4aeb84286	mirror	raw/TCGA-AG-A011-01A-32_W_VU_20120829_A0218_2I_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01T-01A-23_W_VU_20130103_A0218_8H_R_FR07.raw	459091958	md5:33d9f4aaeb0f3ca88f7875decbc15d79	mirror	raw/TCGA-AA-A01T-01A-23_W_VU_20130103_A0218_8H_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A03J-01A-23_W_VU_20120810_A0218_1J_R_FR07.raw	392652332	md5:b2c8b3fb0ce84f32b2e4258a0195b807	mirror	raw/TCGA-AA-A03J-01A-23_W_VU_20120810_A0218_1J_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3584-01A-22_W_VU_20121008_A0218_4A_R_FR15.raw	438252806	md5:57c41ab3b15af5d4ee79746268f5c699	mirror	raw/TCGA-AG-3584-01A-22_W_VU_20121008_A0218_4A_R_FR15.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00N-01A-41_W_VU_20121127_A0218_6J_R_FR07.raw	477471846	md5:74858655d0b0d291fa99106470d563e0	mirror	raw/TCGA-AA-A00N-01A-41_W_VU_20121127_A0218_6J_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3672-01A-22_W_VU_20121218_A0218_7J_R_FR12.raw	445354300	md5:a90108533274d423c2e022bd6f58eedd	mirror	raw/TCGA-AA-3672-01A-22_W_VU_20121218_A0218_7J_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00F-01A-31_W_VU_20121223_A0218_8B_R_FR15.raw	445734442	md5:1cb03f2e705d84eb0d4c609a21aec77b	mirror	raw/TCGA-AA-A00F-01A-31_W_VU_20121223_A0218_8B_R_FR15.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00A-01A-41_W_VU_20130120_A0218_9E_R_FR01.raw	418876496	md5:4531a3ac640b37b0716e4dfd258f4a38	mirror	raw/TCGA-AA-A00A-01A-41_W_VU_20130120_A0218_9E_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A024-01A-32_W_VU_20130115_A0218_9A_R_FR13.raw	444974308	md5:8b0d51b5c6dc976e4b697b03da6fe341	mirror	raw/TCGA-AA-A024-01A-32_W_VU_20130115_A0218_9A_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3558-01A-22_W_VU_20121112_A0218_6A_R_FR02.raw	534030318	md5:8d6e150f19aa810a05a839e826190b2c	mirror	raw/TCGA-AA-3558-01A-22_W_VU_20121112_A0218_6A_R_FR02.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00C-01A-23_W_VU_20120729_A0218_1C_R_FR05.raw	411368088	md5:dd90e310c36ae0c0b03ae879be4d13ae	mirror	raw/TCGA-AG-A00C-01A-23_W_VU_20120729_A0218_1C_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01I-01A-12_W_VU_20121118_A0218_6E_R_FR03.raw	484634282	md5:278657bf299b5b4c95e4f9afed099700	mirror	raw/TCGA-AA-A01I-01A-12_W_VU_20121118_A0218_6E_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3684-01A-31_W_VU_20121018_A0218_4H_R_FR05.raw	490225360	md5:07db62157527c49b85d819552a721acc	mirror	raw/TCGA-AA-3684-01A-31_W_VU_20121018_A0218_4H_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00H-01A-22_W_VU_20121202_A0218_7A_R_FR06.raw	527252722	md5:f5bf81c498f4e87dcec5cc13aa6420d5	mirror	raw/TCGA-AG-A00H-01A-22_W_VU_20121202_A0218_7A_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3818-01A-22_W_VU_20130210_A0218_10C_R_FR07.raw	458252360	md5:3c3d22001ad466b2d7d485b4e83c4bd9	mirror	raw/TCGA-AA-3818-01A-22_W_VU_20130210_A0218_10C_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-2692-01A-41_W_VU_20120911_A0218_3D_R_FR03.raw	432252654	md5:2a9d792f0171f34813a920e66a5324c3	mirror	raw/TCGA-AF-2692-01A-41_W_VU_20120911_A0218_3D_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3580-01A-22_W_VU_20121225_A0218_8C_R_FR13.raw	528469754	md5:b8ced28b9f093004476aea44ef641875	mirror	raw/TCGA-AG-3580-01A-22_W_VU_20121225_A0218_8C_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A026-01A-71_W_VU_20121023_A0218_5A_R_FR02.raw	438211496	md5:ebdd33d8a32914a5a575299d4a0ad42c	mirror	raw/TCGA-AG-A026-01A-71_W_VU_20121023_A0218_5A_R_FR02.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-4007-01A-22_W_VU_20120801_A0218_1E_R_FR14.raw	390230516	md5:f5c5dbde593406cc63b9fe6da193e415	mirror	raw/TCGA-AG-4007-01A-22_W_VU_20120801_A0218_1E_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-3400-01A-41_W_VU_20120821_A0218_2D_R_FR12.raw	406087720	md5:b0672f7e95f3c594e4f6f35d6249d6b8	mirror	raw/TCGA-AF-3400-01A-41_W_VU_20120821_A0218_2D_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00H-01A-31_W_VU_20121009_A0218_4B_R_FR13.raw	464028702	md5:278b400a536cb684fa67c02809264eda	mirror	raw/TCGA-AG-A00H-01A-31_W_VU_20121009_A0218_4B_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00R-01A-31_W_VU_20121228_A0218_8E_R_FR06.raw	499770728	md5:1021cbc6e1a4d8810a204c66f89dafe8	mirror	raw/TCGA-AA-A00R-01A-31_W_VU_20121228_A0218_8E_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00J-01A-12_W_VU_20120804_A0218_1F_R_FR09.raw	404849090	md5:c1372a9c79d03bda120409560761b3d5	mirror	raw/TCGA-AA-A00J-01A-12_W_VU_20120804_A0218_1F_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-3913-01A-12_W_VU_20121026_A0218_5C_R_FR05.raw	468826972	md5:ad971339240ffb851cfae313c1b737b3	mirror	raw/TCGA-AF-3913-01A-12_W_VU_20121026_A0218_5C_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3574-01A-22_W_VU_20121207_A0218_7E_R_FR03.raw	513361804	md5:01f2ea2735b8ac0f222ded9b57210d16	mirror	raw/TCGA-AG-3574-01A-22_W_VU_20121207_A0218_7E_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01Z-01A-13_W_VU_20120907_A0218_3A_R_FR04.raw	424658674	md5:18ba19482b687812e840e487d4b3137a	mirror	raw/TCGA-AA-A01Z-01A-13_W_VU_20120907_A0218_3A_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00O-01A-13_W_VU_20120816_A0218_2A_R_FR04.raw	487441614	md5:a6a7a4383576db30ec54f63aef45889c	mirror	raw/TCGA-AA-A00O-01A-13_W_VU_20120816_A0218_2A_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A016-01A-23_W_VU_20120730_A0218_1D_R_FR08.raw	374698950	md5:0852f794b404f69dc661be60abcb3409	mirror	raw/TCGA-AG-A016-01A-23_W_VU_20120730_A0218_1D_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00N-01A-32_W_VU_20121027_A0218_5D_R_FR04.raw	459985352	md5:7a3d62eab8fdc331bea15d5be8a15920	mirror	raw/TCGA-AA-A00N-01A-32_W_VU_20121027_A0218_5D_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3593-01A-22_W_VU_20120921_A0218_3G_R_FR08.raw	455289406	md5:b5648cd1ecc038dad059aae88e0b1967	mirror	raw/TCGA-AG-3593-01A-22_W_VU_20120921_A0218_3G_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3664-01A-22_W_VU_20130123_A0218_9C_R_FR04.raw	402231736	md5:ee2cb5587f44fcb6ff19135aaf8a8054	mirror	raw/TCGA-AA-3664-01A-22_W_VU_20130123_A0218_9C_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01C-01A-22_W_VU_20121015_A0218_4F_R_FR08.raw	471112548	md5:084a61079f7679d27fdb864072ffd2ce	mirror	raw/TCGA-AA-A01C-01A-22_W_VU_20121015_A0218_4F_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A017-01A-22_W_VU_20120818_A0218_2B_R_FR06.raw	466968182	md5:f034fa60bcd34cb95340458232fc996b	mirror	raw/TCGA-AA-A017-01A-22_W_VU_20120818_A0218_2B_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A03F-01A-41_W_VU_20120923_A0218_3I_R_FR08.raw	478666854	md5:501ede064952cda34b73f2794885e49a	mirror	raw/TCGA-AA-A03F-01A-41_W_VU_20120923_A0218_3I_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A014-01A-12_W_VU_20120824_A0218_2F_R_FR03.raw	439794164	md5:5c2a9e772c5291aef4cb59406e92eb1f	mirror	raw/TCGA-AG-A014-01A-12_W_VU_20120824_A0218_2F_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00K-01A-12_W_VU_20121213_A0218_7H_R_FR03.raw	510214264	md5:feb9a0e1bee56075d6ad7649b8b9c3ce	mirror	raw/TCGA-AA-A00K-01A-12_W_VU_20121213_A0218_7H_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01K-01A-31_W_VU_20121117_A0218_6D_R_FR11.raw	464813312	md5:e1328cafb55ba8e814b7f48c57a8bf30	mirror	raw/TCGA-AA-A01K-01A-31_W_VU_20121117_A0218_6D_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3594-01A-12_W_VU_20121011_A0218_4D_R_FR06.raw	453075502	md5:97405bb41976f6068f4d5cdeb0fb5ed3	mirror	raw/TCGA-AG-3594-01A-12_W_VU_20121011_A0218_4D_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02Y-01A-31_W_VU_20120909_A0218_3C_R_FR06.raw	426835438	md5:cc2e01ecf8945cc3a3434ec6b118c208	mirror	raw/TCGA-AA-A02Y-01A-31_W_VU_20120909_A0218_3C_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01S-01A-23_W_VU_20121121_A0218_6F_R_FR04.raw	467644204	md5:d1e3e19a67ff0d72c8c08029521ad149	mirror	raw/TCGA-AA-A01S-01A-23_W_VU_20121121_A0218_6F_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00A-01A-22_W_VU_20121221_A0218_8A_R_FR07.raw	460739888	md5:274733687c955eac2184137c654e8f64	mirror	raw/TCGA-AA-A00A-01A-22_W_VU_20121221_A0218_8A_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01R-01A-23_W_VU_20120830_A0218_2J_R_FR14.raw	402066364	md5:26e0c02940992d949581b5b0bf50f256	mirror	raw/TCGA-AA-A01R-01A-23_W_VU_20120830_A0218_2J_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-2691-01A-41_W_VU_20120726_A0218_1A_R_FR05.raw	362299412	md5:5c04a6e53be3a8a2f9f8e38b6def4e68	mirror	raw/TCGA-AF-2691-01A-41_W_VU_20120726_A0218_1A_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00K-01A-31_W_VU_20120912_A0218_3E_R_FR03.raw	438256556	md5:4a6c1538c658e9fd1aed98da6c33536e	mirror	raw/TCGA-AA-A00K-01A-31_W_VU_20120912_A0218_3E_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-A6-3808-01A-22_W_VU_20121206_A0218_7D_R_FR13.raw	527390024	md5:8a39b533d22c5566b68c105824198ac7	mirror	raw/TCGA-A6-3808-01A-22_W_VU_20121206_A0218_7D_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-A6-3810-01A-22_W_VU_20121029_A0218_5E_R_FR03.raw	486675924	md5:5bbedb3b5945a51cb29df4cb4fd886b0	mirror	raw/TCGA-A6-3810-01A-22_W_VU_20121029_A0218_5E_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A010-01A-31_W_VU_20120926_A0218_3J_R_FR11.raw	478615160	md5:6bdb68813d791bdb7525aead33ba7f1b	mirror	raw/TCGA-AA-A010-01A-31_W_VU_20120926_A0218_3J_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A008-01A-23_W_VU_20130127_A0218_9G_R_FR02.raw	470064710	md5:7684587af2eac200100793a4d061423e	mirror	raw/TCGA-AG-A008-01A-23_W_VU_20130127_A0218_9G_R_FR02.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02O-01A-23_W_VU_20130205_A0218_10A_R_FR05.raw	439469994	md5:1460c4a6027e62fed8a8460210b66cbb	mirror	raw/TCGA-AA-A02O-01A-23_W_VU_20130205_A0218_10A_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3989-01A-22_W_VU_20121114_A0218_6B_R_FR08.raw	526457812	md5:4ae21e45d6b753ef5ae9dac95b70e34c	mirror	raw/TCGA-AA-3989-01A-22_W_VU_20121114_A0218_6B_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3526-01A-11_W_VU_20130106_A0218_8J_R_FR09.raw	490208768	md5:6ff29d2119ec16d4a733049639719c35	mirror	raw/TCGA-AA-3526-01A-11_W_VU_20130106_A0218_8J_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01N-01A-23_W_VU_20130105_A0218_8I_R_FR09.raw	496605900	md5:861cedeffe8ce3dc3d3f60ff7986481f	mirror	raw/TCGA-AG-A01N-01A-23_W_VU_20130105_A0218_8I_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR01.raw	472714480	md5:177aa32a5dcc216f56ae0a698f5a7e9d	mirror	raw/TCGA-A6-3807-01A-22_W_VU_20121019_A0218_4I_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01X-01A-23_W_VU_20120807_A0218_1H_R_FR10.raw	429391452	md5:f15eefededbc57b8111da5982e929453	mirror	raw/TCGA-AA-A01X-01A-23_W_VU_20120807_A0218_1H_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01F-01A-23_W_VU_20120728_A0218_1B_R_FR08.raw	365768106	md5:d118220f9495fcbf09d21d290f7f27d9	mirror	raw/TCGA-AA-A01F-01A-23_W_VU_20120728_A0218_1B_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A029-01A-41_W_VU_20121010_A0218_4C_R_FR08.raw	446328584	md5:8ca47df50f9922680570daa91e92ef23	mirror	raw/TCGA-AA-A029-01A-41_W_VU_20121010_A0218_4C_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00Y-01A-12_W_VU_20121017_A0218_4G_R_FR11.raw	452541124	md5:d47c2845975e83ae187a1ee1120cf2da	mirror	raw/TCGA-AG-A00Y-01A-12_W_VU_20121017_A0218_4G_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3848-01A-22_W_VU_20121205_A0218_7C_R_FR12.raw	590547600	md5:d666b0a3380868bdfcd2edd7fb44a4e0	mirror	raw/TCGA-AA-3848-01A-22_W_VU_20121205_A0218_7C_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01W-01A-23_W_VU_20121116_A0218_6C_R_FR07.raw	498485192	md5:cfce56223adc4de64e6590e7b58eb17c	mirror	raw/TCGA-AG-A01W-01A-23_W_VU_20121116_A0218_6C_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00R-01A-22_W_VU_20121103_A0218_5G_R_FR04.raw	324397234	md5:e2124387e6b41bf7b2db176d996082ce	mirror	raw/TCGA-AA-A00R-01A-22_W_VU_20121103_A0218_5G_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A004-01A-22_W_VU_20121021_A0218_4J_R_FR13.raw	477866290	md5:27190b5b4a0ec8c56cf77df082383bc4	mirror	raw/TCGA-AA-A004-01A-22_W_VU_20121021_A0218_4J_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3710-01A-22_W_VU_20120827_A0218_2H_R_FR13.raw	392109984	md5:7d1a7eec5493e31cc550720f7ea08847	mirror	raw/TCGA-AA-3710-01A-22_W_VU_20120827_A0218_2H_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A036-01A-22_W_VU_20120806_A0218_1G_R_FR11.raw	395559598	md5:609b8ea229b780daca384b0990563be4	mirror	raw/TCGA-AG-A036-01A-22_W_VU_20120806_A0218_1G_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3666-01A-31_W_VU_20121102_A0218_5F_R_FR07.raw	476785598	md5:198674bb8dda753904e1577591bf72ec	mirror	raw/TCGA-AA-3666-01A-31_W_VU_20121102_A0218_5F_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A02X-01A-32_W_VU_20130213_A0218_10D_R_FR11.raw	529616010	md5:25852446925a42fa620d1be23a3e3e0d	mirror	raw/TCGA-AG-A02X-01A-32_W_VU_20130213_A0218_10D_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02H-01A-32_W_VU_20121025_A0218_5B_R_FR10.raw	491937128	md5:ff3106ec686b84874de2ed96d37c24a4	mirror	raw/TCGA-AA-A02H-01A-32_W_VU_20121025_A0218_5B_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3554-01A-22_W_VU_20121123_A0218_6G_R_FR09.raw	488734016	md5:ee26494d07bfbb98067a414086ca7f00	mirror	raw/TCGA-AA-3554-01A-22_W_VU_20121123_A0218_6G_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A015-01A-51_W_VU_20120922_A0218_3H_R_FR06.raw	476358642	md5:c0c16b895858c857087624847b56f588	mirror	raw/TCGA-AG-A015-01A-51_W_VU_20120922_A0218_3H_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A022-01A-23_W_VU_20130119_A0218_9D_R_FR09.raw	420464016	md5:89ea0fb9f3140071783ddb6cfe62a301	mirror	raw/TCGA-AA-A022-01A-23_W_VU_20130119_A0218_9D_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01Y-01A-43_W_VU_20120826_A0218_2G_R_FR06.raw	438785734	md5:81b0a5e7a6e6adc6c5484ad86880f132	mirror	raw/TCGA-AG-A01Y-01A-43_W_VU_20120826_A0218_2G_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A032-01A-31_W_VU_20121108_A0218_5J_R_FR06.raw	323621982	md5:9f305a97797dc4bd6bac3d206ee9b77d	mirror	raw/TCGA-AG-A032-01A-31_W_VU_20121108_A0218_5J_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3518-01A-11_W_VU_20120916_A0218_3F_R_FR12.raw	484760824	md5:11cc544208ba5565426bc6e3bf64ec69	mirror	raw/TCGA-AA-3518-01A-11_W_VU_20120916_A0218_3F_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3531-01A-22_W_VU_20130101_A0218_8G_R_FR03.raw	499918672	md5:033715dedb533b3cbf567567a0f13d5b	mirror	raw/TCGA-AA-3531-01A-22_W_VU_20130101_A0218_8G_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01J-01A-22_W_VU_20121231_A0218_8F_R_FR04.raw	523890620	md5:368360839982f6298aa89af5ac0a3bf7	mirror	raw/TCGA-AG-A01J-01A-22_W_VU_20121231_A0218_8F_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3552-01A-22_W_VU_20130126_A0218_9F_R_FR14.raw	479636564	md5:b230ef3dcb3dd901b5b36c0f514626cb	mirror	raw/TCGA-AA-3552-01A-22_W_VU_20130126_A0218_9F_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02E-01A-23_W_VU_20120908_A0218_3B_R_FR07.raw	419265768	md5:4850d093bbc3622fa40b26a82fb2e3cc	mirror	raw/TCGA-AA-A02E-01A-23_W_VU_20120908_A0218_3B_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02R-01A-23_W_VU_20121104_A0218_5H_R_FR05.raw	322124096	md5:cc932353ebf8df1fbec76b3b2e86f3d4	mirror	raw/TCGA-AA-A02R-01A-23_W_VU_20121104_A0218_5H_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02J-01A-23_W_VU_20121126_A0218_6I_R_FR14.raw	488763416	md5:f2cb9dd828364c56af7e195b0cd8a51d	mirror	raw/TCGA-AA-A02J-01A-23_W_VU_20121126_A0218_6I_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3529-01A-12_W_VU_20121203_A0218_7B_R_FR10.raw	533220044	md5:99b1c7dd6903cb9dde4e00fdb02b1d58	mirror	raw/TCGA-AA-3529-01A-12_W_VU_20121203_A0218_7B_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3986-01A-12_W_VU_20130116_A0218_9B_R_FR02.raw	444875054	md5:1968ee7a4363c919abefdbc8df218cfb	mirror	raw/TCGA-AA-3986-01A-12_W_VU_20130116_A0218_9B_R_FR02.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3534-01A-22_W_VU_20130209_A0218_10B_R_FR14.raw	451009018	md5:451348bd7d0f23625a02463d29764e21	mirror	raw/TCGA-AA-3534-01A-22_W_VU_20130209_A0218_10B_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00E-01A-31_W_VU_20121013_A0218_4E_R_FR12.raw	432390970	md5:442772f9d336ec0992e1083d4b7fb391	mirror	raw/TCGA-AA-A00E-01A-31_W_VU_20121013_A0218_4E_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR07.raw	563641308	md5:cc7e710d5a17610c1c4e69fdf8a0893b	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR12.raw	411988622	md5:d4d2985ea65973cfdbc07b30450004c9	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3561-01A-22_W_VU_20120808_A0218_1I_R_FR06.raw	442666544	md5:096a6d76a98776470a0d200a5087eeac	mirror	raw/TCGA-AA-3561-01A-22_W_VU_20120808_A0218_1I_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3864-01A-22_W_VU_20121226_A0218_8D_R_FR05.raw	494732272	md5:0cb0ef1d5ef5b281a58553f269d459cc	mirror	raw/TCGA-AA-3864-01A-22_W_VU_20121226_A0218_8D_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3525-01A-12_W_VU_20121210_A0218_7F_R_FR03.raw	505086448	md5:faa1fe7c89d4f95cc45691eb58619a3b	mirror	raw/TCGA-AA-3525-01A-12_W_VU_20121210_A0218_7F_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3695-01A-22_W_VU_20130201_A0218_9I_R_FR10.raw	435763978	md5:70b0ab119105847f84586169244b04d4	mirror	raw/TCGA-AA-3695-01A-22_W_VU_20130201_A0218_9I_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01P-01A-23_W_VU_20121215_A0218_7I_R_FR07.raw	458395964	md5:6011a29396eb74fff12d4a696b777e39	mirror	raw/TCGA-AA-A01P-01A-23_W_VU_20121215_A0218_7I_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3715-01A-22_W_VU_20120821_A0218_2E_R_FR01.raw	399704482	md5:bc43c0509b993896b3e2dfad0f6ab12f	mirror	raw/TCGA-AA-3715-01A-22_W_VU_20120821_A0218_2E_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A020-01A-23_W_VU_20130215_A0218_10E_R_FR06.raw	529276608	md5:9de30088bf073942793f0abcdcd034ff	mirror	raw/TCGA-AG-A020-01A-23_W_VU_20130215_A0218_10E_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A02N-01A-31_W_VU_20120819_A0218_2C_R_FR13.raw	429102918	md5:ba48f425a5cf8fdeaf2f11ff0d0fc0d0	mirror	raw/TCGA-AG-A02N-01A-31_W_VU_20120819_A0218_2C_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00U-01A-41_W_VU_20130201_A0218_9J_R_FR04.raw	431673434	md5:06a367002208a1602dd3cc967e722cbf	mirror	raw/TCGA-AA-A00U-01A-41_W_VU_20130201_A0218_9J_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A002-01A-23_W_VU_20121211_A0218_7G_R_FR01.raw	543999928	md5:0e7424ba00e27a304ca4359103128bc4	mirror	raw/TCGA-AG-A002-01A-23_W_VU_20121211_A0218_7G_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01D-01A-23_W_VU_20121106_A0218_5I_R_FR07.raw	341757452	md5:bb7bcbb643bb0ed9c7dfd03f19cca94f	mirror	raw/TCGA-AA-A01D-01A-23_W_VU_20121106_A0218_5I_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A011-01A-32_W_VU_20120828_A0218_2I_R_FR08.raw	410350122	md5:ae89c4b22fb0a083a324d45a30533175	mirror	raw/TCGA-AG-A011-01A-32_W_VU_20120828_A0218_2I_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01T-01A-23_W_VU_20130103_A0218_8H_R_FR01.raw	478488660	md5:64189f3f2cc7d0d133934c86d8b3af27	mirror	raw/TCGA-AA-A01T-01A-23_W_VU_20130103_A0218_8H_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A03J-01A-23_W_VU_20120810_A0218_1J_R_FR11.raw	425983584	md5:79d3d6c4d6111ad811d6819151c2c9e7	mirror	raw/TCGA-AA-A03J-01A-23_W_VU_20120810_A0218_1J_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3584-01A-22_W_VU_20121007_A0218_4A_R_FR06.raw	467056118	md5:2832425325c79d5196a41f68718b74e7	mirror	raw/TCGA-AG-3584-01A-22_W_VU_20121007_A0218_4A_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00N-01A-41_W_VU_20121127_A0218_6J_R_FR01.raw	481297108	md5:19715f84ca406ff5eccda63562c0da08	mirror	raw/TCGA-AA-A00N-01A-41_W_VU_20121127_A0218_6J_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3672-01A-22_W_VU_20121217_A0218_7J_R_FR03.raw	472713586	md5:965dc6314d038bd70a341286026cd7a2	mirror	raw/TCGA-AA-3672-01A-22_W_VU_20121217_A0218_7J_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00F-01A-31_W_VU_20121222_A0218_8B_R_FR03.raw	427389270	md5:a6118a71fdbe37ca27de2363ded69e52	mirror	raw/TCGA-AA-A00F-01A-31_W_VU_20121222_A0218_8B_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00A-01A-41_W_VU_20130120_A0218_9E_R_FR11.raw	443633444	md5:9f46f0e41f3478b19fa3cae32c4722f2	mirror	raw/TCGA-AA-A00A-01A-41_W_VU_20130120_A0218_9E_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A024-01A-32_W_VU_20130114_A0218_9A_R_FR03.raw	465057390	md5:c041fff24581bc97da5d3c9b14840f32	mirror	raw/TCGA-AA-A024-01A-32_W_VU_20130114_A0218_9A_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3558-01A-22_W_VU_20121113_A0218_6A_R_FR12.raw	535776024	md5:640816a4cd5fe1e6f4257b66fb9b4676	mirror	raw/TCGA-AA-3558-01A-22_W_VU_20121113_A0218_6A_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00C-01A-23_W_VU_20120729_A0218_1C_R_FR06.raw	343451064	md5:376c5d9feecbab95636ad61f37a26b0f	mirror	raw/TCGA-AG-A00C-01A-23_W_VU_20120729_A0218_1C_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01I-01A-12_W_VU_20121119_A0218_6E_R_FR14.raw	478221944	md5:2ec9e46d67b52ca0259875efaefe29ac	mirror	raw/TCGA-AA-A01I-01A-12_W_VU_20121119_A0218_6E_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3684-01A-31_W_VU_20121018_A0218_4H_R_FR04.raw	466894332	md5:4fc7dc6b430c0dba3d8a80ee78c254db	mirror	raw/TCGA-AA-3684-01A-31_W_VU_20121018_A0218_4H_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00H-01A-22_W_VU_20121202_A0218_7A_R_FR13.raw	536971148	md5:b3312beab633ea8a2b47b86d24f57c5e	mirror	raw/TCGA-AG-A00H-01A-22_W_VU_20121202_A0218_7A_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3818-01A-22_W_VU_20130210_A0218_10C_R_FR14.raw	435762778	md5:6daa2d6d93e4cfe6bb426a4f92e62fcf	mirror	raw/TCGA-AA-3818-01A-22_W_VU_20130210_A0218_10C_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-2692-01A-41_W_VU_20120911_A0218_3D_R_FR06.raw	440187982	md5:959ba4ea552efc8a0d4aa913373bdf75	mirror	raw/TCGA-AF-2692-01A-41_W_VU_20120911_A0218_3D_R_FR06.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3580-01A-22_W_VU_20121224_A0218_8C_R_FR03.raw	463187356	md5:2f6114157519f8a938d3134769e1054b	mirror	raw/TCGA-AG-3580-01A-22_W_VU_20121224_A0218_8C_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A026-01A-71_W_VU_20121023_A0218_5A_R_FR01.raw	452051972	md5:d85340e30c315c9ebbbeb3b6690053da	mirror	raw/TCGA-AG-A026-01A-71_W_VU_20121023_A0218_5A_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-4007-01A-22_W_VU_20120801_A0218_1E_R_FR15.raw	386941996	md5:d7b99be85398efe557b4771d8eff1190	mirror	raw/TCGA-AG-4007-01A-22_W_VU_20120801_A0218_1E_R_FR15.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-3400-01A-41_W_VU_20120820_A0218_2D_R_FR01.raw	423639862	md5:291c6d013b64ad2372653e67c8c31342	mirror	raw/TCGA-AF-3400-01A-41_W_VU_20120820_A0218_2D_R_FR01.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A00H-01A-31_W_VU_20121009_A0218_4B_R_FR10.raw	448489276	md5:fd175f675047748be9ff73f10a3bcca8	mirror	raw/TCGA-AG-A00H-01A-31_W_VU_20121009_A0218_4B_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00R-01A-31_W_VU_20121228_A0218_8E_R_FR13.raw	498894526	md5:633d59c3ed2781462b878753c2ff0bce	mirror	raw/TCGA-AA-A00R-01A-31_W_VU_20121228_A0218_8E_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00J-01A-12_W_VU_20120804_A0218_1F_R_FR04.raw	395688306	md5:5ec4b62e6553f94d852fa441f31fad30	mirror	raw/TCGA-AA-A00J-01A-12_W_VU_20120804_A0218_1F_R_FR04.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AF-3913-01A-12_W_VU_20121027_A0218_5C_R_FR12.raw	511631192	md5:e849dd3ebd43e59f647af5a5bdf7859f	mirror	raw/TCGA-AF-3913-01A-12_W_VU_20121027_A0218_5C_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3574-01A-22_W_VU_20121207_A0218_7E_R_FR08.raw	519868752	md5:fefb1f4a90e5551e58ec37e3ca0bf729	mirror	raw/TCGA-AG-3574-01A-22_W_VU_20121207_A0218_7E_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01Z-01A-13_W_VU_20120907_A0218_3A_R_FR09.raw	416076976	md5:17a9575406ce5b854abde7393da7d734	mirror	raw/TCGA-AA-A01Z-01A-13_W_VU_20120907_A0218_3A_R_FR09.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00O-01A-13_W_VU_20120816_A0218_2A_R_FR08.raw	473730890	md5:15787996fc151f0facadf6aef118787f	mirror	raw/TCGA-AA-A00O-01A-13_W_VU_20120816_A0218_2A_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A016-01A-23_W_VU_20120731_A0218_1D_R_FR12.raw	349786894	md5:89f8bc026292086c09218b982f75a91f	mirror	raw/TCGA-AG-A016-01A-23_W_VU_20120731_A0218_1D_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00N-01A-32_W_VU_20121028_A0218_5D_R_FR14.raw	484764952	md5:415775111feba6f2225c7edb750a21d0	mirror	raw/TCGA-AA-A00N-01A-32_W_VU_20121028_A0218_5D_R_FR14.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3593-01A-22_W_VU_20120921_A0218_3G_R_FR12.raw	454571210	md5:eeabc03e01d2f7bb94f92d1243e395c4	mirror	raw/TCGA-AG-3593-01A-22_W_VU_20120921_A0218_3G_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-3664-01A-22_W_VU_20130123_A0218_9C_R_FR05.raw	408089146	md5:04e3b89720a11b21ef13e174412e8228	mirror	raw/TCGA-AA-3664-01A-22_W_VU_20130123_A0218_9C_R_FR05.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01C-01A-22_W_VU_20121015_A0218_4F_R_FR10.raw	459993506	md5:0d42c48dbf05c4b9289f0599a4911184	mirror	raw/TCGA-AA-A01C-01A-22_W_VU_20121015_A0218_4F_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A017-01A-22_W_VU_20120817_A0218_2B_R_FR03.raw	456983456	md5:6b4ab03cdcd0ae88a4e16a807e8abf73	mirror	raw/TCGA-AA-A017-01A-22_W_VU_20120817_A0218_2B_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A03F-01A-41_W_VU_20120924_A0218_3I_R_FR15.raw	454225360	md5:fae6bc958de99c8a45d6dc33f6addb7a	mirror	raw/TCGA-AA-A03F-01A-41_W_VU_20120924_A0218_3I_R_FR15.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A014-01A-12_W_VU_20120825_A0218_2F_R_FR11.raw	421048860	md5:ef0a63a0165967bd9abce203b0cc0bd0	mirror	raw/TCGA-AG-A014-01A-12_W_VU_20120825_A0218_2F_R_FR11.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00K-01A-12_W_VU_20121213_A0218_7H_R_FR10.raw	536608236	md5:4c22147b5891f513ad12f7d1dafca282	mirror	raw/TCGA-AA-A00K-01A-12_W_VU_20121213_A0218_7H_R_FR10.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01K-01A-31_W_VU_20121117_A0218_6D_R_FR07.raw	493756098	md5:9bc4c1bafd6cebac2cf8dca288bbc7b1	mirror	raw/TCGA-AA-A01K-01A-31_W_VU_20121117_A0218_6D_R_FR07.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-3594-01A-12_W_VU_20121011_A0218_4D_R_FR13.raw	439802364	md5:ec1548daff4bf7e27856b74271afcf25	mirror	raw/TCGA-AG-3594-01A-12_W_VU_20121011_A0218_4D_R_FR13.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A02Y-01A-31_W_VU_20120910_A0218_3C_R_FR12.raw	434911224	md5:a16c2d521d802d1e338b998e8d01eb2a	mirror	raw/TCGA-AA-A02Y-01A-31_W_VU_20120910_A0218_3C_R_FR12.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01S-01A-23_W_VU_20121121_A0218_6F_R_FR03.raw	456710584	md5:75364d9e53d392a58e29855a6b640276	mirror	raw/TCGA-AA-A01S-01A-23_W_VU_20121121_A0218_6F_R_FR03.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A00A-01A-22_W_VU_20121221_A0218_8A_R_FR08.raw	449483626	md5:e4d33a6ca7ebc9d8bb2892ce0371764f	mirror	raw/TCGA-AA-A00A-01A-22_W_VU_20121221_A0218_8A_R_FR08.raw
+dev	dev	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01R-01A-23_W_VU_20120830_A0218_2J_R_FR09.raw	419857118	md5:f0491f3426c33ea7ec81855dd5fd5ccd	mirror	raw/TCGA-AA-A01R-01A-23_W_VU_20120830_A0218_2J_R_FR09.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR12.raw	567825506	md5:6b32e70e16166d07584d3f9e110a5fa5	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR12.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR01.raw	504094820	md5:bed72fe8b46118a3462e011904dae10e	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR01.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR11.raw	568071384	md5:f8047ec26df811d46b71d6b5f82eb292	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR11.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR04.raw	546891164	md5:5f816204ba597296a57d0395746ee8a3	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR04.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR13.raw	547536646	md5:2258969d394e0af3e312901576178f82	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR13.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR09.raw	561930150	md5:664d164b5c6f041c680b06f6631804d9	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR09.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR10.raw	573500328	md5:83b04209c310145e12b47a694ab302b8	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR10.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR14.raw	538841944	md5:2f942e989a687d75e13ed2745e52612e	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR14.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR03.raw	547315448	md5:a45eea3a9da52fca404ba66751675baf	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR03.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR15.raw	543551278	md5:25d36b010e23cdcfde2fef9ed5ce91b4	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121125_A0218_6H_R_FR15.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR02.raw	506442048	md5:bd45358e346da58e800aa0601a401631	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR02.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR08.raw	565913108	md5:595df024d1db5138dcf28a3c5d3571cb	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR08.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR06.raw	561635888	md5:66c77fcd63ed8c64e23e171b86e7a303	mirror	raw/TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR06.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR01.raw	409573196	md5:6ca4120410d62236035fe75a313efb33	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR01.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR14.raw	416032064	md5:49e72c2427c4ad408f1fa7fcbbe223d3	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR14.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR08.raw	397214442	md5:13bf0b54cf05729fec479f94a4661149	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR08.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR04.raw	383482560	md5:300ba43cd672f4275b579267b062be86	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR04.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR03.raw	428158960	md5:25e3a7df993dbbbfe040c70395609111	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130129_A0218_9H_R_FR03.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR15.raw	441254168	md5:0eeeca1781bc7310438a8e3a4e6347f0	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR15.raw
+dev	dev-reserve	PXD001945	-	0	4b8ccb0bb2	TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR13.raw	411443628	md5:9627f0c6ed8924cb73489e3069b3960b	mirror	raw/TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR13.raw

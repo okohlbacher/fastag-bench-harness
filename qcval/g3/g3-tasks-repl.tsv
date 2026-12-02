@@ -1,0 +1,14 @@
+role	stratum	pxd	file	class	cam	label
+calibration	S4	PXD068827	202405022_EXPL5_EVO10_60SPD_TSB_SA_LysC100_TrypsinON_01.raw	Astral	1	
+calibration	S4	PXD068827	20240508_EXPL5_EVO5_60SPD_TSB_SA_LysC_Promega_240min_01.raw	Astral	1	
+calibration	S4	PXD068827	20241003_EXPL5_Evo1_ML_LysC_UREA_6M_AL_HeLa_04.raw	Astral	1	
+calibration	S4	PXD061105	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_AKT_1uM_01.raw	Astral	1	
+calibration	S4	PXD061105	20250129_AST5_Evo5_IO5cm_ML_80SPD_2Th2-5ms_Prot_HeLa_OTPISA_SP60_1uM_03.raw	Astral	1	
+calibration	S4	PXD061105	20250209_AST1_Evo7_ES8cm_ML_22min_OT-PISA_SCC25_Tha_5uM_4.raw	Astral	1	
+calibration	S3	PXD077038	240605_Veronica_100_2_Slot2-31_1_7795.d.zip	timsTOF	1	
+calibration	S3	PXD077038	240605_Veronica_51_2_Slot1-31_1_7711.d.zip	timsTOF	1	
+calibration	S3	PXD077038	240605_Veronica_97_2_Slot2-30_1_7793.d.zip	timsTOF	1	
+interval	S1	PXD086642	32_PEG_8000_1.raw	FTMS	1	
+interval	S1	PXD086642	NIBRT_51_qs21_2.raw	FTMS	1	
+interval	S1	PXD086642	noAddition_3.raw	FTMS	1	
+calibration	S3	PXD077382	20251105_CJ04_kgluc_1-2_1.d.zip	timsTOF	1	

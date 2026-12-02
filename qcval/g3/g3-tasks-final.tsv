@@ -1,0 +1,19 @@
+role	stratum	pxd	file	class	cam	label
+interval	S2	PXD082336	09abril24_AnaEJulia_C12_2ug.raw	ITMS	1	
+interval	S2	PXD082336	12abril24_AnaEJulia_C15_2ug.raw	ITMS	1	
+interval	S2	PXD082336	15abril24_AnaEJulia_C27_2ug.raw	ITMS	1	
+interval	S2	PXD078397	KO-1.raw	ITMS	1	
+interval	S2	PXD078397	KO-5.raw	ITMS	1	
+interval	S2	PXD078397	WT-5.raw	ITMS	1	
+interval	S1	PXD083028	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_NonDe_F01.raw	FTMS	1	
+interval	S1	PXD083028	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F01.raw	FTMS	1	
+interval	S1	PXD083028	20220106_QE5_YABH_RDS3363_PlasmaProt_Mouse_GDF15_DDALib_Proteominer_F20.raw	FTMS	1	
+calibration	S3	PXD077038	240605_Veronica_100_2_Slot2-31_1_7795.d.zip	timsTOF	1	
+calibration	S3	PXD077038	240605_Veronica_51_2_Slot1-31_1_7711.d.zip	timsTOF	1	
+calibration	S3	PXD077038	240605_Veronica_97_2_Slot2-30_1_7793.d.zip	timsTOF	1	
+interval	S1	PXD086642	32_PEG_8000_1.raw	FTMS	1	
+interval	S1	PXD086642	NIBRT_51_qs21_2.raw	FTMS	1	
+interval	S1	PXD086642	noAddition_3.raw	FTMS	1	
+calibration	S3	PXD075284	2022_11_15_KU_01_S2-A1_7403.d.zip	timsTOF	1	
+calibration	S3	PXD075284	2022_11_15_KU_13_S2-B1_7415.d.zip	timsTOF	1	
+calibration	S3	PXD075284	2022_11_15_KU_24_S2-B12_7426.d.zip	timsTOF	1	

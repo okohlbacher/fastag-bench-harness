@@ -61,14 +61,54 @@ scorer (`qcval/score_qcval.py`) implements it.
 ## Amendment 2 (2026-12-01, pre-data)
 
 Made on the owner's answers to the Amendment 1 report, **before any series or test spectrum had been searched,
-tagged or downloaded** (G2 had only begun on the development subsample PXD000561/PXD001945). This amendment is
-the commit that adds this section; the scorer implements it.
+tagged or downloaded** (G2 had only begun on the development subsample PXD000561/PXD001945). This amendment is commit 52522fab; the scorer implements it.
 
 1. **Series (§5.1 PS, §6):** the within-series ρ of PXD011069 (RawTools) is **descriptive**; it is no longer a
    condition of the tag-yield claim. The claim rests on Amendment 1, item 4 alone (pooled ρ ≥ 0.55 with lower
    bound ≥ 0.35, no conclusive stratum below 0.20).
 2. **Per-class export (§6), confirmed as stated in Amendment 1, item 4:** pooled P1 pass, the class's stratum
    ρ ≥ 0.20, and P2a, P2b, P2c, P3 and P4 in that stratum.
+
+## G3 freeze record (2026-12-02, before any test or series spectrum was searched or tagged)
+
+The commit that adds this section (`qcval/g3/`). Frozen here: `calibration-qcval.tsv` (sha256 a6fabcee…6679), the comparison models
+`sump-{FTMS,ITMS,timsTOF}.pkl` (sha256 7c3a1475…, f8ef545b…, b945986e…), the per-PXD FASTA files
+(`SHA256SUMS-proteomes`, UniProt 2026_04), the replacement log `g3-replacements.tsv`.
+
+| Class | P(id \| tagged) | P(id \| untagged) | P(id) | Rates from | s_w | f_c (90 % interval factor) |
+|---|---|---|---|---|---|---|
+| FTMS | 0.5155 | 0.2079 | 0.3774 | PXD000561 dev subsample (150 runs) | 0.397 | 8.15 |
+| ITMS | 0.4985 | 0.1305 | 0.3478 | PXD001945 dev subsample (150 runs) | 0.226 | 7.60 |
+| timsTOF | 0.5825 | 0.3037 | 0.3744 | PXD077038 + PXD075284 (6 runs) | 0.075 | 7.37 |
+| Astral | – | – | – | none (see below) | – | – |
+
+s_b = 1.212 (pooled over 6 offsets): the interval PXDs sit far from the development rates (mean log offsets FTMS
+PXD083028 −0.93, PXD086642 −2.44; ITMS PXD078397 +0.56, PXD082336 −1.28; timsTOF leave-one-out near 0). The
+stated 90 % intervals are therefore very wide (×/÷ 7.4–8.2). This is the frozen rule's result, recorded as is.
+
+**Astral:** every Astral candidate of the frozen ordering failed the header check (PXD070324, PXD070540, PXD061105,
+PXD059610, PXD056894, PXD054065: DIA; PXD068827: Orbitrap MS2). Astral has no calibration, so no two-bin
+estimate and no export (owner, 2026-12-02). S4 test runs that pass the header check are scored descriptively
+(tag yield vs observed ID rate).
+
+**Deviations up to G3** (each with the owner's knowledge; details in `g3-replacements.tsv` and the commit log):
+- G3-D1 header check: narrow-window DIA is also flagged (isolation targets < 5 % distinct), since the 4 Th width
+  criterion missed it; FASTag's own refusal is recorded.
+- G3-D2 Bruker archives unpacked with 7z (Python's zip reader failed on one archive).
+- G3-D3 replacement reading (owner-accepted): a PXD whose chosen runs all fail for one PXD-wide reason (analyser,
+  DIA, unreadable format) is dropped as a whole and the next reserve PXD taken.
+- G3-D4 storage (owner-approved): the mirror's Ceph quota was full. New RAWs go to node scratch, checked
+  against PRIDE's SHA-1 and size. Conversions use the pinned FileConverter with the registry's environment and
+  write to scratch. The study's 319 mirror conversions were copied to scratch, sha256-verified and removed from
+  the mirror with `pxd delete --derived-only` (`mzml-move-manifest.tsv`, `mzml-delete.log`).
+- G3-D5 reserves beyond the first three come from the frozen selection script with a longer reserve list
+  (`QCVAL_RESERVES`); the frozen test, calibration and series picks are identical (`manifest-qcval-reserves-ext.tsv`).
+- G3-D6 PXD077382 dropped (owner-confirmed): single-neuron work, excluded in spirit by the single-cell rule, and no
+  run reaches 100 identified MS2 at 1 % FDR.
+- G3-D7 timsTOF join: FASTag's `precursor=N` equals Sage's (timsrust) scan number (m/z identical on 5,002 PSMs).
+- G3-D8 the scorer's `sum_p` is the boosted model's sum; the logistic sum is reported as secondary.
+- G3-D9 identity gate: v1.16.10 tags more ion-trap MS2 than the 1.16.4 development build (CPTAC tag yield 0.40 →
+  0.57, 0/20 identical); expected, as 1.16.6 turned `-gaps_da` off for ion-trap MS2. Orbitrap 20/20 identical.
 
 ## 1. What is tested
 
