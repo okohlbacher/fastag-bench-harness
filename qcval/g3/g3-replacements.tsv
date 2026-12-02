@@ -1,3 +1,14 @@
+stratum	role	dropped_pxd	reason	replacement
+S1	interval	PXD084665	all 3 runs ion-trap MS2 (header class ITMS, not FTMS)	PXD086642 (S1 reserve 1)
+S3	calibration	PXD074553	all 3 runs unreadable: Bruker TimsCompressionType 1 (FASTag reads type 2 only)	PXD077038 (S3 reserve 1)
+S4	calibration	PXD070324	all 3 runs narrow-window DIA (300 x 2 Th windows; FASTag refused raw DIA)	PXD068827 (S4 reserve 1)
+S4	calibration	PXD070540	all 3 runs narrow-window DIA (FASTag refused raw DIA)	PXD061105 (S4 reserve 2)
+S3	calibration	PXD077382 run 20251105_CJ04_kgluc_1-2_1	unpack error (Python zipfile); rerun with 7z	same run
+S4	calibration	PXD068827	all 3 runs Orbitrap MS2 (instrument EXPL5 = Exploris; header class FTMS)	PXD059610 (S4 reserve 3)
+S4	calibration	PXD061105	not fetched in the first pass (mirror Ceph quota full: 82 GB free); fetched to node scratch	itself (scratch download)
+S3	calibration	PXD077382 run 20251105_CJ04_kgluc_1-2_1	archive unreadable (a member is both file and directory; 7z 30 errors)	2020-10-08_SC04_DA1-3.d.zip (next eligible file of PXD077382, name order, wrapping)
+S4	calibration	PXD061105	2 of 2 fetched runs narrow-window DIA (2 Th windows); third fetch failed (PRIDE HTTPS), retried with FTP fallback	pending: header screen of PXD059610, PXD056894, PXD054065 (S4 reserves 3-5, frozen ordering)
+S3	calibration	PXD077382	out of scope by the rule's intent: single-neuron (single-cell) proteomics ("Identified Single Neurons"; the word list missed it); 0 of 3 runs reach 100 identified MS2 at 1 % FDR, so it can give no rates or offsets	PXD075284 (S3 reserve 2)
 S4	calibration	PXD061105	3 of 3 runs narrow-window DIA (2 Th windows)	PXD059610 (S4 reserve 3)
 S4	calibration	PXD059610	2 of 2 readable runs narrow-window DIA (Z0572LD has PRIDE's SHA-1 but the Thermo reader cannot open it)	PXD056894 (S4 reserve 4)
 S4	calibration	PXD056894	3 of 3 runs DIA (4 Th windows)	PXD054065 (S4 reserve 5, the last of the frozen ordering)
