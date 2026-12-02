@@ -1,0 +1,199 @@
+S3	PXD075327	skip	lab supplied a v1 test/interval/calibration/series PXD
+S3	PXD074238	skip	an organism without a UniProt reference proteome
+S3	PXD074110	skip	0 eligible runs (< 6)
+S3	PXD073446	skip	an organism without a UniProt reference proteome
+S3	PXD073283	skip	an organism without a UniProt reference proteome
+S3	PXD073191	skip	an organism without a UniProt reference proteome
+S3	PXD072230	skip	0 eligible runs (< 6)
+S3	PXD071817	skip	an organism without a UniProt reference proteome
+S3	PXD071057	skip	0 eligible runs (< 6)
+S3	PXD070281	skip	0 eligible runs (< 6)
+S3	PXD068536	skip	an organism without a UniProt reference proteome
+S3	PXD068184	skip	0 eligible runs (< 6)
+S3	PXD068141	skip	an organism without a UniProt reference proteome
+S3	PXD067754	skip	0 eligible runs (< 6)
+S3	PXD067556	skip	0 eligible runs (< 6)
+S3	PXD067265	skip	0 eligible runs (< 6)
+S3	PXD066454	skip	an organism without a UniProt reference proteome
+S3	PXD066353	skip	0 eligible runs (< 6)
+S3	PXD065263	skip	0 eligible runs (< 6)
+S3	PXD064672	pick	project 1, tier A, W0, 12 eligible runs; 
+S3	PXD064272	pick	project 2, tier A, W0, 18 eligible runs; 
+S3	PXD064202	pick	project 3, tier A, W0, 15 eligible runs; 
+S3	PXD064096	skip	0 eligible runs (< 6)
+S3	PXD063779	skip	an organism without a UniProt reference proteome
+S3	PXD063434	pick	project 4, tier A, W0, 9 eligible runs; 
+S3	PXD063397	pick	project 5, tier A, W0, 62 eligible runs; 
+S3	PXD063351	skip	3 eligible runs (< 6)
+S3	PXD063231	pick	project 6, tier A, W0, 10 eligible runs; 
+S3	PXD063178	reserve	reserve 1, tier A, W0, 7 eligible runs; 
+S3	PXD063170	skip	an organism without a UniProt reference proteome
+S3	PXD063154	reserve	reserve 2, tier A, W0, 17 eligible runs; 
+S3	PXD063061	skip	an organism without a UniProt reference proteome
+S3	PXD062325	reserve	reserve 3, tier A, W0, 33 eligible runs; 
+S3	PXD062310	skip	an organism without a UniProt reference proteome
+S3	PXD062135	reserve	reserve 4, tier A, W0, 21 eligible runs; 
+S3	PXD062015	skip	an organism without a UniProt reference proteome
+S3	-	summary	6 projects, 4 reserves
+S2	PXD081741	skip	an organism without a UniProt reference proteome
+S2	PXD077370	skip	an organism without a UniProt reference proteome
+S2	PXD076497	skip	an organism without a UniProt reference proteome
+S2	PXD075695	skip	2 eligible runs (< 6)
+S2	PXD074548	skip	1 eligible runs (< 6)
+S2	PXD074516	skip	an organism without a UniProt reference proteome
+S2	PXD073454	skip	an organism without a UniProt reference proteome
+S2	PXD072960	pick	project 1, tier A, W0, 6 eligible runs; 
+S2	PXD072734	skip	4 eligible runs (< 6)
+S2	PXD071919	pick	project 2, tier A, W0, 12 eligible runs; 
+S2	PXD071531	pick	project 3, tier A, W0, 6 eligible runs; 
+S2	PXD071266	pick	project 4, tier A, W0, 90 eligible runs; 
+S2	PXD071255	pick	project 5, tier A, W0, 16 eligible runs; 
+S2	PXD070947	skip	an organism without a UniProt reference proteome
+S2	PXD070180	skip	4 eligible runs (< 6)
+S2	PXD070154	pick	project 6, tier A, W0, 12 eligible runs; 
+S2	PXD070114	reserve	reserve 1, tier A, W0, 9 eligible runs; 
+S2	PXD069669	reserve	reserve 2, tier A, W0, 55 eligible runs; 
+S2	PXD069395	reserve	reserve 3, tier A, W0, 34 eligible runs; 
+S2	PXD069133	skip	an organism without a UniProt reference proteome
+S2	PXD069102	skip	an organism without a UniProt reference proteome
+S2	PXD067838	reserve	reserve 4, tier A, W0, 46 eligible runs; 
+S2	-	summary	6 projects, 4 reserves
+S1	PXD083967	skip	0 eligible runs (< 6)
+S1	PXD083895	skip	2 eligible runs (< 6)
+S1	PXD083400	skip	2 eligible runs (< 6)
+S1	PXD083364	skip	1 eligible runs (< 6)
+S1	PXD082294	skip	an organism without a UniProt reference proteome
+S1	PXD082145	skip	an organism without a UniProt reference proteome
+S1	PXD081645	skip	an organism without a UniProt reference proteome
+S1	PXD081058	pick	project 1, tier A, W0, 18 eligible runs; 
+S1	PXD080831	pick	project 2, tier A, W0, 14 eligible runs; 
+S1	PXD080826	skip	an organism without a UniProt reference proteome
+S1	PXD080452	skip	an organism without a UniProt reference proteome
+S1	PXD080063	pick	project 3, tier A, W0, 8 eligible runs; 
+S1	PXD079876	skip	an organism without a UniProt reference proteome
+S1	PXD079786	skip	an organism without a UniProt reference proteome
+S1	PXD079709	pick	project 4, tier A, W0, 28 eligible runs; 
+S1	PXD079708	skip	1 eligible runs (< 6)
+S1	PXD079510	pick	project 5, tier A, W0, 6 eligible runs; 
+S1	PXD078552	pick	project 6, tier A, W0, 16 eligible runs; 
+S1	PXD078492	reserve	reserve 1, tier A, W0, 18 eligible runs; 
+S1	PXD078430	reserve	reserve 2, tier A, W0, 130 eligible runs; 
+S1	PXD078405	reserve	reserve 3, tier A, W0, 12 eligible runs; 
+S1	PXD078403	skip	same lab as an earlier pick of this set
+S1	PXD077655	reserve	reserve 4, tier A, W0, 20 eligible runs; 
+S1	-	summary	6 projects, 4 reserves
+SE	PXD075327	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD066826	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD066605	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD066047	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD064947	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD064015	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD063746	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD063743	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD063737	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD063733	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD062697	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD062361	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD061595	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD061570	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD061547	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD057441	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD055215	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD055153	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD055149	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD053677	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD053024	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD050908	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD050217	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD045574	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD044193	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD043680	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD043679	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD043677	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD043152	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD042863	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD042749	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD042474	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD041554	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD040002	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD034494	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD034091	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD031549	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD029122	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD025651	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD015871	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD015084	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD014524	skip	0 eligible runs (< 15)
+SE	PXD014124	pick	project 1, tier A, W0, 68 eligible runs; 
+SE	PXD011341	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	PXD002116	skip	lab supplied a v1 test/interval/calibration/series PXD
+SE	-	summary	1 projects, 0 reserves
+S5	PXD075327	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD072860	pick	project 1, tier A, W0, 18 eligible runs; gradient 23 min
+S5	PXD072119	skip	an organism without a UniProt reference proteome
+S5	PXD066826	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD066605	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD066047	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD065948	pick	project 2, tier A, W0, 36 eligible runs; gradient 19.6 min
+S5	PXD064947	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD064015	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD063779	skip	an organism without a UniProt reference proteome
+S5	PXD063746	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD063743	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD063737	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD063733	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD062697	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD062361	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD061595	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD061570	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD061547	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD058898	pick	project 3, tier A, W0, 8 eligible runs; Evosep 60 SPD
+S5	PXD058781	skip	same lab as an earlier pick of this set
+S5	PXD058315	skip	same lab as an earlier pick of this set
+S5	PXD058290	skip	same lab as an earlier pick of this set
+S5	PXD058042	skip	0 eligible runs (< 3)
+S5	PXD057797	skip	same lab as an earlier pick of this set
+S5	PXD057441	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD055215	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD055153	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD055149	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD053677	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD053024	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD050908	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD050217	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD048382	skip	an organism without a UniProt reference proteome
+S5	PXD047126	skip	an organism without a UniProt reference proteome
+S5	PXD045574	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD045027	skip	an organism without a UniProt reference proteome
+S5	PXD044193	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD043680	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD043679	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD043677	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD043152	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD042863	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD042749	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD042474	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD041554	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD040002	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD037553	pick	project 4, tier A, W0, 9 eligible runs; gradient 15 min
+S5	PXD037758	skip	an organism without a UniProt reference proteome
+S5	PXD037234	reserve	reserve 1, tier A, W0, 31 eligible runs; gradient 20 min
+S5	PXD037232	skip	same lab as an earlier pick of this set
+S5	PXD034494	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD024592	skip	an organism without a UniProt reference proteome
+S5	PXD034091	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD032370	skip	same lab as an earlier pick of this set
+S5	PXD031549	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD030706	skip	an organism without a UniProt reference proteome
+S5	PXD029122	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD027874	reserve	reserve 2, tier A, W0, 27 eligible runs; gradient 15 min
+S5	PXD027974	skip	same lab as an earlier pick of this set
+S5	PXD025651	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD025166	skip	0 eligible runs (< 3)
+S5	PXD022477	reserve	reserve 3, tier A, W0, 43 eligible runs; gradient 20 min
+S5	PXD020608	skip	an organism without a UniProt reference proteome
+S5	PXD019140	skip	an organism without a UniProt reference proteome
+S5	PXD015871	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	PXD015651	reserve	reserve 4, tier A, W0, 5 eligible runs; gradient 10 min
+S5	PXD015084	skip	lab supplied a v1 test/interval/calibration/series PXD
+S5	-	summary	4 projects, 4 reserves

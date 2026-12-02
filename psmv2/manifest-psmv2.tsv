@@ -1,0 +1,220 @@
+set	project_rank	role	pxd	tier	level	lab	instruments	cls	cam	label	file	name_index	position	size	checksum	source	mirror_path	note
+S3	1	anchor	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_10_Slot2-45_1_20276.d.zip	0	0	4103568832		download		
+S3	1	predicted	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_12_Slot2-47_1_20284.d.zip	2	1	3770489812		download		
+S3	1	anchor	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_2_Slot2-37_1_20274.d.zip	4	2	4069905958		download		
+S3	1	predicted	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_5_Slot2-40_1_20271.d.zip	7	3	4248207085		download		
+S3	1	anchor	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_7_Slot2-42_1_20279.d.zip	9	4	3864244091		download		
+S3	1	predicted	PXD064672	A	0	40b7bbca31	S3	timsTOF	1		241212_DR_124_Sh_9_Slot2-44_1_20272.d.zip	11	5	4035324781		download		
+S3	2	anchor	PXD064272	A	0	92464be069	S3	timsTOF	1		A549-AgNPs-1.d.zip	0	0	2459802032		download		
+S3	2	predicted	PXD064272	A	0	92464be069	S3	timsTOF	1		A549-Ctrl-1.d.zip	3	1	2550720003		download		
+S3	2	anchor	PXD064272	A	0	92464be069	S3	timsTOF	1		A549-DDP-2.d.zip	7	2	2287374518		download		
+S3	2	predicted	PXD064272	A	0	92464be069	S3	timsTOF	1		A549DDP-AgNPs-2.d.zip	10	3	1157097865		download		
+S3	2	anchor	PXD064272	A	0	92464be069	S3	timsTOF	1		A549DDP-Ctrl-3.d.zip	14	4	1145978429		download		
+S3	2	predicted	PXD064272	A	0	92464be069	S3	timsTOF	1		A549DDP-DDP-3.d.zip	17	5	1440865632		download		
+S3	3	anchor	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_AGc1_2_Astro_Slot2-15_1_2478.d.tar	0	0	5830604800		download		
+S3	3	predicted	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_AGc27_2_Astro_Slot2-11_1_2474.d.tar	3	1	5763973120		download		
+S3	3	anchor	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_ATc1_3_Astro_Slot1-36_1_2442.d.tar	6	2	4348334080		download		
+S3	3	predicted	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_ATc2_1_Astro_Slot1-37_1_2443.d.tar	8	3	5963755520		download		
+S3	3	anchor	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_ATc2_3_iPSC_Slot1-34_1_2439.d.tar	11	4	5540352000		download		
+S3	3	predicted	PXD064202	A	0	ba0bb37da0	S3	timsTOF	1		220826_Jc2_1_Astro_Slot1-45_1_2452.d.tar	14	5	5460449280		download		
+S3	4	anchor	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-1_BA1_1_11066.d.zip	0	0	1151036096		download		
+S3	4	predicted	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-1_BA3_1_11068.d.zip	2	1	1251146265		download		
+S3	4	anchor	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-CE1_BA7_1_11076.d.zip	3	2	1024146144		download		
+S3	4	predicted	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-CE3_BB1_1_11078.d.zip	5	3	950136621		download		
+S3	4	anchor	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-ORE1_BA4_1_11071.d.zip	6	4	905657684		download		
+S3	4	predicted	PXD063434	A	0	7cc992734f	S3	timsTOF	0		TT_24_07_05_MS24-087_OB3B-ORE3_BA6_1_11073.d.zip	8	5	667543055		download		
+S3	5	anchor	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_10_Slot2-40_1_1077.d.tar	0	0	5639915520		download		
+S3	5	predicted	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_21_Slot2-46_1_1084.d.tar	12	1	4280719360		download		
+S3	5	anchor	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_33_Slot2-43_1_1081.d.tar	24	2	4939141120		download		
+S3	5	predicted	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_45_Slot1-45_1_1104.d.tar	37	3	4711536640		download		
+S3	5	anchor	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_56_Slot1-37_1_1095.d.tar	49	4	4171274240		download		
+S3	5	predicted	PXD063397	A	0	fb8f3c7f6d	S3	timsTOF	1		220218_CVID_9_Slot1-38_1_1096.d.tar	61	5	4900843520		download		
+S3	6	anchor	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_AS_mc2_C3_1_20250.d.zip	0	0	1691101114		download		
+S3	6	predicted	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_AS_p1_B4_1_20236.d.zip	2	1	1497645427		download		
+S3	6	anchor	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_DMAS_mc1_C5_1_20254.d.zip	4	2	1542834334		download		
+S3	6	predicted	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_DMAS_mc2_C6_1_20256.d.zip	5	3	1676998179		download		
+S3	6	anchor	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_DMAS_p1_B7_1_20242.d.zip	7	4	1549275895		download		
+S3	6	predicted	PXD063231	A	0	d3e2420518	S3	timsTOF	1		RE730SD_DMAS_p3_C1_1_20246.d.zip	9	5	1753519900		download		
+S3	1	reserve-anchor	PXD063178	A	0	b0db76d118	S3	timsTOF	1		GST-BugZ_DMSO_ACN-DDM_BD3_01_23436.d.zip	0	0	138011719		download		
+S3	1	reserve-predicted	PXD063178	A	0	b0db76d118	S3	timsTOF	1		GST-BugZ_DMSO_ACN_BD2_01_23435.d.zip	1	1	131365117		download		
+S3	1	reserve-anchor	PXD063178	A	0	b0db76d118	S3	timsTOF	1		GST-BugZ_DMSO_BD1_01_23434.d.zip	2	2	125456517		download		
+S3	1	reserve-predicted	PXD063178	A	0	b0db76d118	S3	timsTOF	1		GST-BugZ_PTL_ACN_BD5_01_23438.d.zip	4	3	133555645		download		
+S3	1	reserve-anchor	PXD063178	A	0	b0db76d118	S3	timsTOF	1		GST-BugZ_PTL_BD4_01_23437.d.zip	5	4	130028744		download		
+S3	1	reserve-predicted	PXD063178	A	0	b0db76d118	S3	timsTOF	1		WT1_SDS_undil_longDDA_GF9_1_35985.d.zip	6	5	1570335800		download		
+S3	2	reserve-anchor	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_10_Slot2-10_1_8003.d.zip	0	0	1476279740		download		
+S3	2	reserve-predicted	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_13_Slot2-13_1_8009.d.zip	3	1	2123807257		download		
+S3	2	reserve-anchor	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_16_Slot2-16_1_8017.d.zip	6	2	2705294199		download		
+S3	2	reserve-predicted	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_3_Slot2-3_1_7989.d.zip	10	3	1690001626		download		
+S3	2	reserve-anchor	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_6_Slot2-6_1_7995.d.zip	13	4	2137227900		download		
+S3	2	reserve-predicted	PXD063154	A	0	11fcc6465a	S3	timsTOF	1		synaptosome_9_Slot2-9_1_8001.d.zip	16	5	2071797884		download		
+S3	3	reserve-anchor	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1103_FX1_S2-B7_1_18898.d.zip	0	0	3664090547		download		
+S3	3	reserve-predicted	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1103_M01_S2-A1_1_18877.d.zip	6	1	5545331175		download		
+S3	3	reserve-anchor	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1103_M1_1_S2-A8_1_18885.d.zip	13	2	2912417608		download		
+S3	3	reserve-predicted	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1103_M2_2_S2-B3_1_18893.d.zip	19	3	3130906994		download		
+S3	3	reserve-anchor	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1106_M02_S1-A4_1_22961.d.zip	26	4	5741726157		download		
+S3	3	reserve-predicted	PXD062325	A	0	b6e113fa9f	S3	timsTOF	1		240410kw_JDrieuASingh_1135_M03_S1-A12_1_22970.d.zip	32	5	5129697572		download		
+S3	4	reserve-anchor	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS1_130m_R01_2_Slot1-19_1_1232.d.zip	0	0	5692028882		download		
+S3	4	reserve-predicted	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS1_130m_R05_2_Slot1-23_1_1239.d.zip	4	1	5472640024		download		
+S3	4	reserve-anchor	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS3_130m_S22_1_Slot2-13_1_1394.d.zip	8	2	5149758331		download		
+S3	4	reserve-predicted	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS3_130m_S28_1_Slot2-19_1_1369.d.zip	12	3	5004551737		download		
+S3	4	reserve-anchor	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS3_130m_S32_1_Slot2-23_1_1383.d.zip	16	4	5977748377		download		
+S3	4	reserve-predicted	PXD062135	A	0	178d755fda	S3	timsTOF	1		4172_TIMS3_130m_S36_1_Slot2-27_1_1392.d.zip	20	5	5653191812		download		
+S2	1	anchor	PXD072960	A	0	a09cacd141	S2	ITMS	0		FemaleHousefly_R1.raw	0	0	1511328808		download		
+S2	1	predicted	PXD072960	A	0	a09cacd141	S2	ITMS	0		FemaleHousefly_R2.raw	1	1	1449040929		download		
+S2	1	anchor	PXD072960	A	0	a09cacd141	S2	ITMS	0		FemaleHousefly_R3.raw	2	2	1357899922		download		
+S2	1	predicted	PXD072960	A	0	a09cacd141	S2	ITMS	0		MaleHousefly_R1.raw	3	3	1285625358		download		
+S2	1	anchor	PXD072960	A	0	a09cacd141	S2	ITMS	0		MaleHousefly_R2.raw	4	4	1276643946		download		
+S2	1	predicted	PXD072960	A	0	a09cacd141	S2	ITMS	0		MaleHousefly_R3.raw	5	5	1270530960		download		
+S2	2	anchor	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_1.raw	0	0	343469419		download		
+S2	2	predicted	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_11.raw	2	1	290269332		download		
+S2	2	anchor	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_2.raw	4	2	276541946		download		
+S2	2	predicted	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_5.raw	7	3	305982392		download		
+S2	2	anchor	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_7.raw	9	4	219777709		download		
+S2	2	predicted	PXD071919	A	0	795888bdbf	S2	ITMS	1		JANA_9.raw	11	5	283887468		download		
+S2	3	anchor	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP1-20230324.raw	0	0	468291500		download		
+S2	3	predicted	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP2-20230324.raw	1	1	557710937		download		
+S2	3	anchor	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP3-20230324.raw	2	2	543847699		download		
+S2	3	predicted	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP4-20230324.raw	3	3	551187752		download		
+S2	3	anchor	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP5-20230324.raw	4	4	539419119		download		
+S2	3	predicted	PXD071531	A	0	ff2fe254dd	S2	ITMS	1		CYP-liuyunjing-HOXC8-IP6-20230324.raw	5	5	577812476		download		
+S2	4	anchor	PXD071266	A	0	6dec252984	S2	ITMS	1		C1_1.raw	0	0	375414122		download		
+S2	4	predicted	PXD071266	A	0	6dec252984	S2	ITMS	1		C2_12.raw	18	1	324554570		download		
+S2	4	anchor	PXD071266	A	0	6dec252984	S2	ITMS	1		C3_15.raw	36	2	288821375		download		
+S2	4	predicted	PXD071266	A	0	6dec252984	S2	ITMS	1		F1_3.raw	53	3	428252340		download		
+S2	4	anchor	PXD071266	A	0	6dec252984	S2	ITMS	1		F2_6.raw	71	4	326474174		download		
+S2	4	predicted	PXD071266	A	0	6dec252984	S2	ITMS	1		F3_9.raw	89	5	369238969		download		
+S2	5	anchor	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas-2023-0815_06.raw	0	0	114545014		download		
+S2	5	predicted	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas_2023-0824_06.raw	3	1	158716035		download		
+S2	5	anchor	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas_2023-0905_16.raw	6	2	105722952		download		
+S2	5	predicted	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas_2023-1101_beads_09_1081.raw	9	3	153420811		download		
+S2	5	anchor	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas_2023-1101_beads_22_1087.raw	12	4	147212979		download		
+S2	5	predicted	PXD071255	A	0	959d9fab81	S2	ITMS	1		PDas_2023-1101_beads_36_1117.raw	15	5	162333866		download		
+S2	6	anchor	PXD070154	A	0	0818e4966d	S2	ITMS	0		105005.raw	0	0	235408504		download		
+S2	6	predicted	PXD070154	A	0	0818e4966d	S2	ITMS	0		105007.raw	2	1	224253686		download		
+S2	6	anchor	PXD070154	A	0	0818e4966d	S2	ITMS	0		105009.raw	4	2	247989412		download		
+S2	6	predicted	PXD070154	A	0	0818e4966d	S2	ITMS	0		105012.raw	7	3	259898522		download		
+S2	6	anchor	PXD070154	A	0	0818e4966d	S2	ITMS	0		105014.raw	9	4	247735960		download		
+S2	6	predicted	PXD070154	A	0	0818e4966d	S2	ITMS	0		105016.raw	11	5	238136280		download		
+S2	1	reserve-anchor	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901351_Ctrl_1_1.raw	0	0	2588145195		download		
+S2	1	reserve-predicted	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901353_Ctrl_3_3.raw	2	1	2765427662		download		
+S2	1	reserve-anchor	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901354_BuLiPro_1_4.raw	3	2	2717328076		download		
+S2	1	reserve-predicted	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901356_BuLiPro_3_6.raw	5	3	2881791858		download		
+S2	1	reserve-anchor	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901357_LiCl_1_7.raw	6	4	2842024301		download		
+S2	1	reserve-predicted	PXD070114	A	0	50e9cd8c43	S2	ITMS	1		MKG2901359_LiCl_3_9.raw	8	5	2843275177		download		
+S2	2	reserve-anchor	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_CON_11_1_A.raw	0	0	155464493		download		
+S2	2	reserve-predicted	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_CON_13_1_B.raw	11	1	159551605		download		
+S2	2	reserve-anchor	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_CON_15_1_C.raw	22	2	154026448		download		
+S2	2	reserve-predicted	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_SOUVE_10_1_C.raw	32	3	172349587		download		
+S2	2	reserve-anchor	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_SOUVE_17_1_D.raw	43	4	157112842		download		
+S2	2	reserve-predicted	PXD069669	A	0	43faef7921	S2	ITMS	1		241104_CIAL_SOUVE_9_1_E.raw	54	5	211243048		download		
+S2	3	reserve-anchor	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		BT1.raw	0	0	3874418200		download		
+S2	3	reserve-predicted	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		BT_control_1_6h.raw	7	1	3949904360		download		
+S2	3	reserve-anchor	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		CA2.raw	13	2	3832386954		download		
+S2	3	reserve-predicted	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		CA_control_2_6h.raw	20	3	4186819836		download		
+S2	3	reserve-anchor	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		Co_DCA_3_6h.raw	26	4	3959541335		download		
+S2	3	reserve-predicted	PXD069395	A	0	4cefcd8f6a	S2	ITMS	1		Co_control_5_6h.raw	33	5	3912347872		download		
+S2	4	reserve-anchor	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240214_VE1_PM4_PG_SK_2024_003_Japan_T8_Fermenter_SN_BR1.raw	0	0	703417649		download		
+S2	4	reserve-predicted	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240215_VE1_PM4_PG_SK_2024_003_Japan_T24_Fermenter_SN_BR2.raw	9	1	426659599		download		
+S2	4	reserve-anchor	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240216_VE1_PM4_PG_SK_2024_003_Japan_T32_Fermenter_SN_BR3.raw	18	2	454134287		download		
+S2	4	reserve-predicted	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240218_VE1_PM4_PG_SK_2024_003_Japan_T8_Fermenter_Lysate_BR1.raw	27	3	764644973		download		
+S2	4	reserve-anchor	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240220_VE1_PM4_PG_SK_2024_003_Japan_T24_Fermenter_Lysate_BR2.raw	36	4	756135233		download		
+S2	4	reserve-predicted	PXD067838	A	0	e2a9d19659	S2	ITMS	0		240222_VE1_PM4_PG_SK_2024_003_Japan_T32_Fermenter_Lysate_BR4.raw	45	5	739288457		download		
+S1	1	anchor	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-DMSO-A01-04.raw	0	0	1134822267		download		
+S1	1	predicted	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-DMSO-B01-08.raw	3	1	891008990		download		
+S1	1	anchor	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-DMSO-C02-24.raw	7	2	791128157		download		
+S1	1	predicted	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-HPV-A02-17.raw	10	3	764156853		download		
+S1	1	anchor	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-HPV-B03-33.raw	14	4	808768448		download		
+S1	1	predicted	PXD081058	A	0	8d04f168e1	S1	FTMS	1		A375-HPV-C03-37.raw	17	5	841018504		download		
+S1	2	anchor	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09112023_Kern_MD_P742_1_OFT_KO.raw	0	0	1806095923		download		
+S1	2	predicted	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09112023_Kern_MD_P813_6_OFT_WT.raw	3	1	1575656497		download		
+S1	2	anchor	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09112023_Kern_MD_P816_9_OFT_WT.raw	5	2	1600926813		download		
+S1	2	predicted	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09122023_Kern_MD_P813_5_OFT_KO.raw	8	3	1812195349		download		
+S1	2	anchor	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09122023_Kern_MD_P816_7_OFT_KO.raw	10	4	1667441683		download		
+S1	2	predicted	PXD080831	A	0	a941c43a1b	S1	FTMS	1		09122023_Kern_MD_P834_7_OFT_KO.raw	13	5	1688228413		download		
+S1	3	anchor	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_TREATED_1_REP1_31mag24.raw	0	0	98485108		download		
+S1	3	predicted	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_TREATED_1_REP2_31mag24.raw	1	1	101333171		download		
+S1	3	anchor	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_TREATED_2_REP2_31mag24.raw	3	2	99114943		download		
+S1	3	predicted	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_UNTREATED_1_REP1_31mag24.raw	4	3	98148916		download		
+S1	3	anchor	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_UNTREATED_2_REP1_31mag24.raw	6	4	95138599		download		
+S1	3	predicted	PXD080063	A	0	a78b5b1ca9	S1	FTMS	0		DISOMMA_P_AERUGINOSA_UNTREATED_2_REP2_31mag24.raw	7	5	95786038		download		
+S1	4	anchor	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_1.raw	0	0	1560767954		download		
+S1	4	predicted	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_21.raw	5	1	1560679800		download		
+S1	4	anchor	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_5.raw	11	2	1612184932		download		
+S1	4	predicted	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20240315_1.raw	16	3	1560176272		download		
+S1	4	anchor	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20240315_3.raw	22	4	1648364446		download		
+S1	4	predicted	PXD079709	A	0	1779ee1d8e	S1	FTMS	1		20240315_8.raw	27	5	1696028492		download		
+S1	5	anchor	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP01.raw	0	0	2753047864		download		
+S1	5	predicted	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP02.raw	1	1	1724903174		download		
+S1	5	anchor	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP03.raw	2	2	2046041279		download		
+S1	5	predicted	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP04.raw	3	3	1726628351		download		
+S1	5	anchor	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP05.raw	4	4	1748028398		download		
+S1	5	predicted	PXD079510	A	0	8388bcbced	S1	FTMS	1		20240802DrJMKim_IP06.raw	5	5	2021433982		download		
+S1	6	anchor	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S1.raw	0	0	1552470794		download		
+S1	6	predicted	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S12.raw	3	1	1590286032		download		
+S1	6	anchor	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S15.raw	6	2	1578397278		download		
+S1	6	predicted	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S3.raw	9	3	1547488917		download		
+S1	6	anchor	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S6.raw	12	4	1600557148		download		
+S1	6	predicted	PXD078552	A	0	87727fab16	S1	FTMS	1		20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S9.raw	15	5	1533934389		download		
+S1	1	reserve-anchor	PXD078492	A	0	61e1003608	S1	FTMS	1		Ovary_1D_1.raw	0	0	2437967014		download		
+S1	1	reserve-predicted	PXD078492	A	0	61e1003608	S1	FTMS	1		Ovary_20D_1.raw	3	1	2377120370		download		
+S1	1	reserve-anchor	PXD078492	A	0	61e1003608	S1	FTMS	1		Ovary_50D_2.raw	7	2	2206608846		download		
+S1	1	reserve-predicted	PXD078492	A	0	61e1003608	S1	FTMS	1		Testis_1D_2.raw	10	3	2524017634		download		
+S1	1	reserve-anchor	PXD078492	A	0	61e1003608	S1	FTMS	1		Testis_20D_3.raw	14	4	3168057998		download		
+S1	1	reserve-predicted	PXD078492	A	0	61e1003608	S1	FTMS	1		Testis_50D_3.raw	17	5	2906541536		download		
+S1	2	reserve-anchor	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230627_Eclipse_VQ_BSA2.raw	0	0	268277486		download		
+S1	2	reserve-predicted	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230629_Eclipse_VQ_SG_steph_10473-M3.raw	26	1	374499688		download		
+S1	2	reserve-anchor	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230701_Eclipse_VQ_SG_steph_10635-Wk1.raw	52	2	395689484		download		
+S1	2	reserve-predicted	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230702_Eclipse_VQ_SG_steph_10780-M3.raw	77	3	350839025		download		
+S1	2	reserve-anchor	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230703_Eclipse_VQ_SG_steph_10571-M3.raw	103	4	307845509		download		
+S1	2	reserve-predicted	PXD078430	A	0	dcfe9e2b86	S1	FTMS	1		20230703_Eclipse_VQ_SG_steph_BCTRL-02.raw	129	5	335558768		download		
+S1	3	reserve-anchor	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_Glucose_N1.raw	0	0	954990207		download		
+S1	3	reserve-predicted	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_Glucose_N3.raw	2	1	987550054		download		
+S1	3	reserve-anchor	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_Glucose_O1.raw	4	2	913713897		download		
+S1	3	reserve-predicted	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_Glucose_O4.raw	7	3	921984902		download		
+S1	3	reserve-anchor	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_SP_N2.raw	9	4	965641376		download		
+S1	3	reserve-predicted	PXD078405	A	0	a07f3ada37	S1	FTMS	1		20230825_NSco-7066_SW_H1_SP_N4.raw	11	5	947171181		download		
+S1	4	reserve-anchor	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MCF7_CTRL1_001.raw	0	0	815003049		download		
+S1	4	reserve-predicted	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MCF7_RHO_1_001.raw	4	1	830498594		download		
+S1	4	reserve-anchor	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MDA_MB_231_CTRL1_001.raw	8	2	847929318		download		
+S1	4	reserve-predicted	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MDA_MB_231_CTRL4_001.raw	11	3	860836073		download		
+S1	4	reserve-anchor	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MDA_MB_231_RHO4_001.raw	15	4	841737023		download		
+S1	4	reserve-predicted	PXD077655	A	0	ed65bfc22b	S1	FTMS	1		MDA_MB_232_ALOVUDINE4_001_rip_0125.raw	19	5	724965090		download		
+SE	1	anchor	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_7.raw	0	0	672695519	sha1:54a84551c801d9f09b6828797c93d6f5f5365e6a	download		
+SE	1	anchor	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_8.raw	1	1	677914566	sha1:3b4b81c85fe38514dd68b88b2c8e5daf6d820ad4	download		
+SE	1	anchor	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_15k_9.raw	2	2	668400039	sha1:b6d6e3bea79ed48e14ebae380f0631c3be2fdeb0	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_45k_4.raw	3	3	656380581	sha1:032baa433f0dd3d562dfe0d25cf9c99e9ae096f0	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_60k_3.raw	9	4	640618087	sha1:ee5c9a117b45ab17e7af537a79b35fe8c904cc8c	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_2hr_45k_15.raw	15	5	1374684417	sha1:8b97cc875c9fe5c88c46a4c4af4c3b60b0467512	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_15k_26.raw	20	6	2459932262	sha1:fc12770a4d3c9eddd37f43692e0bf8ab89d839f6	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_60k_20.raw	26	7	2117429295	sha1:bf8772e7cd5a2e424b791c043232b1e6d2ce219c	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_45k_02.raw	32	8	752780286	sha1:88a4ec68728641aea2d542b6d1b1318debddd847	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_15k_02.raw	38	9	1636184253	sha1:8a3ce696408c86abb901bfc7f480c2f63ac1fd4d	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_60k_02.raw	44	10	1435815597	sha1:0c54c10c629c7a73b5a624e8c17b4fb5ad4a6139	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_02.raw	50	11	2208167893	sha1:a38c99af24c647178bc562c8bafac3c483471809	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_60k_00.raw	55	12	760889077	sha1:69353b8c9c03ef696eef23f9dd40a82375b5bc69	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_03.raw	61	13	2133450442	sha1:7a2791fc49573da738201d420d0b24ec93b6bb78	download		
+SE	1	predicted	PXD014124	A	0	eaa14ea5f5	S1	FTMS	1		20190218_QExHFX2_RSLC4_PST_25ngHeLa_1ulloop_PepMap_1hr_60k_03.raw	67	14	635131862	sha1:ac7b969ed4a9a853d9e19a2fc8f7142d97e3a0cd	download		
+S5	1	s5	PXD072860	A	0	f19a245bd0	S1	auto	1		230629_AB_01_rep1.raw	0	0	210916556		download		gradient 23 min
+S5	1	s5	PXD072860	A	0	f19a245bd0	S1	auto	1		230629_AB_03_rep3.raw	8	1	212959811		download		gradient 23 min
+S5	1	s5	PXD072860	A	0	f19a245bd0	S1	auto	1		240221_AB_03rep3.raw	17	2	228439556		download		gradient 23 min
+S5	2	s5	PXD065948	A	0	68c6a9e0c8	S1	auto	1		1_1_20241102162020.raw	0	0	239673133		download		gradient 19.6 min
+S5	2	s5	PXD065948	A	0	68c6a9e0c8	S1	auto	1		4_1_20241103072352.raw	18	1	288143346		download		gradient 19.6 min
+S5	2	s5	PXD065948	A	0	68c6a9e0c8	S1	auto	1		6_6.raw	35	2	229500697		download		gradient 19.6 min
+S5	3	s5	PXD058898	A	0	472951fa16	S3	auto	0		230215_230207A_Aizpea_1_S1-A10_1_7556.d.rar	0	0	2077045854		download		Evosep 60 SPD
+S5	3	s5	PXD058898	A	0	472951fa16	S3	auto	0		230215_230207A_Aizpea_5_S1-B2_1_7560.d.rar	4	1	2256090399		download		Evosep 60 SPD
+S5	3	s5	PXD058898	A	0	472951fa16	S3	auto	0		230215_230207A_Aizpea_8_S1-B5_1_7563.d.rar	7	2	2082629057		download		Evosep 60 SPD
+S5	4	s5	PXD037553	A	0	fb9165146f	S2	auto	1		CAF_1-2.raw	0	0	104721872	sha1:6b0499f6ee85fa11ce0228d4aadb5963c1f029c8	download		gradient 15 min
+S5	4	s5	PXD037553	A	0	fb9165146f	S2	auto	1		Control_1_2.raw	4	1	110050608	sha1:7d47dc3fcf8622d0e51350349101b3d1fb26a855	download		gradient 15 min
+S5	4	s5	PXD037553	A	0	fb9165146f	S2	auto	1		TRI_1_3.raw	8	2	100988832	sha1:2b2ad545b13ecdd58e2a670ff16580c4409f6733	download		gradient 15 min
+S5	1	reserve-s5	PXD037234	A	0	4ad3980dd3	S1	auto	1		20211115_E3_RSLC6_Hoi_Clausen_IMP_C2KO_DMSO_2h_rep1.raw	0	0	1706373011	sha1:3639032be3b9d221a5ddf51241ba6e3d2f22d6cc	download		gradient 20 min
+S5	1	reserve-s5	PXD037234	A	0	4ad3980dd3	S1	auto	1		20211115_E3_RSLC6_Hoi_Clausen_IMP_wt_DMSO_2h_rep1.raw	15	1	1701805449	sha1:df26376f8c6f377299a56dec5b1a1b186793a8d1	download		gradient 20 min
+S5	1	reserve-s5	PXD037234	A	0	4ad3980dd3	S1	auto	1		20211129_E2_RSLC2_Hoi_Clausen_IMP_Msm_C2KO_150uM_dCymA_2h_rep1_repeat.raw	30	2	1667561169	sha1:b15112151471ad7929c5e0fd470c5e9a6ad2e6e1	download		gradient 20 min
+S5	2	reserve-s5	PXD027874	A	0	6fd7a30ae0	S1	auto	0		C2_WJ_vnat10.raw	0	0	2236541502	sha1:60aba5aad50625348f973dd7a925bae231cc51b6	download		gradient 15 min
+S5	2	reserve-s5	PXD027874	A	0	6fd7a30ae0	S1	auto	0		C2_WJ_vnat23.raw	13	1	2170864290	sha1:25f39d9ad9537fe7d75990e3ae2c156705ff0d29	download		gradient 15 min
+S5	2	reserve-s5	PXD027874	A	0	6fd7a30ae0	S1	auto	0		C2_WJ_vnat36.raw	26	2	2303953440	sha1:68fe2f380560546639ef7a21657b2b4ecb1978f3	download		gradient 15 min
+S5	3	reserve-s5	PXD022477	A	0	de2ee25962	S2	auto	1		18May2020_Spot_02.raw	0	0	166849574	sha1:248ab0af5f1e49b1d36698dbd26e3843e5eb30e3	download		gradient 20 min
+S5	3	reserve-s5	PXD022477	A	0	de2ee25962	S2	auto	1		18May2020_Spot_28.raw	21	1	157233978	sha1:42babbfd01a734fc592578bc04c59ad078ead9eb	download		gradient 20 min
+S5	3	reserve-s5	PXD022477	A	0	de2ee25962	S2	auto	1		19May2020_Spot_41.raw	42	2	157842652	sha1:7014f2ad407d77e4df621953fe95376293e54c3d	download		gradient 20 min
+S5	4	reserve-s5	PXD015651	A	0	5c4a416f05	S2	auto	1		IPC-Exo.raw	0	0	771457205	sha1:b8b358d905daf91a3141e6a531d14358e8972ba6	download		gradient 10 min
+S5	4	reserve-s5	PXD015651	A	0	5c4a416f05	S2	auto	1		PC-Baso.raw	2	1	740740025	sha1:bb0097c7805ce0547b9c818a7b9812a409782ad1	download		gradient 10 min
+S5	4	reserve-s5	PXD015651	A	0	5c4a416f05	S2	auto	1		PC-Upper.raw	4	2	741944341	sha1:ab820aee46d81550767011ec099c4be097ebd399	download		gradient 10 min

@@ -1,0 +1,4 @@
+79245cd620530929af5aae8627534fa3a6b0b17b6d2c934c07e1d22a8c57a08c  pride-listing-2026-12-02.tar.gz (426 pages, 42,518 public projects; data:/scratch/kohlbach/psmv2-study/inputs/; page sums in pride-listing-2026-12-02.sha256)
+80c384daf74bd5a188deaa4448a506af62e010ab81265e35d8953def682f2e92  mirror-catalog-2026-12-02.sqlite (sqlite backup of /ceph/ibmi/abi/data/PXD/catalog.sqlite, 2026-12-02 16:50 UTC+1; data:/scratch/kohlbach/psmv2-study/inputs/)
+d0c80474390bcbc05c6b853c206f576852d750ee8f2dcb9fd1659c8b7a7d4264  g5.spectra.parquet (selftest input, data:/scratch/kohlbach/psmv2/, v2 development analysis)
+39e4bb90030574bde44433a9e88168b1bcf33c9d634f6d41279062ed449588d5  g5.runs.tsv (selftest input, same place)
