@@ -1,0 +1,7 @@
+role	stratum	pxd	file	class	cam	label
+test	S2	PXD000136	EUJU594.RAW	ITMS	0	
+test	S2	PXD000136	EUJU595.RAW	ITMS	0	
+test	S2	PXD000136	EUJU596.RAW	ITMS	0	
+test	S1	PXD084037	S1.raw	FTMS	0	
+test	S1	PXD084037	S3.raw	FTMS	0	
+test	S1	PXD084037	S5.raw	FTMS	0	

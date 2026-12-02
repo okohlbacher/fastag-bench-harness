@@ -1,0 +1,21 @@
+stratum	role	dropped	reason	replacement
+S4	test	PXD064613	3 of 3 runs narrow-window DIA	none: frozen Astral candidates exhausted (S4 descriptive)
+S4	test	PXD070997	3 of 3 runs narrow-window DIA	none (S4 descriptive)
+S4	test	PXD071549	3 of 3 runs Orbitrap MS2 (QE HF-X part of the project)	none (S4 descriptive)
+S1	test	PXD028672	its 1 run ion-trap MS2	S1 reserves in frozen order (below)
+S1	test	PXD043676	its 1 run ion-trap MS2	"
+S1	test	PXD082567	its 1 run ion-trap MS2	"
+S1	test	PXD087517	its 1 run ion-trap MS2	"
+S1	test	PXD063744	its 1 run DIA	"
+S1	test	PXD066108	its 1 run DIA	"
+S1	test	PXD067072	its 1 run unreadable (Thermo reader cannot open it)	"
+S1	test	PXD086304	reserve 2 (reserve 1 PXD086642 became an interval set at G3)	used: 3 runs
+S1	test	PXD086050	reserve 3: 3 of 3 runs ion-trap MS2	next reserve
+S1	test	PXD085265	reserve 4: 3 of 3 runs ion-trap MS2	next reserve
+S1	test	PXD084037	reserve 5	used: 3 runs (S1 = 16 runs, 10 PXDs)
+S2	test	PXD083552	3 of 3 runs Orbitrap MS2	S2 reserves in frozen order
+S2	test	PXD000136 run EUJU593	unreadable; next files EUJU594 unreadable, EUJU595 readable	EUJU595 (EUJU596 fetched, not used)
+S2	test	PXD083904	reserve 1: 3 of 3 runs Orbitrap MS2	next reserve
+S2	test	PXD082340	reserve 2	used: 3 runs (S2 = 15 runs, 9 PXDs)
+S2	test	PXD080257	reserve 3	fetched and searched in the same batch, not used (S2 reached 15 with PXD082340)
+S3	test	PXD084305	archives hold the .d contents flat	same runs, .d folder rebuilt by the runner (S3 = 16 runs, 6 PXDs)

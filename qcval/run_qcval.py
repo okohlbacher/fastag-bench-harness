@@ -102,6 +102,13 @@ def stage(t, work, log):
                 raise RuntimeError("tar failed")
         os.replace(outd + ".part", outd)
     ds = [os.path.join(d, x) for d, dirs, _ in os.walk(outd) for x in dirs if x.lower().endswith(".d")]
+    if not ds and os.path.exists(os.path.join(outd, "analysis.tdf")):   # G4: archive holds the .d contents flat
+        dd = os.path.join(outd, re.sub(r"(\.d)?\.(zip|7z|rar|tar|tar\.gz)$", "", name, flags=re.I) + ".d")
+        os.makedirs(dd, exist_ok=True)
+        for x in os.listdir(outd):
+            if os.path.join(outd, x) != dd:
+                os.replace(os.path.join(outd, x), os.path.join(dd, x))
+        ds = [dd]
     if len(ds) != 1:
         raise RuntimeError(f"{len(ds)} .d directories in {name}")
     return ds[0], src

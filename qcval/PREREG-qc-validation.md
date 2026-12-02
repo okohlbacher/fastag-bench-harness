@@ -61,7 +61,8 @@ scorer (`qcval/score_qcval.py`) implements it.
 ## Amendment 2 (2026-12-01, pre-data)
 
 Made on the owner's answers to the Amendment 1 report, **before any series or test spectrum had been searched,
-tagged or downloaded** (G2 had only begun on the development subsample PXD000561/PXD001945). This amendment is commit 52522fab; the scorer implements it.
+tagged or downloaded** (G2 had only begun on the development subsample PXD000561/PXD001945). This amendment is
+commit 52522fab; the scorer implements it.
 
 1. **Series (§5.1 PS, §6):** the within-series ρ of PXD011069 (RawTools) is **descriptive**; it is no longer a
    condition of the tag-yield claim. The claim rests on Amendment 1, item 4 alone (pooled ρ ≥ 0.55 with lower
@@ -71,7 +72,7 @@ tagged or downloaded** (G2 had only begun on the development subsample PXD000561
 
 ## G3 freeze record (2026-12-02, before any test or series spectrum was searched or tagged)
 
-The commit that adds this section (`qcval/g3/`). Frozen here: `calibration-qcval.tsv` (sha256 a6fabcee…6679), the comparison models
+Commit 00c7eeaf (`qcval/g3/`). Frozen here: `calibration-qcval.tsv` (sha256 a6fabcee…6679), the comparison models
 `sump-{FTMS,ITMS,timsTOF}.pkl` (sha256 7c3a1475…, f8ef545b…, b945986e…), the per-PXD FASTA files
 (`SHA256SUMS-proteomes`, UniProt 2026_04), the replacement log `g3-replacements.tsv`.
 
@@ -109,6 +110,22 @@ estimate and no export (owner, 2026-12-02). S4 test runs that pass the header ch
 - G3-D8 the scorer's `sum_p` is the boosted model's sum; the logistic sum is reported as secondary.
 - G3-D9 identity gate: v1.16.10 tags more ion-trap MS2 than the 1.16.4 development build (CPTAC tag yield 0.40 →
   0.57, 0/20 identical); expected, as 1.16.6 turned `-gaps_da` off for ion-trap MS2. Orbitrap 20/20 identical.
+
+## G4 truth record (2026-12-02, before any FASTag run on a test or series run)
+
+The commit that adds this section (`qcval/g4/`): `truth-qcval.tsv` (sha256 5216a551…ffc8): Sage identified MS2 per run for 93
+runs (S1 16 runs/10 PXDs, S2 15/9, S3 16/6, S4 6/2 descriptive, series 40/2), plus every header failure.
+Replacements in `g4-replacements.tsv`. Deviations:
+- G4-D1 Ceph full (other users; 1.8 GB left): G4/G5 work, outputs and downloads moved to node scratch
+  (`/scratch/kohlbach/qcval/`); Ceph only read.
+- G4-D2 replacement batches: the next two frozen reserves of a stratum were fetched and searched together; they are
+  used strictly in frozen order until the stratum has 15 runs (PXD080257 searched, not used).
+- G4-D3 a reserve organism outside the first FASTA build (PXD084037, Bombyx mori) got its FASTA on scratch
+  (UniProt 2026_04, UP000005204).
+- G4-D4 Bruker archives holding the `.d` contents without the folder get the folder rebuilt by the runner.
+- G4-D5 S4 runs carry role "descriptive" in the scorer input, so the frozen scorer leaves them out of the endpoints
+  (no Astral calibration; owner, 2026-12-02).
+- G4-D6 observed = the committed Sage count; FASTag's spectrum keys are not used for it.
 
 ## 1. What is tested
 
