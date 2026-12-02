@@ -1,0 +1,10 @@
+stratum	factor	groups	groups_with_2plus	runs	eta2
+S1	instrument_model	7	4	16	0.5227
+S1	instrument_serial_number	9	3	16	0.6608
+S1	pxd	10	3	16	0.7705
+S2	instrument_model	4	3	15	0.6065
+S2	instrument_serial_number	8	4	15	0.7187
+S2	pxd	8	4	15	0.7187
+S3	instrument_model	4	4	16	0.8387
+S3	instrument_serial_number	6	5	16	0.9843
+S3	pxd	6	5	16	0.9843

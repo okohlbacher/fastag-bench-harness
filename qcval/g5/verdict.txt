@@ -1,0 +1,5 @@
+tag yield linked to identification: FAIL (pooled P1 0.505 [0.084, 0.795]; strata with rho >= 0.50 (descriptive): ['S1', 'S2']; conclusive: ['S1', 'S2', 'S3']; below 0.20: []; series rho >= 0.50 (descriptive): True)
+S1 estimated identified MS2 export: FAIL pooledP1=n rho>=0.20=y (stratum P1 descriptive) P1_pass=y P2a_pass=n P2b_pass=n P2c_pass=n P3_pass=y P4_pass=y
+S2 estimated identified MS2 export: FAIL pooledP1=n rho>=0.20=y (stratum P1 descriptive) P1_pass=y P2a_pass=n P2b_pass=n P2c_pass=n P3_pass=y P4_pass=y
+S3 estimated identified MS2 export: FAIL pooledP1=n rho>=0.20=y (stratum P1 descriptive) P1_pass=n P2a_pass=n P2b_pass=n P2c_pass=n P3_pass=y P4_pass=y
+S4: no runs

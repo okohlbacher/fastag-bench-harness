@@ -1,0 +1,15 @@
+scope	estimator	runs	pxds	P1_rho	P1_lo	P1_hi	runs_rel	P2a_mdape	P2b_bias	P2c_loa_lo	P2c_loa_hi	P3_cov	P3_lo	P3_hi	P4_diff	P1_pass	P2a_pass	P2b_pass	P2c_pass	P3_pass	P4_pass	conclusive	PS_pass	near_training
+S1	two_bin	16	10	0.8647	0.6601	0.9573	16.0000	0.8169	1.4936	0.2695	23.0678	0.8125	0.5699	0.9341	-0.6210	True	False	False	False	True	True	True		
+S2	two_bin	15	8	0.8250	0.3816	0.9644	14.0000	0.4065	0.3964	0.2067	9.4308	0.9286	0.6853	0.9873	-0.0004	True	False	False	False	True	True	True		
+S3	two_bin	16	6	0.2029	-0.6855	0.8167	16.0000	1.0044	1.6188	0.2630	26.0756	0.8125	0.5699	0.9341	-0.0012	False	False	False	False	True	True	True		
+pooled	two_bin	47	24	0.5052	0.0840	0.7945	46.0000	0.6718	1.1261	0.2394	18.8833	0.8478	0.7178	0.9243	-0.3836	False	False	False	False	True	True	True		
+S1	baseline	16	10				16.0000	1.4379	2.6018	0.3063	42.3509													
+S2	baseline	15	8	0.2474	-0.1022	0.3117	14.0000	0.4069	0.8028	0.1830	17.7546													
+S3	baseline	16	6	0.0280	-0.3294	0.4069	16.0000	1.0056	1.8026	0.2774	28.3113													
+pooled	baseline	47	24	-0.1522	-0.5311	0.2443	46.0000	1.0554	1.6739	0.2493	28.6762													
+S1	sum_p	16	10	0.8412	0.4472	0.9643	16.0000	0.6233	0.4259	0.3473	5.8545				-0.8146									
+S2	sum_p	15	8	0.5893	-0.0857	0.9367	14.0000	0.3676	0.1728	0.2727	5.0440				-0.0393									
+S3	sum_p	16	6	0.0971	-0.6766	0.9289	16.0000	1.1560	1.4180	0.2285	25.5875				0.1504									
+pooled	sum_p	47	24	0.4754	0.1340	0.7141	46.0000	0.5692	0.6145	0.2486	10.4868				-0.4862									
+series:PXD001006	tag_yield	20	1	0.8992																			True	True
+series:PXD011069	tag_yield	20	1	0.9459																			True	False
