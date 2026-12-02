@@ -1,0 +1,13 @@
+frozen FASTag (PREREG-psm-v2 section 0)
+commit b710427c66f35cac72113e1d1a348ec9db5922cf, CI run 46918808734 (build, pull_request #215), artifact FASTag-linux-x64-portable
+version: FASTag 1.17.0 (OpenMS 3.7.0-pre-HEAD-2026-11-02)
+artifact_sha256 1a3356cd322ba1b2e136373bfbe8c222f9dd02d28e2c812d9e9f55b1ff1430bf
+binary_sha256 3f200bc133c9d017bbd56aaf46d8bf36a890fd9f9bbbb9ee29aaa2d792b86b9d
+shipped_table_sha256 4d2d1b45f3ed3cc1c195fec3fa73c8973402ff822ecb24107fa170eb8088edf3 (psmv2-dev-20261202-r3)
+psm_anchor.py_sha256 a2f919877bf6b921ae080981e728e74d117a026b3b7d7a7d85a5f445add9638b (git show b710427c:tools/psm_anchor.py)
+installed: data:/scratch/kohlbach/psmv2-study/fastag/b710427c/FASTag/ (read-only)
+
+identity baseline: FASTag main ddfd4b0c (merge of #210), CI run 46893782637 (build, push main), artifact FASTag-linux-x64-portable
+version: FASTag 1.17.0 (OpenMS 3.7.0-pre-HEAD-2026-11-02)
+artifact_sha256 649bed2cbdfc6de80104aa4cfa845ffb84a6d9f1e76dea512e81f4d0642a788e
+binary_sha256 ba677b8f0ea24a4fb82da54fbaf11155c9e3fcf6994395b9069f0b612499ab9d

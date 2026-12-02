@@ -1,0 +1,11 @@
+run	identical_except_version	diff_rows
+Adult_Spinalcord_Gel_Elite_67_f19	yes	0
+Adult_Adrenalgland_Gel_Elite_49_f24	yes	0
+Adult_Monocytes_bRP_Elite_33_f02	yes	0
+Adult_CD8Tcells_bRP_Velos_43_f23	yes	0
+Adult_NKcells_Gel_Velos_47_f26	yes	0
+TCGA-AA-A01V-01A-24_W_VU_20121124_A0218_6H_R_FR05	yes	0
+TCGA-AG-A01L-01A-22_W_VU_20130130_A0218_9H_R_FR09	yes	0
+TCGA-AA-3561-01A-22_W_VU_20120809_A0218_1I_R_FR12	yes	0
+TCGA-AA-3864-01A-22_W_VU_20121226_A0218_8D_R_FR04	yes	0
+TCGA-AA-3525-01A-12_W_VU_20121210_A0218_7F_R_FR08	yes	0
