@@ -1,0 +1,16 @@
+A1	S1-S3 pooled	nan	FAIL	<= 0.25
+A2	S1-S3 pooled	nan	FAIL	within +-0.15
+A3	S1-S3 pooled	nan	FAIL	0/0 covered; >= 0.80 and Wilson 95 % contains 0.90
+A4	S1	nan	descriptive	<= 0.35; 0 scored projects (< 4): descriptive
+A4	S2	nan	descriptive	<= 0.35; 0 scored projects (< 4): descriptive
+A4	S3	nan	descriptive	<= 0.35; 0 scored projects (< 4): descriptive
+A5	series PXD014124	nan	no scored run	<= 0.15
+F1	S1-S3, SE, S5	0.0	PASS	0 false flags of 123 runs (2 flagged); <= 0.05, Wilson upper <= 0.12
+F2	S5	0	PASS	0 of 12 flagged; <= 1 of 12
+N1	all runs	0.0	PASS	0 identified of 136707 near-empty MS2; <= 0.005
+C1 anchored estimate: DOES NOT HOLD
+C2 QC flag: HOLDS
+C3 near-empty premise: HOLDS
+A4 per class: S1 descriptive, S2 descriptive, S3 descriptive
+predicted runs without an anchored number: JANA_11;JANA_5;JANA_9;240215_VE1_PM4_PG_SK_2024_003_Japan_T24_Fermenter_SN_BR2;240218_VE1_PM4_PG_SK_2024_003_Japan_T8_Fermenter_Lysate_BR1;240222_VE1_PM4_PG_SK_2024_003_Japan_T32_Fermenter_Lysate_BR4;105007;105012;105016;Ovary_20D_1;Testis_1D_2;Testis_50D_3;20230701_Eclipse_VQ_HelaQC_inhouseFresh;20230703_Eclipse_VQ_HelaQC_inhouseFresh;20230629_Eclipse_VQ_HelaQC_inhouseFresh;20230825_NSco-7066_SW_H1_Glucose_N3;20230825_NSco-7066_SW_H1_Glucose_O4;20230825_NSco-7066_SW_H1_SP_N4;MCF7_RHO_1_001;MDA_MB_231_CTRL4_001;MDA_MB_232_ALOVUDINE4_001_rip_0125;20240802DrJMKim_IP02;20240802DrJMKim_IP04;20240802DrJMKim_IP06;20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S12;20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S3;20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S9;20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_45k_4;20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_60k_3;20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_2hr_45k_15;20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_15k_26;20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_60k_20;20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_45k_02;20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_15k_02;20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_60k_02;20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_02;20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_60k_00;20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_03;20190218_QExHFX2_RSLC4_PST_25ngHeLa_1ulloop_PepMap_1hr_60k_03
+projects whose table psm_anchor.py refused (C2/C3 only): PXD064672;PXD064272;PXD064202;PXD063434;PXD063397;PXD063231;PXD069669;PXD037234;PXD027874;PXD022477;PXD037553

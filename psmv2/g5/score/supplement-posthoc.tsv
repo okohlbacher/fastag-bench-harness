@@ -1,0 +1,64 @@
+analysis	scope	runs	value	ci_low	ci_high	note	run	role	obs	n_ms2	n_sparse	tag_yield	ship_formula	refit3	model	projects	median_abs_rel_err	bias	coverage_2_8	median_abs_rel_err_scale	anchored	rel_err	ship
+F1_runs_with_qc	S1, S2, SE, S5 (runs with a shipped QC value)	87.0000	0.0000	0.0000	0.0423	0 false flags, 2 flagged																	
+S3_run	PXD064672						241212_DR_124_Sh_10_Slot2-45_1_20276	anchor	101744.0000	188006.0000	0.0000	0.5074	83775.0466		Bruker Daltonics timsTOF series								
+S3_run	PXD064672						241212_DR_124_Sh_12_Slot2-47_1_20284	predicted	102684.0000	182346.0000	0.0000	0.5271	82251.6200	102467.2902	Bruker Daltonics timsTOF series								
+S3_run	PXD064672						241212_DR_124_Sh_2_Slot2-37_1_20274	anchor	107131.0000	188710.0000	0.0000	0.5213	84814.8447		Bruker Daltonics timsTOF series								
+S3_run	PXD064672						241212_DR_124_Sh_5_Slot2-40_1_20271	predicted	108635.0000	192063.0000	0.0000	0.5284	86702.7453	107998.7663	Bruker Daltonics timsTOF series								
+S3_run	PXD064672						241212_DR_124_Sh_7_Slot2-42_1_20279	anchor	101292.0000	179325.0000	0.0000	0.5099	80031.4016		Bruker Daltonics timsTOF series								
+S3_run	PXD064672						241212_DR_124_Sh_9_Slot2-44_1_20272	predicted	103120.0000	182997.0000	0.0000	0.5218	82274.9949	102550.5943	Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549-AgNPs-1	anchor	0.0000	128028.0000	301.0000	0.3633	51797.3380		Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549-Ctrl-1	predicted	0.0000	128287.0000	220.0000	0.3756	52370.9921		Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549-DDP-2	anchor	0.0000	128035.0000	198.0000	0.3806	52457.4722		Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549DDP-AgNPs-2	predicted	0.0000	111086.0000	106.0000	0.2139	40396.9447		Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549DDP-Ctrl-3	anchor	0.0000	111989.0000	73.0000	0.2359	41421.7646		Bruker Daltonics timsTOF series								
+S3_run	PXD064272						A549DDP-DDP-3	predicted	0.0000	110764.0000	153.0000	0.2019	39892.8586		Bruker Daltonics timsTOF series								
+S3_run	PXD064202						220826_AGc1_2_Astro_Slot2-15_1_2478	anchor	44255.0000	155632.0000	100.0000	0.3213	61256.7934		timsTOF Pro 2								
+S3_run	PXD064202						220826_AGc27_2_Astro_Slot2-11_1_2474	predicted	54346.0000	159619.0000	94.0000	0.3492	64065.7528	54140.2234	timsTOF Pro 2								
+S3_run	PXD064202						220826_ATc1_3_Astro_Slot1-36_1_2442	anchor	31657.0000	119362.0000	131.0000	0.2831	45693.2799		timsTOF Pro 2								
+S3_run	PXD064202						220826_ATc2_1_Astro_Slot1-37_1_2443	predicted	64523.0000	195847.0000	104.0000	0.3113	76550.5962	64894.3815	timsTOF Pro 2								
+S3_run	PXD064202						220826_ATc2_3_iPSC_Slot1-34_1_2439	anchor	71768.0000	175230.0000	115.0000	0.2813	67020.6359		timsTOF Pro 2								
+S3_run	PXD064202						220826_Jc2_1_Astro_Slot1-45_1_2452	predicted	49387.0000	162911.0000	104.0000	0.2748	62017.3594	52741.7667	timsTOF Pro 2								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-1_BA1_1_11066	anchor	39340.0000	95521.0000	156.0000	0.3076	37196.7492		timsTOF Pro								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-1_BA3_1_11068	predicted	41611.0000	99419.0000	337.0000	0.3079	38654.2084	40452.2873	timsTOF Pro								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-CE1_BA7_1_11076	anchor	42222.0000	89660.0000	225.0000	0.3051	34820.1772		timsTOF Pro								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-CE3_BB1_1_11078	predicted	40309.0000	84973.0000	938.0000	0.3044	32702.8617	34246.2405	timsTOF Pro								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-ORE1_BA4_1_11071	anchor	25529.0000	78911.0000	160.0000	0.2814	30142.4138		timsTOF Pro								
+S3_run	PXD063434						TT_24_07_05_MS24-087_OB3B-ORE3_BA6_1_11073	predicted	19111.0000	64883.0000	375.0000	0.2615	24333.0387	25692.1776	timsTOF Pro								
+S3_run	PXD063397						220218_CVID_10_Slot2-40_1_1077	anchor	68302.0000	161068.0000	32.0000	0.3818	66131.1211		timsTOF Pro 2								
+S3_run	PXD063397						220218_CVID_21_Slot2-46_1_1084	predicted	25500.0000	61889.0000	123.0000	0.3311	24495.2648	27209.6589	timsTOF Pro 2								
+S3_run	PXD063397						220218_CVID_33_Slot2-43_1_1081	anchor	62401.0000	124501.0000	32.0000	0.3750	50879.7122		timsTOF Pro 2								
+S3_run	PXD063397						220218_CVID_45_Slot1-45_1_1104	predicted	54426.0000	107690.0000	10.0000	0.3678	43800.9986	48587.9532	timsTOF Pro 2								
+S3_run	PXD063397						220218_CVID_56_Slot1-37_1_1095	anchor	27443.0000	64444.0000	32.0000	0.3324	25567.3646		timsTOF Pro 2								
+S3_run	PXD063397						220218_CVID_9_Slot1-38_1_1096	predicted	61612.0000	122787.0000	11.0000	0.3639	49809.8026	55261.2715	timsTOF Pro 2								
+S3_run	PXD063231						RE730SD_AS_mc3_C4_1_20252	anchor	0.0000	84335.0000	44.0000	0.1666	29573.1284		Bruker Daltonics timsTOF series								
+S3_run	PXD063231						RE730SD_DMAS_mc3_C7_1_20258	predicted	0.0000	87582.0000	39.0000	0.1507	30327.6806		Bruker Daltonics timsTOF series								
+S3_run	PXD063231						RE730SD_DMAS_mc1_C5_1_20254	anchor	0.0000	84286.0000	24.0000	0.1564	29324.0958		Bruker Daltonics timsTOF series								
+S3_run	PXD063231						RE730SD_DMAS_mc2_C6_1_20256	predicted	0.0000	88133.0000	53.0000	0.1604	30751.1492		Bruker Daltonics timsTOF series								
+S3_run	PXD063231						RE730SD_DMAS_p1_B7_1_20242	anchor	0.0000	82243.0000	43.0000	0.1617	28726.7526		Bruker Daltonics timsTOF series								
+S3_run	PXD063231						RE730SD_DMAS_p3_C1_1_20246	predicted	0.0000	82979.0000	19.0000	0.1490	28699.0831		Bruker Daltonics timsTOF series								
+S3_summary	shipped-rate formula, all S3 runs >= 100 identified	24.0000														4.0000	0.1876	-0.0428					
+S3_summary	3-anchor refit, predicted S3 runs >= 100 identified	12.0000														4.0000	0.0474	0.0001	1.0000				
+anchor_subsets_by_set	S1, 1 anchor(s)	54.0000															0.0446	0.0629		0.0469			
+anchor_subsets_by_set	S1, 2 anchor(s)	54.0000															0.0396	0.0642		0.0427			
+anchor_subsets_by_set	S1, 3 anchor(s)	18.0000															0.0449	0.0647		0.0468			
+anchor_subsets_by_set	S2, 1 anchor(s)	27.0000															0.0820	-0.0606		0.0719			
+anchor_subsets_by_set	S2, 2 anchor(s)	27.0000															0.1547	-0.0278		0.1571			
+anchor_subsets_by_set	S2, 3 anchor(s)	9.0000															0.1728	-0.0175		0.1682			
+anchor_subsets_by_set	S3, 1 anchor(s)	36.0000															0.1268	-0.0158					
+anchor_subsets_by_set	S3, 2 anchor(s)	36.0000															0.0790	-0.0037					
+anchor_subsets_by_set	S3, 3 anchor(s)	12.0000															0.0474	0.0001					
+anchor_subsets_by_set	SE, 1 anchor(s)	36.0000															0.1548	0.1831		0.3866			
+anchor_subsets_by_set	SE, 2 anchor(s)	36.0000															0.1555	0.1831		0.3873			
+anchor_subsets_by_set	SE, 3 anchor(s)	12.0000															0.1550	0.1831		0.3871			
+SE_run	PXD014124						20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_45k_4		15021.0000												15136.5846	0.0077	9759.0432
+SE_run	PXD014124						20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_1hr_60k_3		13617.0000												13422.8102	-0.0143	9083.0176
+SE_run	PXD014124						20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_2hr_45k_15		16404.0000												17019.7513	0.0375	10597.8667
+SE_run	PXD014124						20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_15k_26		13136.0000												13801.5020	0.0507	6301.7922
+SE_run	PXD014124						20190202_QExHFX2_RSLC8_PST_HeLa_10ng_1ulLoop_muPAC_3hr_60k_20		13696.0000												13324.4331	-0.0271	8813.4091
+SE_run	PXD014124						20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_45k_02		8043.0000												10129.1175	0.2594	5442.8824
+SE_run	PXD014124						20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_15k_02		3314.0000												6258.9780	0.8886	2585.9790
+SE_run	PXD014124						20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_2hr_60k_02		6868.0000												8761.8844	0.2758	4761.8060
+SE_run	PXD014124						20190214_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_02		5011.0000												6624.8820	0.3221	3428.5051
+SE_run	PXD014124						20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_1hr_60k_00		8076.0000												10223.5675	0.2659	5692.9484
+SE_run	PXD014124						20190218_QExHFX2_RSLC4_PST_10ngHeLa_1ulloop_PepMap_3hr_45k_03		5353.0000												7218.3126	0.3485	3725.1715
+SE_run	PXD014124						20190218_QExHFX2_RSLC4_PST_25ngHeLa_1ulloop_PepMap_1hr_60k_03		12323.0000												12846.8213	0.0425	8150.0372

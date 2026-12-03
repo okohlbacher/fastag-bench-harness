@@ -278,12 +278,13 @@ def main():
     a.steps = set(a.steps.split(","))
     if a.steps & {"fastag", "anchored"} and not a.fastag:
         sys.exit("--fastag (the frozen binary) is required for the fastag/anchored steps")
+    tables_tsv = a.tables   # G5-D1 (2026-12-03): the path was overwritten by the map before it was read
     a.fasta, a.tables = {}, {}
     if a.fasta_map:
         for r in csv.DictReader(open(a.fasta_map), delimiter="\t"):
             a.fasta[r["pxd"]] = r["fasta"]
-    if a.tables:
-        for r in csv.DictReader(open(a.tables), delimiter="\t"):
+    if tables_tsv:
+        for r in csv.DictReader(open(tables_tsv), delimiter="\t"):
             if r["status"] == "ok":
                 a.tables[r["pxd"]] = r["table"]
     tasks = list(csv.DictReader(open(a.tasks), delimiter="\t"))
