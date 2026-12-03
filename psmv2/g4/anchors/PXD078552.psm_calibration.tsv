@@ -1,0 +1,8 @@
+# FASTag PSM estimate calibration, anchored (tools/psm_anchor.py) on 3 searched run(s) of class FTMS; base table psm_calibration_v2.tsv.
+# Holds for runs like the anchors (same lab, instrument, method and database); not validated.
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S1.mzML): MS2 91330, identified 27680, tagged 51339 (19193 identified), untagged 38308 (8487), near-empty 1683 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S15.mzML): MS2 91085, identified 27400, tagged 52097 (19397 identified), untagged 36478 (8003), near-empty 2510 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 20221003_PRI_ECL1_NEO1_50cm_uPACgen3_P170_R558_90min_DDA_S6.mzML): MS2 91408, identified 28327, tagged 52263 (20235 identified), untagged 37419 (8092), near-empty 1726 (0)
+# version: anchor-FTMS-3runs-d97e2581
+class	p_tagged	p_untagged	p_sparse	sparse_peaks	factor	validated	min_tag_yield	min_median_peaks	min_ms2_time_span	min_ms2	max_ms1_ms2	source
+FTMS	0.377812	0.219081	0.000000	15	2.8	0	0.02472	-	-	-	-	anchor: 3 run(s) of the user's lab; QC limits from psm_calibration_v2.tsv

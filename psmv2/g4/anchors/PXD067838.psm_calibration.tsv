@@ -1,0 +1,8 @@
+# FASTag PSM estimate calibration, anchored (tools/psm_anchor.py) on 3 searched run(s) of class ITMS; base table psm_calibration_v2.tsv.
+# Holds for runs like the anchors (same lab, instrument, method and database); not validated.
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 240214_VE1_PM4_PG_SK_2024_003_Japan_T8_Fermenter_SN_BR1.mzML): MS2 10859, identified 5824, tagged 8177 (4880 identified), untagged 2669 (944), near-empty 13 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 240216_VE1_PM4_PG_SK_2024_003_Japan_T32_Fermenter_SN_BR3.mzML): MS2 24422, identified 15500, tagged 19824 (13602 identified), untagged 4562 (1898), near-empty 36 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 240220_VE1_PM4_PG_SK_2024_003_Japan_T24_Fermenter_Lysate_BR2.mzML): MS2 48545, identified 28315, tagged 35996 (23911 identified), untagged 12455 (4404), near-empty 94 (0)
+# version: anchor-ITMS-3runs-bbaf62e6
+class	p_tagged	p_untagged	p_sparse	sparse_peaks	factor	validated	min_tag_yield	min_median_peaks	min_ms2_time_span	min_ms2	max_ms1_ms2	source
+ITMS	0.662422	0.368079	0.000000	15	2.8	0	0.04385	-	-	-	-	anchor: 3 run(s) of the user's lab; QC limits from psm_calibration_v2.tsv
