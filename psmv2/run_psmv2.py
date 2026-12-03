@@ -93,7 +93,9 @@ def stage(t, work, log):
             if r["rc"] != 0:
                 raise RuntimeError("tar failed")
         os.replace(outd + ".part", outd)
-    ds = [os.path.join(d, x) for d, dirs, _ in os.walk(outd) for x in dirs if x.lower().endswith(".d")]
+    # G3-D1 (2026-12-02): macOS resource-fork copies (__MACOSX/) are not runs
+    ds = [os.path.join(d, x) for d, dirs, _ in os.walk(outd) for x in dirs
+          if x.lower().endswith(".d") and "__MACOSX" not in os.path.relpath(os.path.join(d, x), outd).split(os.sep)]
     if not ds and os.path.exists(os.path.join(outd, "analysis.tdf")):   # v1 G4: archive holds the .d contents flat
         dd = os.path.join(outd, re.sub(r"(\.d)?\.(zip|7z|rar|tar|tar\.gz)$", "", name, flags=re.I) + ".d")
         os.makedirs(dd, exist_ok=True)

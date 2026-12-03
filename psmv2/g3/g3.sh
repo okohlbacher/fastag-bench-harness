@@ -11,7 +11,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
   n=$(($(wc -l < plan/tasks-pending.tsv) - 1))
   [ "$n" -le 0 ] && break
   cp plan/tasks-pending.tsv plan/tasks-round$i.tsv
-  for k in 1 2; do python3 -I $C/fetch_psmv2.py plan/tasks-round$i.tsv inputs/cache downloads --workers 6 >> logs/fetch-round$i.log 2>&1; done
+  for k in 1 2; do python3 -I $C/fetch_psmv2.py plan/tasks-round$i.tsv inputs/cache downloads --workers 12 >> logs/fetch-round$i.log 2>&1; done
   for k in 1 2; do python3 -I $C/run_psmv2.py plan/tasks-round$i.tsv runs --steps header,sage --workers 6 --threads 16 --fasta-map fasta-map.tsv >> logs/run-g3-round$i.log 2>&1; done
 done
 python3 -I $C/plan_psmv2.py $C/manifest-psmv2.tsv $C/eligible-psmv2.tsv runs plan

@@ -1,0 +1,11 @@
+set	role	pxd	file	cls	cam	label
+S1	predicted	PXD078430	20230701_Eclipse_VQ_HelaQC_inhouseFresh.raw	FTMS	1	
+S1	anchor	PXD078430	20230702_Eclipse_VQ_HelaQC_inhouseFresh.raw	FTMS	1	
+S1	predicted	PXD078430	20230703_Eclipse_VQ_HelaQC_inhouseFresh.raw	FTMS	1	
+S1	predicted	PXD078430	20230629_Eclipse_VQ_HelaQC_inhouseFresh.raw	FTMS	1	
+S5	s5	PXD027874	C2_WJ_vnat10.raw	auto	0	
+S5	s5	PXD027874	C2_WJ_vnat23.raw	auto	0	
+S5	s5	PXD027874	C2_WJ_vnat36.raw	auto	0	
+S5	s5	PXD022477	18May2020_Spot_02.raw	auto	1	
+S5	s5	PXD022477	18May2020_Spot_28.raw	auto	1	
+S5	s5	PXD022477	19May2020_Spot_41.raw	auto	1	

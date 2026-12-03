@@ -1,0 +1,126 @@
+set	pxd	role	position	failed	reason	replacement
+S3	PXD063231	anchor	0	RE730SD_AS_mc2_C3_1_20250.d.zip	Sage rc=-6	RE730SD_AS_mc3_C4_1_20252.d.zip
+S3	PXD063231	predicted	1	RE730SD_AS_p1_B4_1_20236.d.zip	Sage rc=-6	RE730SD_AS_p2_B5_1_20238.d.zip
+S3	PXD063231	predicted	1	RE730SD_AS_p2_B5_1_20238.d.zip	Sage rc=-6	RE730SD_DMAS_mc3_C7_1_20258.d.zip
+S2	PXD072960	anchor	0	FemaleHousefly_R1.raw	class FTMS (set wants ITMS)	none
+S2	PXD072960	project		PXD072960	fewer than 6 runs pass	PXD070114
+S2	PXD070114	anchor	0	MKG2901351_Ctrl_1_1.raw	DIA	MKG2901352_Ctrl_2_2.raw
+S2	PXD070114	predicted	1	MKG2901353_Ctrl_3_3.raw	DIA	MKG2901355_BuLiPro_2_5.raw
+S2	PXD070114	anchor	2	MKG2901354_BuLiPro_1_4.raw	DIA	MKG2901358_LiCl_2_8.raw
+S2	PXD070114	predicted	3	MKG2901356_BuLiPro_3_6.raw	DIA	none
+S2	PXD070114	project		PXD070114	fewer than 6 runs pass	PXD069669
+S2	PXD071531	anchor	0	CYP-liuyunjing-HOXC8-IP1-20230324.raw	class FTMS (set wants ITMS)	none
+S2	PXD071531	project		PXD071531	fewer than 6 runs pass	PXD069395
+S2	PXD069395	anchor	0	BT1.raw	class FTMS (set wants ITMS)	BT2.raw
+S2	PXD069395	predicted	1	BT_control_1_6h.raw	class FTMS (set wants ITMS)	BT_control_2_6h.raw
+S2	PXD069395	anchor	2	CA2.raw	class FTMS (set wants ITMS)	CA_DCA_1_6h.raw
+S2	PXD069395	predicted	3	CA_control_2_6h.raw	class FTMS (set wants ITMS)	CA_control_3_6h.raw
+S2	PXD069395	anchor	4	Co_DCA_3_6h.raw	class FTMS (set wants ITMS)	Co_DCA_4_6h.raw
+S2	PXD069395	predicted	5	Co_control_5_6h.raw	class FTMS (set wants ITMS)	BT_DCA_1_6h.raw
+S2	PXD071266	anchor	0	C1_1.raw	class FTMS (set wants ITMS)	C1_10.raw
+S2	PXD071266	anchor	0	C1_10.raw	class FTMS (set wants ITMS)	C1_11.raw
+S2	PXD071266	anchor	0	C1_11.raw	class FTMS (set wants ITMS)	C1_12.raw
+S2	PXD071266	anchor	0	C1_12.raw	class FTMS (set wants ITMS)	C1_13.raw
+S2	PXD071266	anchor	0	C1_13.raw	class FTMS (set wants ITMS)	C1_14.raw
+S2	PXD071266	predicted	1	C2_12.raw	class FTMS (set wants ITMS)	C2_13.raw
+S2	PXD071266	predicted	1	C2_13.raw	class FTMS (set wants ITMS)	C2_14.raw
+S2	PXD071266	predicted	1	C2_14.raw	class FTMS (set wants ITMS)	C2_15.raw
+S2	PXD071266	anchor	2	C3_15.raw	class FTMS (set wants ITMS)	C3_2.raw
+S2	PXD071266	anchor	2	C3_2.raw	class FTMS (set wants ITMS)	C3_3.raw
+S2	PXD071266	anchor	2	C3_3.raw	class FTMS (set wants ITMS)	C3_4.raw
+S2	PXD071266	predicted	3	F1_3.raw	class FTMS (set wants ITMS)	F1_4.raw
+S2	PXD071266	predicted	3	F1_4.raw	class FTMS (set wants ITMS)	F1_5.raw
+S2	PXD071266	predicted	3	F1_5.raw	class FTMS (set wants ITMS)	F1_6.raw
+S2	PXD071266	anchor	4	F2_6.raw	class FTMS (set wants ITMS)	F2_7.raw
+S2	PXD071266	anchor	4	F2_7.raw	class FTMS (set wants ITMS)	F2_8.raw
+S2	PXD071266	anchor	4	F2_8.raw	class FTMS (set wants ITMS)	F2_9.raw
+S2	PXD071266	predicted	5	F3_9.raw	class FTMS (set wants ITMS)	C1_15.raw
+S2	PXD071255	anchor	0	PDas-2023-0815_06.raw	class FTMS (set wants ITMS)	PDas-2023-0815_09.raw
+S2	PXD071255	anchor	0	PDas-2023-0815_09.raw	class FTMS (set wants ITMS)	PDas_2023-0824_02.raw
+S2	PXD071255	anchor	0	PDas_2023-0824_02.raw	class FTMS (set wants ITMS)	PDas_2023-0905_04.raw
+S2	PXD071255	anchor	0	PDas_2023-0905_04.raw	class FTMS (set wants ITMS)	PDas_2023-0905_10.raw
+S2	PXD071255	predicted	1	PDas_2023-0824_06.raw	class FTMS (set wants ITMS)	PDas_2023-0905_26.raw
+S2	PXD071255	predicted	1	PDas_2023-0905_26.raw	class FTMS (set wants ITMS)	PDas_2023-1101_beads_04_1080.raw
+S2	PXD071255	anchor	2	PDas_2023-0905_16.raw	class FTMS (set wants ITMS)	PDas_2023-1101_beads_13_1082.raw
+S2	PXD071255	anchor	2	PDas_2023-1101_beads_13_1082.raw	class FTMS (set wants ITMS)	PDas_2023-1101_beads_17_1083.raw
+S2	PXD071255	predicted	3	PDas_2023-1101_beads_09_1081.raw	class FTMS (set wants ITMS)	PDas_2023-1101_beads_26_1088.raw
+S2	PXD071255	predicted	3	PDas_2023-1101_beads_26_1088.raw	class FTMS (set wants ITMS)	PDas_2023-1101_beads_31_1116.raw
+S2	PXD071255	anchor	4	PDas_2023-1101_beads_22_1087.raw	class FTMS (set wants ITMS)	none
+S2	PXD071255	project		PXD071255	fewer than 6 runs pass	PXD067838
+S1	PXD081058	anchor	0	A375-DMSO-A01-04.raw	DIA	A375-DMSO-A02-16.raw
+S1	PXD081058	anchor	0	A375-DMSO-A02-16.raw	DIA	A375-DMSO-A03-28.raw
+S1	PXD081058	anchor	0	A375-DMSO-A03-28.raw	DIA	A375-DMSO-B02-20.raw
+S1	PXD081058	anchor	0	A375-DMSO-B02-20.raw	DIA	A375-DMSO-B03-32.raw
+S1	PXD081058	anchor	0	A375-DMSO-B03-32.raw	DIA	A375-DMSO-C01-12.raw
+S1	PXD081058	anchor	0	A375-DMSO-C01-12.raw	DIA	A375-DMSO-C03-36.raw
+S1	PXD081058	anchor	0	A375-DMSO-C03-36.raw	DIA	A375-HPV-A01-05.raw
+S1	PXD081058	anchor	0	A375-HPV-A01-05.raw	DIA	A375-HPV-A03-29.raw
+S1	PXD081058	anchor	0	A375-HPV-A03-29.raw	DIA	A375-HPV-B01-09.raw
+S1	PXD081058	anchor	0	A375-HPV-B01-09.raw	DIA	A375-HPV-B02-21.raw
+S1	PXD081058	anchor	0	A375-HPV-B02-21.raw	DIA	A375-HPV-C01-13.raw
+S1	PXD081058	anchor	0	A375-HPV-C01-13.raw	DIA	A375-HPV-C02-25.raw
+S1	PXD081058	anchor	0	A375-HPV-C02-25.raw	DIA	none
+S1	PXD081058	project		PXD081058	fewer than 6 runs pass	PXD078492
+S1	PXD080831	anchor	0	09112023_Kern_MD_P742_1_OFT_KO.raw	DIA	09112023_Kern_MD_P762_4_OFT_WT.raw
+S1	PXD080831	anchor	0	09112023_Kern_MD_P762_4_OFT_WT.raw	DIA	09112023_Kern_MD_P762_7_OFT_KO.raw
+S1	PXD080831	anchor	0	09112023_Kern_MD_P762_7_OFT_KO.raw	DIA	09112023_Kern_MD_P816_8_OFT_KO.raw
+S1	PXD080831	anchor	0	09112023_Kern_MD_P816_8_OFT_KO.raw	DIA	09112023_Kern_MD_P834_5_OFT_KO.raw
+S1	PXD080831	anchor	0	09112023_Kern_MD_P834_5_OFT_KO.raw	DIA	09122023_Kern_MD_P742_2_OFT_WT.raw
+S1	PXD080831	predicted	1	09112023_Kern_MD_P813_6_OFT_WT.raw	DIA	09122023_Kern_MD_P816_2_OFT_WT.raw
+S1	PXD080831	predicted	1	09122023_Kern_MD_P816_2_OFT_WT.raw	DIA	09122023_Kern_MD_P834_4_OFT_WT.raw
+S1	PXD080831	predicted	1	09122023_Kern_MD_P834_4_OFT_WT.raw	DIA	09122023_Kern_MD_P834_6_OFT_WT.raw
+S1	PXD080831	anchor	2	09112023_Kern_MD_P816_9_OFT_WT.raw	DIA	none
+S1	PXD080831	project		PXD080831	fewer than 6 runs pass	PXD078430
+S1	PXD078430	anchor	0	20230627_Eclipse_VQ_BSA2.raw	class ITMS (set wants FTMS)	20230627_Eclipse_VQ_BSA3.raw
+S1	PXD078430	predicted	1	20230629_Eclipse_VQ_SG_steph_10473-M3.raw	DIA	20230629_Eclipse_VQ_SG_steph_10473-Wk1.raw
+S1	PXD078430	anchor	2	20230701_Eclipse_VQ_SG_steph_10635-Wk1.raw	DIA	20230701_Eclipse_VQ_SG_steph_10696-M3.raw
+S1	PXD078430	predicted	3	20230702_Eclipse_VQ_SG_steph_10780-M3.raw	DIA	20230702_Eclipse_VQ_SG_steph_10780-Wk1.raw
+S1	PXD078430	anchor	4	20230703_Eclipse_VQ_SG_steph_10571-M3.raw	DIA	20230703_Eclipse_VQ_SG_steph_10571-Wk1.raw
+S1	PXD078430	predicted	5	20230703_Eclipse_VQ_SG_steph_BCTRL-02.raw	DIA	20230627_Eclipse_VQ_BSA4.raw
+S1	PXD080063	anchor	0	DISOMMA_P_AERUGINOSA_TREATED_1_REP1_31mag24.raw	class ITMS (set wants FTMS)	DISOMMA_P_AERUGINOSA_TREATED_2_REP1_31mag24.raw
+S1	PXD080063	predicted	1	DISOMMA_P_AERUGINOSA_TREATED_1_REP2_31mag24.raw	class ITMS (set wants FTMS)	DISOMMA_P_AERUGINOSA_UNTREATED_1_REP2_31mag24.raw
+S1	PXD080063	anchor	2	DISOMMA_P_AERUGINOSA_TREATED_2_REP2_31mag24.raw	class ITMS (set wants FTMS)	none
+S1	PXD080063	project		PXD080063	fewer than 6 runs pass	PXD078405
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_1.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_10.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_10.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_11.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_11.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_12.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_12.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_2.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_2.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_22.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_22.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_23.raw
+S1	PXD079709	anchor	0	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_23.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_24.raw
+S1	PXD079709	predicted	1	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_21.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_3.raw
+S1	PXD079709	anchor	2	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_5.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_6.raw
+S1	PXD079709	anchor	2	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_6.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_7.raw
+S1	PXD079709	anchor	2	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_7.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_8.raw
+S1	PXD079709	predicted	3	20240315_1.raw	class ITMS (set wants FTMS)	20240315_13.raw
+S1	PXD079709	predicted	3	20240315_13.raw	class ITMS (set wants FTMS)	20240315_14.raw
+S1	PXD079709	predicted	3	20240315_14.raw	class ITMS (set wants FTMS)	20240315_15.raw
+S1	PXD079709	anchor	4	20240315_3.raw	class ITMS (set wants FTMS)	20240315_4.raw
+S1	PXD079709	anchor	4	20240315_4.raw	class ITMS (set wants FTMS)	20240315_5.raw
+S1	PXD079709	anchor	4	20240315_5.raw	class ITMS (set wants FTMS)	20240315_6.raw
+S1	PXD079709	predicted	5	20240315_8.raw	class ITMS (set wants FTMS)	20231115_A549CellsPellet_IL13_7conditions_72h_24d_120min_4.raw
+S5	PXD072860	s5	0	230629_AB_01_rep1.raw	DIA	230629_AB_01_rep2.raw
+S5	PXD072860	s5	0	230629_AB_01_rep2.raw	DIA	230629_AB_01_rep3.raw
+S5	PXD072860	s5	0	230629_AB_01_rep3.raw	DIA	230629_AB_02_rep1.raw
+S5	PXD072860	s5	0	230629_AB_02_rep1.raw	DIA	230629_AB_02_rep2.raw
+S5	PXD072860	s5	0	230629_AB_02_rep2.raw	DIA	230629_AB_02_rep3.raw
+S5	PXD072860	s5	1	230629_AB_03_rep3.raw	DIA	240221_AB_01rep1.raw
+S5	PXD072860	s5	1	240221_AB_01rep1.raw	DIA	240221_AB_01rep2.raw
+S5	PXD072860	s5	1	240221_AB_01rep2.raw	DIA	240221_AB_01rep3.raw
+S5	PXD072860	s5	2	240221_AB_03rep3.raw	DIA	230629_AB_03_rep1.raw
+S5	PXD065948	s5	0	1_1_20241102162020.raw	no MS2	1_2_20241102165759.raw
+S5	PXD065948	s5	0	1_2_20241102165759.raw	no MS2	1_3_20241102173537.raw
+S5	PXD065948	s5	0	1_3_20241102173537.raw	no MS2	1_4.raw
+S5	PXD065948	s5	0	1_4.raw	no MS2	1_5.raw
+S5	PXD065948	s5	0	1_5.raw	no MS2	1_6.raw
+S5	PXD065948	s5	1	4_1_20241103072352.raw	no MS2	4_2_20241103080133.raw
+S5	PXD065948	s5	1	4_2_20241103080133.raw	no MS2	4_3_20241103083910.raw
+S5	PXD065948	s5	1	4_3_20241103083910.raw	no MS2	4_4.raw
+S5	PXD065948	s5	2	6_6.raw	no MS2	2_1_20241102212134.raw
+S5	PXD058898	s5	0	230215_230207A_Aizpea_1_S1-A10_1_7556.d.rar	7z failed	230215_230207A_Aizpea_2_S1-A11_1_7557.d.rar
+S5	PXD058898	s5	0	230215_230207A_Aizpea_2_S1-A11_1_7557.d.rar	7z failed	230215_230207A_Aizpea_3_S1-A12_1_7558.d.rar
+S5	PXD058898	s5	0	230215_230207A_Aizpea_3_S1-A12_1_7558.d.rar	7z failed	230215_230207A_Aizpea_4_S1-B1_1_7559.d.rar
+S5	PXD058898	s5	1	230215_230207A_Aizpea_5_S1-B2_1_7560.d.rar	7z failed	230215_230207A_Aizpea_6_S1-B3_1_7561.d.rar
+S5	PXD058898	s5	1	230215_230207A_Aizpea_6_S1-B3_1_7561.d.rar	7z failed	230215_230207A_Aizpea_7_S1-B4_1_7562.d.rar
+S5	PXD058898	s5	2	230215_230207A_Aizpea_8_S1-B5_1_7563.d.rar	7z failed	none
+S5	PXD058898	project		PXD058898	fewer than 3 runs pass	PXD037234
