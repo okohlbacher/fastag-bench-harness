@@ -114,6 +114,12 @@ backends:
   # FASTag 1.16.6 CPTAC rerun (2026-11-30, output/tabb-pepxml/UPDATE-1.16.6.md): evaluate the finished 84x4 tasks root
   rt166-84x4-done: {type: local, slots: 1, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-rt165/rt-84x4.rt166-cptac-166.r1}
 
+  # D. Tabb's PXD000865 (Kuster) pepXMLs (2026-12-04, output/tabb-pepxml/KUSTER-PXD000865.md; benchmarks tagyield-kuster-*,
+  # driver tools/kuster/run.sh): 28 x 8 as the CPTAC runs (SUMMARY.md), unpinned as rt-28x8; own tasks roots, so the
+  # whole-set times are clean (the pilot and the Pandey 1.19.0 version check apart from the full sets)
+  kuster-28x8: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-kuster/full, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+  kuster-pilot-28x8: {type: ssh, hosts: {data: 28}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-kuster/pilot, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
+
   gapsda-n06:                 # gaps-da guard G1 (byte identity only, no timing): ibminode06, 6 x 8 threads
     {type: ssh, hosts: {ibminode06: 6}, threads: 8, tasks: /ceph/ibmi/abi/oliver/fastag-bench/tasks-gapsda, launcher: ~/.claude/skills/waiter-healthcheck/waitcheck.sh}
 

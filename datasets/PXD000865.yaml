@@ -1,6 +1,6 @@
 accession: PXD000865
-title: ProteomeTools / high-throughput Thermo (1,363 RAW)
-use_case: run QC, low-res ion-trap runs (lowres-benchmark)
+title: Mass-spectrometry-based draft of the human proteome (Wilhelm et al. 2014, ProteomicsDB; 1,363 RAW)
+use_case: run QC, low-res ion-trap runs (lowres-benchmark), tag yield vs D. Tabb's MSFragger PSMs (tagyield-kuster-*)
 instrument: Thermo
 fetch: ['\.raw$', '\.zip$', '\.txt$']
 roles: [['\.raw$', run], ['\.zip$', truth], ['.', metadata]]
@@ -10,3 +10,13 @@ external:
     glob: '*.fasta'
     role: reference
     provenance: UniProt SwissProt human + cRAP (human_sp_crap.fasta), the lowres-benchmark Sage truth database (PREREG-lowres-defaults), copied from ibminode05:/scratch/kohlbach/lowres/data/fasta
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb
+    name_prefix: tabb-pepxml/
+    provenance: D. Tabb MSFragger 4.4.1 pepXMLs, label-free Orbitrap-MS2 set at 20 ppm (Drive zip sha256 83d9caa4..., received 2026-12-04, refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py (top hit, per-RAW target-decoy q on expect)
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-itms
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb
+    name_prefix: tabb-pepxml/
+    provenance: D. Tabb MSFragger 4.4.1 pepXMLs, label-free ion-trap-MS2 set at 0.5 Da (Drive zip sha256 2f8d1256..., received 2026-12-04, refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py (top hit, per-RAW target-decoy q on expect)

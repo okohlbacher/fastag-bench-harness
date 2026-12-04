@@ -1,0 +1,16 @@
+# D. Tabb's MSFragger 4.4.1 searches of PXD000865 (Wilhelm et al. 2014, ProteomicsDB draft human proteome; label-free
+# part, 1,080 RAWs), received 2026-12-04 (output/tabb-pepxml/KUSTER-PXD000865.md). Same recipe as the Pandey/CPTAC census
+# runs (tagyield-census, rt166-*): FASTag defaults + QC + -census, the 25 best tags per spectrum kept; FASTag release
+# v1.19.0 (FASTag-1.19.0-linux-x64.tar.gz, sha256 f46b3d5b...). Truth: tabb-pepxml/<run>.psms.tsv.gz (datasets/PXD000865.yaml).
+# Orbitrap (FTMS MS2, searched at 20 ppm) and ion-trap (ITMS MS2, searched at 0.5 Da) are separate benchmarks, never pooled.
+# Ion-trap set: the 25 RAWs with ITMS MS2 (zip PXD000865-Kuster-MSFragger-pepXMLs-labelfree-ITMS.zip); FASTag tags
+# them at 0.5 Da (-tolerance_by_analyzer on, the default).
+dataset: PXD000865
+fastag: ['1.19.0']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-kuster-itms.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_topn, psm_q: 0.01, tag_e: 0.01, features_arm: census, procs: 48}
+backend: kuster-28x8

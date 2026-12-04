@@ -1,4 +1,4 @@
-"""PSM tables from D. Tabb's MSFragger pepXMLs (PXD000561, Pandey), read straight out of the Drive zip.
+"""PSM tables from D. Tabb's MSFragger pepXMLs (PXD000561 Pandey, PXD001945 CPTAC, PXD000865 Kuster), read straight out of the Drive zip.
 
     python3 -I tabb_pepxml.py ZIP OUTDIR [--procs N]
 
