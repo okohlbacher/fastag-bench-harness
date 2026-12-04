@@ -53,6 +53,8 @@ IBMI node (it needs the Ceph manifests); the ssh backend starts workers from the
 | `tools/survey.py` | mirror vs PRIDE file list (read-only) |
 | `tools/fetch_plan.py` | missing files per data set, sizes, 3 TB / 8 TB stop rule, `pxd get --file-list` inputs |
 | `tools/tabb_pepxml.py` | PSM tables (top hit, decoy flag, per-RAW q) from Dave Tabb's pepXML zip, read in place |
+| `tools/tagyield_table.py` | SUMMARY.md rows of a tagyield_topn result (identified share, P(id \| tagged), top-N agreement, best-E AUC, Spearman over runs, runtime) and the two-bin PSM estimate with fixed rates; `--exclude` drops runs (mokapot env) |
+| `tools/kuster/run.sh` | one timed whole-set run per step (t0/t1, CPU sampler), tasks root kept for `evaluate` |
 | `tools/idprob.py` | identification probability from census features: per-feature AUC, held-out logistic and boosted models, calibration (numpy/pandas/sklearn: mokapot env) |
 | `tools/manifest.py` | `manifests/<ACC>.tsv`: file, size, checksum (`md5:` PRIDE or `sha256:`), role, path, status |
 | `tools/postfast/` | post-step speed-up: throughput driver (`run.sh`, pf-*/pb-* backends), `summary.py` (runs/h, identity vs the stored placement runs), `evalcheck.py` (two evaluator result folders identical) |
@@ -140,6 +142,7 @@ bench.py evaluate qc-561 --backend ibmi [--partial]
 | silac-067551 | PXD067551 | silac (new) | - | deposited FragPipe protein tables (K8/R10 assignments) |
 | tagyield-psms-pilot, tagyield-psms | PXD000561 | tagyield_psms (new) | - | Dave Tabb's MSFragger 4.4.1 pepXMLs (2205 runs; tools/tabb_pepxml.py: per-RAW target-decoy q on expect) |
 | tagyield-census, tagyield-census-cptac | PXD000561, PXD001945 | tagyield_topn (new; top-N agreement + per-spectrum features; models: tools/idprob.py) | - | Tabb MSFragger pepXMLs (Pandey 2205 runs, CPTAC 1425 runs) |
+| tagyield-kuster-pilot, -orbi, -itms (2026-12-04) | PXD000865 | tagyield_topn; table rows and out-of-sample two-bin estimate: tools/tagyield_table.py | - | Tabb MSFragger pepXMLs (Kuster label-free: 1055 Orbitrap-MS2, 25 ion-trap-MS2 runs; reported apart) |
 
 Evaluators that need pandas set `evaluate.python` (the mokapot env); system python3 on the nodes has none.
 Memory: a Sage BoneDB search takes ~400 GB; two in parallel on ibminode05 (1 TB) aborted one (rerun ok).

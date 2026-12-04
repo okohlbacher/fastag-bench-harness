@@ -1,6 +1,7 @@
 """The SUMMARY.md rows of a tagyield_topn result folder (Pandey, CPTAC, Kuster), plus the two-bin PSM estimate.
 
     python tagyield_table.py RESULT_DIR OUT_PREFIX [--rates NAME:P_TAGGED:P_UNTAGGED ...] [--t0 EPOCH --t1 EPOCH]
+                             [--exclude REGEX]
 
 RESULT_DIR: a `bench.py evaluate` folder of the tagyield_topn evaluator (features.tsv.gz, topn.tsv, timing.tsv).
 Definitions as tagyield_topn / idprob.py / psmcount.py (output/tabb-pepxml/SUMMARY.md, IDPROB.md, PSMCOUNT.md):
@@ -10,6 +11,9 @@ Definitions as tagyield_topn / idprob.py / psmcount.py (output/tabb-pepxml/SUMMA
   Spearman     over runs: tag yield (tagged / MS2) vs identified spectra, and vs identification rate
   two_bin      tagged x P(id | tagged) + untagged x P(id | untagged), rates fixed beforehand (--rates; e.g. all of
                Pandey for Orbitrap MS2, all of CPTAC for ion-trap MS2): out-of-sample, nothing is fitted here
+--exclude drops the runs whose name matches (e.g. the chymotrypsin digests of PXD000865); the top-N rows of the `all`
+denominator are then the per-run agreement of topn_per_run.tsv weighted by identified spectra (4-decimal rounding),
+the `e01` rows are left out, and runtime covers the remaining runs.
 Runtime from timing.tsv (FASTag process: wall, user+sys CPU, peak RSS; staging apart); the whole-set time from --t0/--t1.
 Writes OUT_PREFIX.table.tsv (metric, value), OUT_PREFIX.per_run.tsv and OUT_PREFIX.psmcount.tsv. Needs numpy, pandas,
 scipy, scikit-learn (mokapot env).
@@ -28,9 +32,12 @@ def auc(y, s):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("res"); ap.add_argument("out")
     ap.add_argument("--rates", nargs="*", default=[]); ap.add_argument("--t0", type=float); ap.add_argument("--t1", type=float)
+    ap.add_argument("--exclude")
     a = ap.parse_args()
+    keep = (lambda r: ~r.astype(str).str.contains(a.exclude, regex=True)) if a.exclude else (lambda r: r == r)
     d = pd.read_csv(os.path.join(a.res, "features.tsv.gz"), sep="\t", usecols=["run", "scan", "identified", "best_evalue"],
                     dtype={"run": "category"})
+    d = d[keep(d["run"])].copy(); d["run"] = d["run"].cat.remove_unused_categories()
     d["best_evalue"] = pd.to_numeric(d["best_evalue"], errors="coerce")
     d["tagged"] = (d["best_evalue"] <= 0.01).astype(int)
     d["score"] = (-np.log10(d["best_evalue"].where(d["best_evalue"] > 0))).fillna(-np.log10(20) - 1)
@@ -52,14 +59,22 @@ def main():
           ("spearman_tagyield_vs_identified", spearmanr(pr["tag_yield"], pr["identified"]).statistic),
           ("spearman_tagyield_vs_idrate", spearmanr(pr["tag_yield"], pr["id_rate"]).statistic),
           ("run_id_rate_median", pr["id_rate"].median()), ("run_tag_yield_median", pr["tag_yield"].median())]
-    tn = pd.read_csv(os.path.join(a.res, "topn.tsv"), sep="\t")
-    tn = tn[tn["arm"] == "census"]
-    for den in ("all", "e01"):
+    if a.exclude:
+        tp = pd.read_csv(os.path.join(a.res, "topn_per_run.tsv"), sep="\t")
+        tp = tp[(tp["arm"] == "census") & keep(tp["run"])]
         for N in (1, 5, 25):
-            r = tn[(tn["denominator"] == den) & (tn["N"] == N)].iloc[0]
-            T += [(f"agree_{den}_N{N}", r["agree"]), (f"chance_{den}_N{N}", r["chance"])]
+            for w in ("agree", "chance"):
+                v = pd.to_numeric(tp[f"all_{w}{N}"], errors="coerce").fillna(0)
+                T.append((f"{w}_all_N{N}", float((v * tp["identified"]).sum() / tp["identified"].sum())))
+    else:
+        tn = pd.read_csv(os.path.join(a.res, "topn.tsv"), sep="\t")
+        tn = tn[tn["arm"] == "census"]
+        for den in ("all", "e01"):
+            for N in (1, 5, 25):
+                r = tn[(tn["denominator"] == den) & (tn["N"] == N)].iloc[0]
+                T += [(f"agree_{den}_N{N}", r["agree"]), (f"chance_{den}_N{N}", r["chance"])]
     tm = pd.read_csv(os.path.join(a.res, "timing.tsv"), sep="\t")
-    tm = tm[tm["arm"] == "census"]
+    tm = tm[(tm["arm"] == "census") & keep(tm["run"])]
     T += [("fastag_version", ";".join(sorted(tm["fastag_version"].unique()))), ("threads", ";".join(map(str, sorted(tm["threads"].unique())))),
           ("wall_s_per_raw_mean", tm["wall_s"].mean()), ("cpu_s_per_raw_mean", tm["cpu_s"].mean()),
           ("stage_s_per_raw_mean", pd.to_numeric(tm["stage_s"], errors="coerce").mean()),
