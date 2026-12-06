@@ -4,7 +4,7 @@ identification-probability models (tools/idprob.py). PXD000561 (Pandey) and PXD0
 Truth as in tagyield_psms: `tabb-pepxml/<run>.psms.tsv.gz`; a spectrum is identified when its top MSFragger hit
 is a target at per-RAW target-decoy q <= evaluate.psm_q (0.01). Join on the Thermo scan number.
 FASTag: per task `tags.top.tsv.gz` (the first `post.top_tags.n` rows of each spectrum, FASTag's E-value order) and,
-when the arm ran with -census, `tags.census.tsv.gz`.
+when the arm ran with -census (-census_out auto from FASTag 1.21 on), `tags.census.tsv.gz`.
 
 Top-N agreement (either direction, I = L; a b-ion read is written reversed): a spectrum agrees at N when any of
 its N best rows occurs in the PSM peptide. Two denominators:

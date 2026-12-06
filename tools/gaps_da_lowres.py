@@ -13,6 +13,9 @@ and record.json (user/sys CPU of FASTag from wait4). `score` writes the gaps_da 
 ITMS runs (role empty and every MS2 ITMS by the analyzer map); tools/gaps_da_stats.py then pools them. `guard`
 compares two arms byte for byte: whole files for the FTMS guard runs, and the rows of FTMS spectra (analyzer map)
 in the mixed runs.
+
+For the gaps-da builds (FASTag 1.16.x) only: FASTag 1.21 removed -census (use -census_out auto, the same
+tags.census.tsv) and -gaps_da (no replacement), so a 1.21 binary exits 6 on this command line.
 """
 import gzip, json, math, os, re, subprocess, sys, time
 
