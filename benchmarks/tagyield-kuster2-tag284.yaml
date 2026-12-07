@@ -1,0 +1,17 @@
+# D. Tabb's complete MSFragger 4.4.1 searches of PXD000865 (Wilhelm et al. 2014, ProteomicsDB), received 2026-12-07
+# (Drive folder 14mta_r1908dGbWS-RBo9C1NpqxJBBZMm; refs/tabb-pepxml/download-2026-12-08/, MANIFEST.tsv): eight search sets,
+# FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3 (output/tabb-pepxml/KUSTER-PXD000865-v2.md).
+# Same recipe as tagyield-kuster-*: FASTag release 1.19.0, defaults + -qc_out + -census, the 25 best tags kept. The task
+# ids are content-addressed, so the 1,080 label-free RAWs reuse the tasks of tagyield-kuster-{orbi,itms} (no re-tagging);
+# tagyield-kuster2-tag284 tags the other 284 RAWs. Truth: tabb-2026-12-08/<run>.psms.tsv.gz (datasets/PXD000865.yaml).
+# This benchmark: tagging only (run + timing) of the 284 RAWs of FTMS-iTRAQ (47, of which 2520_F1_R1_P55510A08 is
+# unreadable and has no pepXML), FTMS-SILAC3 (9), FTMS-TMT (211) and ITMS-iTRAQ (17, .RAW). Evaluate per set.
+dataset: PXD000865
+fastag: ['1.19.0']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-kuster2-tag284.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_topn, psm_q: 0.01, tag_e: 0.01, features_arm: census, procs: 48, truth_prefix: tabb-2026-12-08/}
+backend: kuster-28x8

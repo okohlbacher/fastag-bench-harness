@@ -1,7 +1,8 @@
 """Top-N tag agreement with D. Tabb's MSFragger PSMs, plus the per-spectrum feature table for the
 identification-probability models (tools/idprob.py). PXD000561 (Pandey) and PXD001945 (CPTAC colon).
 
-Truth as in tagyield_psms: `tabb-pepxml/<run>.psms.tsv.gz`; a spectrum is identified when its top MSFragger hit
+Truth as in tagyield_psms: `<truth_prefix><run>.psms.tsv.gz` (evaluate.truth_prefix, default `tabb-pepxml/`; the
+complete PXD000865 searches of 2026-12-07 are `tabb-2026-12-08/`); a spectrum is identified when its top MSFragger hit
 is a target at per-RAW target-decoy q <= evaluate.psm_q (0.01). Join on the Thermo scan number.
 FASTag: per task `tags.top.tsv.gz` (the first `post.top_tags.n` rows of each spectrum, FASTag's E-value order) and,
 when the arm ran with -census, `tags.census.tsv.gz`.
@@ -14,6 +15,10 @@ its N best rows occurs in the PSM peptide. Two denominators:
         E <= tag_e count.
 Chance at N: the same rows against the peptide of another identified spectrum of the same run (scan-ordered
 list shifted by half), the rate a random peptide gives.
+
+evaluate.scan_analyzer {dir, keep} (optional): for runs that mix ion-trap and Orbitrap MS2, `<dir>/<run>.tsv` (scan,
+analyzer ITMS/FTMS, MS level) restricts both the identified spectra and the census rows to the MS2 scans of analyzer
+`keep`; runs without a file are used whole.
 
 Writes topn.tsv (pooled, per arm x N x denominator), topn_per_run.tsv, best_len.tsv (best-tag length x
 agreement per arm), features.tsv.gz (census arm: one row per census MS2 row, with `identified`), timing.tsv.
@@ -59,9 +64,25 @@ FEAT = ["rt", "n_peaks", "n_peaks_kept", "n_edges", "n_compl", "int_gini", "tic"
         "n_reported", "best_evalue", "best_len", "max_len", "res_cover", "tag_cover"]
 
 
+def scan_keep(sa, run):
+    """Scans of analyzer sa['keep'] (MS2 only) for a run with a map in sa['dir'], else None (use all)."""
+    p = os.path.join(sa["dir"], f"{run}.tsv") if sa else ""
+    if not p or not os.path.exists(p):
+        return None
+    out = set()
+    for line in open(p):
+        c = line.rstrip("\n").split("\t")
+        if len(c) >= 3 and c[2] == "2" and c[1] == sa["keep"]:
+            out.add(int(c[0]))
+    return out
+
+
 def one(job):
-    run, arm, tdir, truth, psm_q, tag_e, feat_dir = job
+    run, arm, tdir, truth, psm_q, tag_e, feat_dir, sa = job
     ids = read_psms(truth, psm_q)
+    keep = scan_keep(sa, run)
+    if keep is not None:
+        ids = {s: p for s, p in ids.items() if s in keep}
     tags = read_tags(os.path.join(tdir, "tags.top.tsv.gz"))
     scans = sorted(ids); k = len(scans) // 2
     cnt = {}
@@ -101,7 +122,10 @@ def one(job):
                 m = re.search(r"scan=(\d+)", c[ix["spectrum"]])
                 if not m:
                     continue
-                s = int(m.group(1)); rows = tags.get(s, [])
+                s = int(m.group(1))
+                if keep is not None and s not in keep:
+                    continue
+                rows = tags.get(s, [])
                 mlg = max((r[2] for r in rows if not r[3]), default=0)
                 ne = sum(1 for r in rows if r[1] <= tag_e)
                 o.write(f"{run}\t{s}\t{int(s in ids)}\t" + "\t".join(c[ix[x]] for x in FEAT) + f"\t{mlg}\t{ne}\n")
@@ -128,11 +152,11 @@ def evaluate(tasks, bm, ev, out, here):
     fdir = os.path.join(out, "features"); os.makedirs(fdir, exist_ok=True)
     jobs = []
     for t in sorted(tasks, key=lambda t: (t["params_name"], t["stem"])):
-        tr = man.get(f"tabb-pepxml/{t['stem']}.psms.tsv.gz")
+        tr = man.get(f"{ev.get('truth_prefix', 'tabb-pepxml/')}{t['stem']}.psms.tsv.gz")
         if not tr:
             raise SystemExit(f"{t['stem']}: no Tabb PSM table in the manifest")
         jobs.append((t["stem"], t["params_name"], t["out"], tr["path"], psm_q, tag_e,
-                     fdir if t["params_name"] == ev.get("features_arm", "census") else None))
+                     fdir if t["params_name"] == ev.get("features_arm", "census") else None, ev.get("scan_analyzer")))
     import importlib   # the harness loads this file by path; Pool needs the importable module's function
     worker = importlib.import_module("tagyield_topn").one
     with Pool(int(ev.get("procs", 48))) as p:

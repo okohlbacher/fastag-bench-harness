@@ -1,10 +1,10 @@
 accession: PXD000865
-title: Mass-spectrometry-based draft of the human proteome (Wilhelm et al. 2014, ProteomicsDB; 1,363 RAW)
+title: Mass-spectrometry-based draft of the human proteome (Wilhelm et al. 2014, ProteomicsDB; 1,364 RAWs)
 use_case: run QC, low-res ion-trap runs (lowres-benchmark), tag yield vs D. Tabb's MSFragger PSMs (tagyield-kuster-*)
 instrument: Thermo
-fetch: ['\.raw$', '\.zip$', '\.txt$']
-roles: [['\.raw$', run], ['\.zip$', truth], ['.', metadata]]
-runs: '\.raw$'
+fetch: ['(?i)\.raw$', '\.zip$', '\.txt$']   # 17 iTRAQ RAWs end in .RAW
+roles: [['(?i)\.raw$', run], ['\.zip$', truth], ['.', metadata]]
+runs: '(?i)\.raw$'
 external:
   - dir: /ceph/ibmi/abi/oliver/fastag-bench/refs/PXD000865
     glob: '*.fasta'
@@ -20,3 +20,43 @@ external:
     role: truth-tabb
     name_prefix: tabb-pepxml/
     provenance: D. Tabb MSFragger 4.4.1 pepXMLs, label-free ion-trap-MS2 set at 0.5 Da (Drive zip sha256 2f8d1256..., received 2026-12-04, refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py (top hit, per-RAW target-decoy q on expect)
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-labelfree
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-labelfree: 767 pepXMLs, Orbitrap MS2, stricttrypsin, 20 ppm (zip sha256 38132cd6..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-Chymo
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-Chymo: 168 pepXMLs, Orbitrap MS2, chymotrypsin FLWY/P, 20 ppm (zip sha256 9fe94b4b..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-LysC
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-LysC: 120 pepXMLs, Orbitrap MS2, lysc-p, 20 ppm (zip sha256 278d2319..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-iTRAQ
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-iTRAQ: 46 pepXMLs, Orbitrap MS2, iTRAQ4 144.102 fixed K + variable n-term, 20 ppm (zip sha256 fef7db20..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-SILAC3
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-SILAC3: 9 pepXMLs, Orbitrap MS2, no heavy K/R mods (light channel only), 20 ppm (zip sha256 73958fad..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-TMT
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-TMT: 211 pepXMLs, Orbitrap MS2, TMT 229.163 fixed K + variable n-term and S, 20 ppm; 1818_* FTMS scans only (zip sha256 0dd89e25..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/ITMS-iTRAQ
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set ITMS-iTRAQ: 17 pepXMLs, ion-trap MS2, iTRAQ4 as FTMS-iTRAQ, 0.5 Da (zip sha256 5625b019..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/ITMS-labelfree
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v2
+    name_prefix: tabb-2026-12-08/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set ITMS-labelfree: 25 pepXMLs, ion-trap MS2, stricttrypsin, 0.5 Da (zip sha256 5b75883b..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
