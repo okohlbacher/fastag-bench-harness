@@ -122,8 +122,8 @@ MA10130C 2; `screen/PXD042233-unparsed-instruments.txt`, `pxd042233_unparsed.py`
 
 **PXD042233 is excluded by item 3 of the rule:** `exclude-psmv2.tsv` lists it as "prereg", because the 2026-12-02
 alkylation db-free prescreen (`output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv`, draw rank 9566,
-"no_keyword") names it. That prescreen read PRIDE metadata only; no file of PXD042233 was ever fetched or read
-(touched files 0), and no other tree names it. Whether such a metadata-only mention spends a data set is an owner
+"no_keyword") names it. That prescreen read PRIDE metadata only; no data file of PXD042233 was ever fetched or
+read (touched files 0; only its PRIDE file list was read, by this screen), and no other tree names it. Whether such a metadata-only mention spends a data set is an owner
 decision (AMENDMENT-A5L-draft.md, question Q2). Without it, no longitudinal QC series is eligible in PRIDE under
 this rule and R1 (narrow reading of "performance"; the wide reading adds only the method studies listed above).
 
