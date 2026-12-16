@@ -58,7 +58,9 @@ date, file names, sizes and file categories); no result file, SDRF or spectrum o
 - Implementation: `screen_a5l.py` (stage 1 on the listing, stage 2 on each stage-1 project's file list, fetched
   10:26:57-10:44:25; sha256 in `screen/filelists-2026-12-16.SHA256SUMS`). Listing page sha256 in
   `screen/listing-2026-12-16.SHA256SUMS`; per-project verdicts in `screen/stage1.tsv` and
-  `screen/candidates-rule.tsv` (written 10:43:01 and 10:44:25).
+  `screen/candidates-rule.tsv` (first written 10:43:01 and 10:44:25 by an earlier script version; the committed
+  copies were regenerated at 14:00:04 with the committed script, same rows and verdicts, see "Corrections after
+  review").
 - 98 projects have a QC word, a standard digest and an S1-S3 instrument; 83 pass stage 1; **none passes stage 2**.
   The QC word also matches biology ("protein quality control"), so most stage-1 projects are not QC series; stage 2
   (≥ 15 standard runs over ≥ 28 days with a search output) removes them.
@@ -66,7 +68,8 @@ date, file names, sizes and file categories); no result file, SDRF or spectrum o
   search of step 1; the listing is a superset of any keyword search, so no keyword hit can be missed. Five keyword
   queries were also run and saved (10:35:06-10:35:40: `longitudinal`, `HeLa QC`, `system suitability`,
   `QC standard`, `instrument performance`; sha256 in `screen/keyword-queries-2026-12-16.SHA256SUMS`), not the 12
-  of step 1, and `QC standard` is not in the list. They decide nothing. One of them (`instrument performance`) is
+  of step 1, and two of them are not in its list verbatim (`longitudinal`: the list has `longitudinal quality
+  control`; `QC standard`: it has `quality control standard`). They decide nothing. One of them (`instrument performance`) is
   the source of the near misses PXD048836, PXD048839 and PXD048840 (MPC Bochum, an A549 standard on Velos Plus,
   Q Exactive HF and Exploris 480: 10 raw files each), which are not in the listing screen's stage 1 (no standard
   digest word of the rule).
@@ -137,9 +140,20 @@ this rule and R1 (narrow reading of "performance"; the wide reading adds only th
 - One instrument-group count: 31 groups with a numeric serial, plus 432 runs of 5 instruments with an alphanumeric
   serial (the "32" in `candidates-R1.tsv` is 31 + 1 unnamed group). Earlier text said 30.
 - `screen/stage1.tsv` and `screen/candidates-rule.tsv` were written by an earlier, uncommitted version of
-  `screen_a5l.py` (shorter "excluded" text, no `whole_project_qc` and `series_group` columns). They are now
-  regenerated with the committed script on the same listing and file lists: same rows, same verdicts; only the
-  "excluded" text and the two columns differ. `screen/candidates-R1.tsv` was already the committed script's output
+  `screen_a5l.py` (shorter "excluded" text; `candidates-rule.tsv` also lacked the `whole_project_qc` and
+  `series_group` columns, which `stage1.tsv` never had). They are now regenerated with the committed script on the
+  same listing and file lists (14:00:04): same rows, same verdicts; `stage1.tsv` differs only in the "excluded"
+  text (44 of 98 rows), `candidates-rule.tsv` in that text and the two columns. `screen/candidates-R1.tsv` was already the committed script's output
   (byte-identical on rerun).
 - Step 1 as run and the "performance" reading are now stated, with the sensitivity result (see "Result of the
   rule").
+
+## Corrections, round 3 (2026-12-16)
+
+- "Result of the rule": the times 10:43:01 and 10:44:25 are those of the first outputs; the committed
+  `stage1.tsv` and `candidates-rule.tsv` are the 14:00:04 regeneration.
+- Step 1 as run: `longitudinal` is not in the keyword list verbatim either (it has `longitudinal quality control`),
+  besides `QC standard`. No outcome changes.
+- Regenerated files: only `candidates-rule.tsv` lacked the two columns. The first `stage1.tsv` (10:43:01) has the
+  same columns as the committed one and differs only in the "excluded" text.
+- The pre-search rule (steps 1-6) is unchanged.
