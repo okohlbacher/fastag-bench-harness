@@ -9,26 +9,39 @@
 - As for S1 at G5, the S3 pass is a held-out number but does not make the anchored use "tested" for timsTOF: that
   description rests on C1. No default, no mzQC term, `validated` stays 0.
 
-Protocol of this rerun: `DEVIATION-S3-rerun.md`, committed (7915f43) before any FASTag 1.18.1 or Sage run on a study
-run. Anchor tables committed (c4438ef) before any FASTag run on a predicted S3 run. Score: `g5/score/`, run once.
+Protocol of this rerun: `DEVIATION-S3-rerun.md`, committed (7915f43, 10:20:19) before any header check, Sage or
+FASTag run on a study run. It came after the development-data identity check (1.18.1 on 5 development mzML,
+10:14:40-10:14:53), whose result was known when the note was written (corrected in the note). Anchor tables
+committed (c4438ef) before any FASTag run on a predicted S3 run. Score: `g5/score/`, run once.
 
 ## What changed and what did not
 
 - Binary on the 36 S3 runs: FASTag 1.18.1 (release tarball sha256 bfec3a1e…adcf, `FASTag.bin` 27ca936f…1ee2).
   Everything else as frozen: run list, committed truth, command, `psm_anchor-b710427c.py` with defaults, scorer.
   The S1, S2, SE and S5 rows are the committed G5 rows.
-- Operational: dax instead of data; downloads by `pxd --root` (private root on dax scratch, PRIDE MD5) and the
-  frozen file list's SHA-1 (36/36 ok); conda-forge p7zip 16.02 for the `.zip` runs; Sage 0.14.7 run again because
-  the original results were deleted with the study tree.
+- The full b710427c..v1.18.1 diff also moves OpenMS (develop `70cebcd144`, 2026-11-02, to develop `db4a504491`,
+  2026-12-02, plus the mzQC reader, pinned commit `8024a93964`). The identity checks below cover it.
+- Operational: dax instead of data; downloads by `pxd --root` (private root on dax scratch): PRIDE MD5 ok and size
+  equal to the frozen file list on 36/36 (`g5/md5-check.tsv`). The frozen file list has no SHA-1 for any of the 36
+  files, so `link_verify.py`'s SHA-1 step was skipped (size only); the frozen `fetch_psmv2.py` has the same silent
+  skip, which made G3's "PRIDE SHA-1 checked" a size check for every S1-S3 file it downloaded (96 scored S1-S3 runs
+  have no SHA-1 in the lists, `g5/filelist-sha1.tsv`). conda-forge p7zip 16.02 for the `.zip` runs; Sage 0.14.7 run
+  again because the original results were deleted with the study tree.
 
-## Checks (all passed; `checks/`, `g5/bin-check.tsv`)
+## Checks (all passed)
+
+Files: `checks/identity-dev.tsv`, `checks/identity-s3.tsv`, `g5/truth-check.tsv`, `g5/bin-check.tsv`,
+`g5/md5-check.tsv`. `checks/truth-check.tsv` is the snapshot committed with the anchor tables (c4438ef): 35/36,
+because PXD064202 `220826_Jc2_1_Astro_Slot1-45_1_2452` was not yet downloaded and searched. The final check is
+`g5/truth-check.tsv`, 36/36.
 
 | Check | Result |
 |---|---|
 | Development mzML, b710427c vs 1.18.1 (5 runs: PXD003531, PXD014764, PXD040407, PXD004541, PXD010783), frozen command and `-qc_psm_calibration` with two G4 tables | `tags.tsv`, `tags.census.tsv`, `qc.tsv` and both anchored `qc.tsv` identical apart from the version rows (25/25 files) |
 | Two S3 anchor runs (PXD064672, PXD063434), b710427c vs 1.18.1 | census and tags byte-identical; only the `psm_estimate*` rows differ (n/a → a value) |
 | FASTA files | sha256 equal to G3 (`g3/SHA256SUMS-proteomes`): human, mouse from the v1 FASTA directory, UP000230709 rebuilt from UniProt 2026_04 |
-| Sage rerun vs committed truth | identified count equal on 36/36 runs |
+| Inputs (pxd catalog) | PRIDE MD5 ok and size equal to the frozen file list on 36/36 (the list carries no SHA-1) |
+| Sage rerun vs committed truth (`g5/truth-check.tsv`) | identified count equal on 36/36 runs |
 | Census bins of 1.18.1 + rerun Sage vs committed G5 bins (n_ms2, n_sparse, n_tn, n_un, obs_join, y_tn, y_un, y_sp) | equal on 36/36 runs |
 | FASTag anchored number vs recomputation from the bins (scorer check) | 51 rows, max rel. diff 0 |
 
@@ -55,3 +68,15 @@ run. Anchor tables committed (c4438ef) before any FASTag run on a predicted S3 r
 
 dax:/scratch/kohlbach/w1216-psm-v2/ (~244 GB: private pxd root 112 GB, unpacked runs and Sage/FASTag work). Nothing
 deleted. It can go to `.to-delete-<date>` once this result is accepted.
+
+## Corrections after review (2026-12-16)
+
+- The input check named the frozen file list's SHA-1 (36/36). The list has no SHA-1 for these files; only size was
+  compared there. The integrity evidence is pxd's PRIDE MD5, now recorded per file (`md5_check.py`,
+  `g5/md5-check.tsv`: 36/36). The frozen `fetch_psmv2.py` has the same silent skip (`g5/filelist-sha1.tsv`).
+- The checks pointed at `checks/`, whose `truth-check.tsv` is the 35/36 snapshot from c4438ef. They now point at
+  `g5/truth-check.tsv` (36/36).
+- The protocol line now says that the development-data identity check ran before the deviation note, and the OpenMS
+  move inside b710427c..v1.18.1 is named. The helper scripts that ran on dax (`identity_dev.sh`, `fetch_s3.sh`,
+  `fetch_s3_rev.sh`, `driver_sage.sh`) are committed verbatim.
+- No number or verdict changed.

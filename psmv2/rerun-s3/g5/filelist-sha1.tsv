@@ -1,0 +1,6 @@
+set	list_checksum	runs
+S1	no sha1	36
+S2	no sha1	24
+S3	no sha1	36
+S5	sha1	12
+SE	sha1	15
