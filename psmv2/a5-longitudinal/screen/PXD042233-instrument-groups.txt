@@ -1,0 +1,33 @@
+raw 7444 unparsed 432
+('Q-Exactive-HF-X-Orbitrap', '6070') 564 2017-12-13 2020-06-02 902 d 2.61 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6071') 542 2017-12-14 2020-02-21 799 d 2.5 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6075') 515 2017-11-15 2019-12-17 762 d 2.47 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6101') 458 2018-01-26 2019-12-20 693 d 2.62 GB/run
+('Q-Exactive-HF-Orbitrap', '207') 412 2015-01-07 2017-09-11 978 d 2.11 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6096') 395 2018-01-26 2019-12-17 690 d 2.39 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6078') 393 2017-12-08 2020-01-01 754 d 2.4 GB/run
+('Q-Exactive-HF-Orbitrap', '147') 383 2015-01-05 2017-07-31 938 d 2.06 GB/run
+('Q-Exactive-Orbitrap', '1') 353 2013-04-03 2013-12-30 271 d 1.28 GB/run
+('Q-Exactive-HF-Orbitrap', '143') 332 2015-01-26 2018-01-14 1084 d 1.85 GB/run
+('Q-Exactive-HF-Orbitrap', '204') 319 2015-01-06 2018-01-15 1105 d 1.87 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6011') 277 2018-01-05 2019-12-20 714 d 2.96 GB/run
+('Q-Exactive-HF-Orbitrap', '206') 274 2015-01-01 2017-06-22 903 d 2.14 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6073') 260 2018-01-09 2019-10-29 658 d 2.56 GB/run
+('Q-Exactive-HF-Orbitrap', '1') 255 2015-01-05 2017-08-22 960 d 2.0 GB/run
+('Q-Exactive-HF-Orbitrap', '148') 228 2015-01-07 2016-11-21 684 d 1.84 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6016') 219 2017-08-03 2019-10-18 806 d 2.68 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6004') 208 2017-09-13 2019-12-28 836 d 2.44 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6028') 95 2019-04-18 2019-10-26 191 d 2.8 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6025') 69 2019-04-16 2019-10-29 196 d 2.68 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6044') 69 2019-04-18 2019-10-21 186 d 2.96 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6324') 68 2019-04-23 2019-10-26 186 d 2.58 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6022') 64 2019-04-17 2019-10-28 194 d 2.57 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6013') 55 2019-04-18 2019-10-25 190 d 2.76 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6043') 55 2019-04-16 2019-10-22 189 d 2.58 GB/run
+('Q-Exactive-HF-X-Orbitrap', '6023') 38 2019-04-18 2019-10-24 189 d 2.64 GB/run
+('Exactive-Series-Orbitrap', '6004') 36 2018-10-24 2018-10-26 2 d 1.6 GB/run
+('Orbitrap-Exploris-480_Invalid_SN', '0001') 34 2020-01-08 2020-07-08 182 d 2.71 GB/run
+('Q-Exactive-HF-Orbitrap', '2612') 30 2016-12-22 2017-04-25 124 d 2.0 GB/run
+('Q-Exactive-Plus-Orbitrap', '1') 9 2013-11-05 2013-12-25 50 d 1.86 GB/run
+('Q-Exactive-Plus-Orbitrap', '143') 3 2015-01-05 2015-01-16 11 d 2.25 GB/run
+['pride_metadata.csv', 'mq_summaries.csv', 'Experimental-Design.sdrf.tsv', 'UP000005640_9606.fasta', 'UP000005640_9606_additional.fasta', 'contaminants.fasta', 'maxquant_parameters.csv', 'peptides_aggregated.zip', 'proteinGroups_single_dumps.zip', 'precursors_single_dumps.zip', 'geneGroups_aggregated.zip', 'precursors_aggregated.zip', 'peptides_single_dumps.zip', 'PXD042233_community_annotated.sdrf.tsv']
