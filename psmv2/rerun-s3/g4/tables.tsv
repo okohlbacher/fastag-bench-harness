@@ -1,0 +1,7 @@
+set	pxd	class	status	table	sha256	message
+S3	PXD063231	timsTOF	refused			the anchor runs have no identified spectrum (all decoys, q above --fdr, or an empty list): a table from them would estimate 0 for every run
+S3	PXD063397	timsTOF	ok	anchors/PXD063397.psm_calibration.tsv	d6d34899a06e9bbc88049cf5693fe2ec545c0f48da1b1d2f8ceb3db45c9cb470	anchors/PXD063397.psm_calibration.tsv: timsTOF p_tagged 0.6358 p_untagged 0.3439 p_sparse 0.0000 from 3 run(s)
+S3	PXD063434	timsTOF	ok	anchors/PXD063434.psm_calibration.tsv	67340a5cca360d4df795daed8461c58a7e30d79068e3331358844dc8bc740d92	anchors/PXD063434.psm_calibration.tsv: timsTOF p_tagged 0.5571 p_untagged 0.3420 p_sparse 0.0000 from 3 run(s)
+S3	PXD064202	timsTOF	ok	anchors/PXD064202.psm_calibration.tsv	a12f90e8ab88dc8b366322c7d2c7bed4cd4212ddd6bdc6f9b9d89c0b335cf3c3	anchors/PXD064202.psm_calibration.tsv: timsTOF p_tagged 0.4744 p_untagged 0.2669 p_sparse 0.0000 from 3 run(s)
+S3	PXD064272	timsTOF	refused			the anchor runs have no identified spectrum (all decoys, q above --fdr, or an empty list): a table from them would estimate 0 for every run
+S3	PXD064672	timsTOF	ok	anchors/PXD064672.psm_calibration.tsv	bc538d3e8f23d94bfdf409cb020adb5c5280af997f92f022c64d4b533c647502	anchors/PXD064672.psm_calibration.tsv: timsTOF p_tagged 0.6994 p_untagged 0.4087 p_sparse 0.0000 from 3 run(s)

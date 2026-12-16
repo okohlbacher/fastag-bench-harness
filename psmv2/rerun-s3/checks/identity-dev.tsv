@@ -1,0 +1,26 @@
+run	file	identical	diff_rows_excl_version	differing_keys
+20130611_QE3_UPLC10_CFR_SA_OC_T_NO_03_01_01	tags.census.tsv	yes		
+20130611_QE3_UPLC10_CFR_SA_OC_T_NO_03_01_01	tags.tsv	yes		
+20130611_QE3_UPLC10_CFR_SA_OC_T_NO_03_01_01	qc.tsv	yes	0	
+20130611_QE3_UPLC10_CFR_SA_OC_T_NO_03_01_01	qc-anch-PXD078552.tsv	yes	0	
+20130611_QE3_UPLC10_CFR_SA_OC_T_NO_03_01_01	qc-anch-PXD067838.tsv	yes	0	
+20190412_KEH_HF_SA_ANW_R11_100419_CNOT_R1_f008	tags.census.tsv	yes		
+20190412_KEH_HF_SA_ANW_R11_100419_CNOT_R1_f008	tags.tsv	yes		
+20190412_KEH_HF_SA_ANW_R11_100419_CNOT_R1_f008	qc.tsv	yes	0	
+20190412_KEH_HF_SA_ANW_R11_100419_CNOT_R1_f008	qc-anch-PXD078552.tsv	yes	0	
+20190412_KEH_HF_SA_ANW_R11_100419_CNOT_R1_f008	qc-anch-PXD067838.tsv	yes	0	
+Hog1p_WT_Rep3_Chymo_5uL	tags.census.tsv	yes		
+Hog1p_WT_Rep3_Chymo_5uL	tags.tsv	yes		
+Hog1p_WT_Rep3_Chymo_5uL	qc.tsv	yes	0	
+Hog1p_WT_Rep3_Chymo_5uL	qc-anch-PXD078552.tsv	yes	0	
+Hog1p_WT_Rep3_Chymo_5uL	qc-anch-PXD067838.tsv	yes	0	
+HF1_201501212_GM_RJ1511D_TMT10_hpHRP_DMSO1_2p5ug_4uL_fr02	tags.census.tsv	yes		
+HF1_201501212_GM_RJ1511D_TMT10_hpHRP_DMSO1_2p5ug_4uL_fr02	tags.tsv	yes		
+HF1_201501212_GM_RJ1511D_TMT10_hpHRP_DMSO1_2p5ug_4uL_fr02	qc.tsv	yes	0	
+HF1_201501212_GM_RJ1511D_TMT10_hpHRP_DMSO1_2p5ug_4uL_fr02	qc-anch-PXD078552.tsv	yes	0	
+HF1_201501212_GM_RJ1511D_TMT10_hpHRP_DMSO1_2p5ug_4uL_fr02	qc-anch-PXD067838.tsv	yes	0	
+KristenJeff_p53_mod_AspN_03_02_07	tags.census.tsv	yes		
+KristenJeff_p53_mod_AspN_03_02_07	tags.tsv	yes		
+KristenJeff_p53_mod_AspN_03_02_07	qc.tsv	yes	0	
+KristenJeff_p53_mod_AspN_03_02_07	qc-anch-PXD078552.tsv	yes	0	
+KristenJeff_p53_mod_AspN_03_02_07	qc-anch-PXD067838.tsv	yes	0	

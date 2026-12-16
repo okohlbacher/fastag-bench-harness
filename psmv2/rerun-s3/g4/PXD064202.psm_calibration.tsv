@@ -1,0 +1,8 @@
+# FASTag PSM estimate calibration, anchored (tools/psm_anchor.py) on 3 searched run(s) of class timsTOF; base table psm_calibration_v2.tsv.
+# Holds for runs like the anchors (same lab, instrument, method and database); not validated.
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 220826_AGc1_2_Astro_Slot2-15_1_2478.d): MS2 155632, identified 44255, tagged 49976 (21249 identified), untagged 105556 (23006), near-empty 100 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 220826_ATc1_3_Astro_Slot1-36_1_2442.d): MS2 119362, identified 31657, tagged 33757 (13063 identified), untagged 85474 (18594), near-empty 131 (0)
+# anchor: tags.census.tsv.gz + results.sage.tsv.gz (Sage file 220826_ATc2_3_iPSC_Slot1-34_1_2439.d): MS2 175230, identified 71768, tagged 49258 (28780 identified), untagged 125857 (42988), near-empty 115 (0)
+# version: anchor-timsTOF-3runs-0d06f5ab
+class	p_tagged	p_untagged	p_sparse	sparse_peaks	factor	validated	min_tag_yield	min_median_peaks	min_ms2_time_span	min_ms2	max_ms1_ms2	source
+timsTOF	0.474408	0.266934	0.000000	15	2.8	0	0.02159	-	-	-	-	anchor: 3 run(s) of the user's lab; QC limits from psm_calibration_v2.tsv
