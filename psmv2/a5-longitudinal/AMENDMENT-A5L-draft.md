@@ -1,7 +1,9 @@
 # AMENDMENT-A5L (DRAFT, not approved, not frozen): the anchored PSM estimate on longitudinal QC series
 
 Status: draft for the owner, 2026-12-16. Nothing of it has run. No spectrum, search result or metadata file inside
-the candidate project has been opened. It becomes a protocol only when the owner approves it and it is frozen.
+the candidate project has been opened; its PRIDE file list (names, sizes, categories) has been read, and the
+selection rule's revision R1 was written after that (SELECTION-RULE-A5L.md, "Revision R1"). It becomes a protocol
+only when the owner approves it and it is frozen.
 
 ## 1. Why
 
@@ -21,9 +23,11 @@ lab's later QC runs of the same standard and LC method is within 15 % (median ab
 ## 3. Data
 
 - Source: PXD042233, "Large collection of HeLa LFQ quality control and maintenance runs" (7,444 HeLa QC raw files
-  2013-2020, 30 instrument groups by file name, a MaxQuant output per raw file). It is the only PRIDE project that
-  passes the A5-L rule with revision R1 (`screen/candidates-R1.tsv`); it is excluded today only because the
-  2026-12-02 alkylation prescreen names it (question Q2).
+  2013-2020, a MaxQuant output per raw file). By file name: 31 instrument groups with a numeric serial, plus 432
+  runs of 5 instruments with an alphanumeric serial that the grouping pattern does not parse (not candidates under
+  this draft; the largest, 226 runs, would not rank among the 6 picked below anyway). It is the only PRIDE project
+  that passes the A5-L rule with revision R1 (`screen/candidates-R1.tsv`; with the narrow reading of "performance",
+  question Q0); it is excluded today only because the 2026-12-02 alkylation prescreen names it (question Q2).
 - Series: an instrument group (file-name token `<model>_<number>`, e.g. `Q-Exactive-HF-X-Orbitrap_6070`).
   Groups ordered by run count (`screen/PXD042233-instrument-groups.txt`); the first two of different models are the
   series, the next 4 the reserves. With today's file list: QE HF-X 6070 (564 runs) and QE HF 207 (412 runs); reserves
@@ -70,6 +74,14 @@ lab's later QC runs of the same standard and LC method is within 15 % (median ab
 
 ## 7. Owner questions (recommended answer first)
 
+- **Q0. Approve revision R1 of the selection rule itself?** R1 was written after the rule found nothing and after
+  PXD042233's file list had been broken down by instrument; its file-name pattern comes from that breakdown, so R1
+  was built around the one project it admits. It is metadata only and its three changes (whole-project QC titles,
+  yyyy_mm_dd dates, one series per instrument token) follow the rule's intent, but it is not a blind rule. Approve it together with the
+  narrow reading of the QC word "performance (monitoring)" (= "performance monitoring", "instrument
+  performance"), which is the reading the screen used; read as bare "performance", the rule also admits three
+  method studies (PXD055252, PXD029269; PXD062536 pending), none a QC stream. Recommended: approve both and state
+  in the frozen amendment that R1 is post hoc. If not, A5-L has no QC series.
 - **Q1. Approve A5-L as a new preregistered test?** Recommended: yes. It is the test the psm-v2 result asked for,
   and the data cost is small (2 × 15 runs of ~2.5 GB, plus reserves).
 - **Q2. Does a mention in a metadata-only prescreen list spend a data set?** PXD042233 appears only in the
@@ -84,3 +96,10 @@ lab's later QC runs of the same standard and LC method is within 15 % (median ab
 - **Q5. Window: 8 weeks from the first eligible run (primary) and the full span (descriptive)?** Recommended: yes.
   A QC stream changes columns and gradients over months; 8 weeks keeps one LC setup likely without reading the
   lab's metadata before the freeze.
+
+## Corrections after review (2026-12-16)
+
+- The instrument-group count is now one count (31 with a numeric serial, plus 432 runs of 5 instruments that the
+  pattern does not parse; `candidates-R1.tsv`'s "32" counts those as one unnamed group). The draft said 30.
+- The status line now says that PXD042233's file list was read and that R1 came after it; Q0 asks the owner to
+  approve R1 itself, with the narrow reading of "performance".

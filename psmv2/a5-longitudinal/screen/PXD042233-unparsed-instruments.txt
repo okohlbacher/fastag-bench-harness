@@ -1,0 +1,6 @@
+raw 7444 unparsed 432 instruments 5
+Orbitrap-Fusion-Lumos_FSN20115 226
+Orbitrap-Exploris-480_MA10132C 105
+Orbitrap-Exploris-480_MA10134C 67
+Orbitrap-Exploris-480_MA10215C 32
+Orbitrap-Exploris-480_MA10130C 2

@@ -1,54 +1,54 @@
 pxd	submitted	sets	instruments	excluded	v1_lab	stage1	stage1_why	title
-PXD086822	2026-11-04	S1	Q Exactive	prereg	0	fail	DIA/targeted word	Prioritized mass spectrometry increases the depth, sensitivity and data completeness of single-cell proteomics (pSCoPE)
+PXD086822	2026-11-04	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	fail	DIA/targeted word	Prioritized mass spectrometry increases the depth, sensitivity and data completeness of single-cell proteomics (pSCoPE)
 PXD085738	2026-10-16	S3	timsTOF Pro 2		0	fail	DIA/targeted word	PhosView : An Integrated and Interactive Tool for Quantitative Proteomics and Phosphoproteomics Analysis
 PXD082271	2026-08-06	S1	Q Exactive HF	v1-study	0	pass		Chemical profiling and in vitro cytotoxicity assessment of commercial Red Yeast Rice ingredients
-PXD081218	2026-07-17	S1,S3	Orbitrap Exploris 480 ; Orbitrap Eclipse ; timsTOF HT	prereg	0	pass		LC-MS/MS analysis of terminating spliceosomes
+PXD081218	2026-07-17	S1,S3	Orbitrap Exploris 480 ; Orbitrap Eclipse ; timsTOF HT	prereg (output/wave-2026-12-02/silac3/prereg/listing/lf-timstof-page0.json; files touched 0)	0	pass		LC-MS/MS analysis of terminating spliceosomes
 PXD080687	2026-07-07	S3	timsTOF Pro 2		0	fail	DIA/targeted word	Identifying novel targets of the SUMO-targeted Ubiquitin ligase Uls2
-PXD080370	2026-06-30	S1	Orbitrap Eclipse	prereg	0	fail	DIA/targeted word	Human HEMK1 methylates all mitochondrial release factors and is required for mitochondrial function under stress conditions
+PXD080370	2026-06-30	S1	Orbitrap Eclipse	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	fail	DIA/targeted word	Human HEMK1 methylates all mitochondrial release factors and is required for mitochondrial function under stress conditions
 PXD073587	2026-01-26	S2	LTQ Orbitrap Velos		0	pass		Phosphorylation patterns of pre-ribosomal proteins associated with exosome subunits
 PXD072209	2025-12-19	S1	Q Exactive HF		0	pass		The mitochondrial cohibitin complex facilitates the biogenesis of inner membrane proteins - Data set 3 - whole cell proteome
 PXD072159	2025-12-18	S1,S2	LTQ ; Q Exactive HF		0	pass		The mitochondrial cohibitin complex facilitates the biogenesis of inner membrane proteins - Aim11-HA IP-MS
 PXD072112	2025-12-17	S1	Q Exactive HF		0	pass		The mitochondrial cohibitin complex facilitates the biogenesis of inner membrane proteins - ODC1-proxiome
-PXD071678	2025-12-07	S1,S3	Orbitrap Eclipse ; timsTOF HT	prereg	0	pass		Evolutionarily conserved spliceosome-exosome pathway in nuclear mRNA surveillance
-PXD070747	2025-11-14	S3	timsTOF SCP	prereg	0	fail	DIA/targeted word	Propionic acid outperforms formic and acetic acid in MS sensitivity for high-flow reversed-phase LC-MS bottom-up proteomics
+PXD071678	2025-12-07	S1,S3	Orbitrap Eclipse ; timsTOF HT	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		Evolutionarily conserved spliceosome-exosome pathway in nuclear mRNA surveillance
+PXD070747	2025-11-14	S3	timsTOF SCP	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/records/PXD069554.json; files touched 0)	0	fail	DIA/targeted word	Propionic acid outperforms formic and acetic acid in MS sensitivity for high-flow reversed-phase LC-MS bottom-up proteomics
 PXD067852	2025-08-28	S2	LTQ Orbitrap		0	pass		CRISPR activation of the ribosome-associated quality control factor ASCC3 ameliorates fragile X syndrome phenotypes in mice
-PXD065625	2025-06-30	S1	Q Exactive HF	prereg	0	pass		Periplasmic Protein Quality Control at Atomic Level in Live Cells
-PXD065392	2025-06-24	S1	Orbitrap Exploris 480	prereg	0	pass		A large-scale map of transient and constitutive interactors of human TOM complex enabled by crosslinking
-PXD064520	2025-06-02	S1	Q Exactive HF-X	prereg	0	pass		Identification of binding partners of the purified TOM complex from HEK293T cells
+PXD065625	2025-06-30	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Periplasmic Protein Quality Control at Atomic Level in Live Cells
+PXD065392	2025-06-24	S1	Orbitrap Exploris 480	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/records/PXD064520.json; files touched 0)	0	pass		A large-scale map of transient and constitutive interactors of human TOM complex enabled by crosslinking
+PXD064520	2025-06-02	S1	Q Exactive HF-X	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		Identification of binding partners of the purified TOM complex from HEK293T cells
 PXD063340	2025-04-25	S1	Orbitrap Exploris 480		0	fail	DIA/targeted word	Time resolved DIA MS analysis of FZO1 depletion in s. cerevisiae
 PXD062600	2025-04-04	S1	Q Exactive HF		0	pass		Dysfunctional mitochondria trap proteins in the intermembrane space - Data set 4: AP-MS for Apj1, Pwp2 and Utp18
 PXD062321	2025-03-27	S1	Orbitrap Eclipse		0	pass		Structural ubiquitin contributes to K48 linkage-specificity of the HECT ligase Tom1
-PXD059828	2025-01-15	S1	Orbitrap Fusion Lumos	prereg	0	fail	DIA/targeted word	Prevention of mitochondrial proteotoxicity by formation of a chaperone-dependent protective shell around aggregated polypeptides
-PXD057245	2024-10-28	S1	Q Exactive HF	prereg	0	pass		Dysfunctional mitochondria trap proteins in the intermembrane space - Data set 1: proximity labelling
-PXD056318	2024-09-27	S1	Orbitrap Exploris 480	prereg	0	fail	DIA/targeted word	Cycloheximide time course in WT and AFG3L2 knockout HeLa cells
-PXD054381	2024-07-30	S1	Q Exactive HF	prereg	0	pass		Dysfunctional mitochondria trap proteins in the intermembrane space - Data set 5: MRP17 - AP-MS
-PXD051747	2024-04-25	S1	Q Exactive	prereg	0	pass		Quantitative proteome profiling of parental cell lines used in the RESOLUTE project (https://re-solute.eu).
+PXD059828	2025-01-15	S1	Orbitrap Fusion Lumos	prereg (output/wave-2026-12-02/silac3/prereg/pride_silac_candidates.tsv; files touched 0)	0	fail	DIA/targeted word	Prevention of mitochondrial proteotoxicity by formation of a chaperone-dependent protective shell around aggregated polypeptides
+PXD057245	2024-10-28	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Dysfunctional mitochondria trap proteins in the intermembrane space - Data set 1: proximity labelling
+PXD056318	2024-09-27	S1	Orbitrap Exploris 480	prereg (output/wave-2026-12-02/silac3/prereg/listing/silac-page0.json; files touched 0)	0	fail	DIA/targeted word	Cycloheximide time course in WT and AFG3L2 knockout HeLa cells
+PXD054381	2024-07-30	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Dysfunctional mitochondria trap proteins in the intermembrane space - Data set 5: MRP17 - AP-MS
+PXD051747	2024-04-25	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Quantitative proteome profiling of parental cell lines used in the RESOLUTE project (https://re-solute.eu).
 PXD049970	2024-02-20	S1	Orbitrap Fusion		0	pass		Carrier protein-enabled host cell proteome analysis (CP-HCP) with integrated isobaric tag interference filtering
-PXD047499	2023-12-04	S1	Q Exactive HF	prereg	0	pass		Doa10/MARCH6 architecture interconnects E3 ligase activity with lipid-binding transmembrane channel to regulate SQLE
+PXD047499	2023-12-04	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Doa10/MARCH6 architecture interconnects E3 ligase activity with lipid-binding transmembrane channel to regulate SQLE
 PXD045288	2023-09-12	S1	Q Exactive HF		0	pass		Distinct types of intramitochondrial protein aggregates protect mitochondria against proteotoxic stress - Data Set3: VAR1 AP-MS
-PXD045290	2023-09-12	S1	Q Exactive HF	prereg	0	pass		Distinct types of intramitochondrial protein aggregates protect mitochondria against proteotoxic stress - Data Set4: Total proteome of NTS-VAR1 expressing yeast
-PXD045122	2023-09-06	S1	Q Exactive Plus ; Q Exactive HF	prereg	0	pass		Cdc48’s interactions play a role in the cellular oxidative response in an aging-dependent manner
+PXD045290	2023-09-12	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Distinct types of intramitochondrial protein aggregates protect mitochondria against proteotoxic stress - Data Set4: Total proteome of NTS-VAR1 expressing yeast
+PXD045122	2023-09-06	S1	Q Exactive Plus ; Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		Cdc48’s interactions play a role in the cellular oxidative response in an aging-dependent manner
 PXD043671	2023-07-11	S1	Orbitrap Exploris 480		0	fail	DIA/targeted word	Native Prohibitin Complex Enrichment
 PXD043668	2023-07-11	S1	Orbitrap Exploris 480		0	fail	DIA/targeted word	PHB1 and PHB2 deletion cell proteome
-PXD043093	2023-06-19	S1	Q Exactive HF	prereg	0	pass		UV-inducible crosslinking IP-MS to elucidate the role of nuclear Hsp104 during quiescence in Saccharomyces cerevisiae
+PXD043093	2023-06-19	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		UV-inducible crosslinking IP-MS to elucidate the role of nuclear Hsp104 during quiescence in Saccharomyces cerevisiae
 PXD042987	2023-06-14	S1	Orbitrap Exploris 480		0	pass		Nuclear Hsp104 safeguards the dormant translation machinery during quiescence
 PXD042259	2023-05-16	S2	LTQ Orbitrap		0	pass		K29-linked unanchored polyubiquitin chains disrupt ribosome biogenesis and direct ribosomal proteins to the Intranuclear Quality control compartment (INQ)
-PXD042233	2023-05-15	S1	Orbitrap Fusion Lumos ; Q Exactive HF-X ; Q Exactive Plus ; Orbitrap Exploris 480 ; Q Exactive ; Q Exactive HF	prereg	0	pass		Large collection of HeLa LFQ quality control and maintenance runs
+PXD042233	2023-05-15	S1	Orbitrap Fusion Lumos ; Q Exactive HF-X ; Q Exactive Plus ; Orbitrap Exploris 480 ; Q Exactive ; Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Large collection of HeLa LFQ quality control and maintenance runs
 PXD042145	2023-05-11	S1	Orbitrap Fusion Lumos		0	pass		Saccharomyces cerevisiae translational fidelity
 PXD042062	2023-05-08	S1	Orbitrap Fusion Lumos		0	pass		Variation of Site-Specific Glycosylation Profiles of Recombinant Influenza Glycoproteins
-PXD041710	2023-04-21	S1	Orbitrap Exploris 480	prereg	0	pass		Nucleoporin Nsp1 surveils the phase state of FG-Nups
-PXD040094	2023-02-14	S1	Q Exactive HF-X	prereg	0	pass		Proteomic response on ferroptosis induction via GPX4 KO in mouse embryonic fibroblasts
+PXD041710	2023-04-21	S1	Orbitrap Exploris 480	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Nucleoporin Nsp1 surveils the phase state of FG-Nups
+PXD040094	2023-02-14	S1	Q Exactive HF-X	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Proteomic response on ferroptosis induction via GPX4 KO in mouse embryonic fibroblasts
 PXD039717	2023-01-27	S1	Orbitrap Exploris 480		0	pass		Prohibitin cross-linked aided interactome in yeast
-PXD039631	2023-01-24	S1	Q Exactive	prereg	0	pass		An Msp1-containing complex removes orphaned proteins in the mitochondrial outer membrane of trypanosomes (SILAC-IP data)
+PXD039631	2023-01-24	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		An Msp1-containing complex removes orphaned proteins in the mitochondrial outer membrane of trypanosomes (SILAC-IP data)
 PXD039634	2023-01-24	S2	LTQ Orbitrap Elite	v1-study	0	pass		An Msp1-containing complex removes orphaned proteins in the mitochondrial outer membrane of trypanosomes (RNAi knockdown data)
-PXD039519	2023-01-17	S1	Orbitrap Exploris 480 ; Q Exactive	prereg	0	pass		RNA quality control factors nucleate Clr4/SUV39H and trigger constitutive heterochromatin assembly
-PXD037545	2023-01-09	S1	Orbitrap Fusion	prereg	0	pass		The ribosome quality control factor Asc1 determines the fate of HSP70 mRNA on and off the ribosome
-PXD038583	2022-12-06	S1	Q Exactive HF-X	prereg	0	pass		Mitochondrial translocase blocking ATP5MG-tFT fusion protein interactome in human embryonic kidney (HEK) 293 cells
+PXD039519	2023-01-17	S1	Orbitrap Exploris 480 ; Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		RNA quality control factors nucleate Clr4/SUV39H and trigger constitutive heterochromatin assembly
+PXD037545	2023-01-09	S1	Orbitrap Fusion	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		The ribosome quality control factor Asc1 determines the fate of HSP70 mRNA on and off the ribosome
+PXD038583	2022-12-06	S1	Q Exactive HF-X	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Mitochondrial translocase blocking ATP5MG-tFT fusion protein interactome in human embryonic kidney (HEK) 293 cells
 PXD038317	2022-11-23	S2	LTQ Orbitrap Velos		0	pass		Attachment of the RNA degradosome to the inner cytoplasmic membrane of Escherichia coli prevents wasteful degradation of rRNA intermediates in ribosome assembly
-PXD037835	2022-10-31	S1	Q Exactive HF	prereg	0	pass		Cellular responses in yeast proteostasis mutants affected in diverse branches of the protein quality control system
+PXD037835	2022-10-31	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Cellular responses in yeast proteostasis mutants affected in diverse branches of the protein quality control system
 PXD037184	2022-10-05	S2	LTQ Orbitrap Velos	v1-study	0	pass		An RNA granule for translation quality control in Saccharomyces cerevisiae
-PXD037158	2022-10-03	S1	Q Exactive HF	prereg	0	pass		O-fucosylation of Thrombospondin Type I Repeats on Thrombospondin 1 is dispensable for trafficking to Platelets
-PXD037037	2022-09-27	S1	Q Exactive HF	prereg	0	pass		Mechanisms of stop codon readthrough mitigation reveal principles of GCN1 mediated translational quality control
+PXD037158	2022-10-03	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		O-fucosylation of Thrombospondin Type I Repeats on Thrombospondin 1 is dispensable for trafficking to Platelets
+PXD037037	2022-09-27	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Mechanisms of stop codon readthrough mitigation reveal principles of GCN1 mediated translational quality control
 PXD035805	2022-08-04	S1	Orbitrap Fusion Lumos		0	pass		A comprehensive SARS-CoV-2-human protein-protein interactome network that can identify pathobiology and host-targeting therapies for COVID-19
 PXD034969	2022-06-29	S1	Orbitrap Exploris 480		0	fail	DIA/targeted word	Deep and fast label-free Dynamic Organellar Mapping - starvation + lysosomal pH block
 PXD031888	2022-02-24	S2	LTQ Orbitrap Elite	v1-study	0	pass		Release of a nuclear ubiquitin-like protein activates proteasomal degradation of mislocalized hydrophobic mitochondrial proteins in trypanosomes
@@ -57,42 +57,42 @@ PXD030807	2022-01-07	S2	LTQ Orbitrap Elite		0	pass		Identification of nascent pe
 PXD030806	2022-01-07	S2	LTQ Orbitrap Elite		0	pass		Identification of nascent peptides of peptidyl-tRNA dissociated from ribosome in the early elongation stage in Escherichia coli pthts cells
 PXD030805	2022-01-07	S2	LTQ Orbitrap Elite		0	pass		Identification of nascent peptides of peptidyl-tRNA dissociated from ribosome in the early elongation stage in Escherichia coli pthts cells
 PXD030076	2021-11-30	S1	Q Exactive Plus		0	pass		Distinct ribosome states trigger diverse mRNA quality control pathways
-PXD029577	2021-11-04	S1	Orbitrap Fusion Lumos ; Q Exactive HF	prereg	0	pass		Ribosome-bound Upf1 forms distinct 80S complexes and conducts mRNA surveillance
+PXD029577	2021-11-04	S1	Orbitrap Fusion Lumos ; Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Ribosome-bound Upf1 forms distinct 80S complexes and conducts mRNA surveillance
 PXD029548	2021-11-03	S1	Orbitrap Exploris 480		0	pass		High-Resolution Complexome-Profiling of Mitochondria Reveals Quality Control Pathways of Protein Import
 PXD027992	2021-08-18	S2	LTQ Orbitrap Elite		0	pass		Nanodiscs-based proteomics to identify lipid-interacting proteins in yeast
 PXD027739	2021-08-05	S2	LTQ Orbitrap Elite	v1-study	0	pass		Release of a nuclear ubiquitin-like protein activates proteasomal degradation of mislocalized hydrophobic mitochondrial proteins in trypanosomes
-PXD027652	2021-07-30	S1	Q Exactive HF	prereg	0	pass		Release of a nuclear ubiquitin-like protein activates proteasomal degradation of mislocalized hydrophobic mitochondrial proteins in trypanosomes
+PXD027652	2021-07-30	S1	Q Exactive HF	prereg (output/wave-2026-12-02/silac3/prereg/listing/silac-page5.json; files touched 0)	0	pass		Release of a nuclear ubiquitin-like protein activates proteasomal degradation of mislocalized hydrophobic mitochondrial proteins in trypanosomes
 PXD027476	2021-07-21	S1	Orbitrap Fusion Lumos ; Orbitrap Fusion		0	pass		Quantitative proteomics reveals the selectivity of ubiquitin-binding autophagy receptors in the turnover of damaged lysosomes by lysophagy
-PXD026875	2021-06-23	S1	Orbitrap Fusion	prereg	0	fail	DIA/targeted word	Applying log-normal peak fitting to parallel reaction monitoring data analysis.
+PXD026875	2021-06-23	S1	Orbitrap Fusion	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	fail	DIA/targeted word	Applying log-normal peak fitting to parallel reaction monitoring data analysis.
 PXD022660	2020-11-23	S1	Q Exactive HF	v1-study	0	pass		The ER protein Ema19 facilitates the degradation of non-imported mitochondrial precursor proteins
-PXD022239	2020-10-29	S1	Q Exactive ; Q Exactive HF	prereg	0	pass		Bacterial RF3 Senses Chaperone Function in Co-translational Folding
+PXD022239	2020-10-29	S1	Q Exactive ; Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Bacterial RF3 Senses Chaperone Function in Co-translational Folding
 PXD020815	2020-08-10	S1	Orbitrap Fusion Lumos ; Q Exactive HF-X	v1-study	0	fail	LC-method comparison words	HYpro16: A Two-Proteome Mixture to Assess Interference in Isobaric Tag-Based Sample Multiplexing Experiments
-PXD019170	2020-05-14	S1	Q Exactive	prereg	0	pass		Subcellular localization of the J-protein Sis1 regulates the heat shock response
-PXD017887	2020-03-05	S1	Q Exactive HF	prereg	0	pass		Identification of heat induced, RNF4 regulated ubiquitylation sites
+PXD019170	2020-05-14	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Subcellular localization of the J-protein Sis1 regulates the heat shock response
+PXD017887	2020-03-05	S1	Q Exactive HF	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Identification of heat induced, RNF4 regulated ubiquitylation sites
 PXD017888	2020-03-05	S1	Q Exactive HF		0	pass		RNF4 interactome in heatshocked HeLa cells
 PXD017803	2020-03-02	S1	Orbitrap Fusion Lumos ; Orbitrap Fusion		0	fail	LC-method comparison words	A Triple KnockOut Isobaric-labelling Quality Control Platform in an Integrated On-line Database Search
-PXD017291	2020-01-27	S1	Orbitrap Fusion Lumos ; Q Exactive Plus	prereg	0	pass		Aggregation and disaggregation features of the human proteome
-PXD017196	2020-01-20	S1	Orbitrap Fusion Lumos	prereg	0	pass		The dissociation of RQT complex on ribosome
-PXD016174	2019-11-06	S1	Q Exactive	prereg	0	pass		Sgt1 interactome analysis under proteostatic stress and steady state conditions
+PXD017291	2020-01-27	S1	Orbitrap Fusion Lumos ; Q Exactive Plus	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Aggregation and disaggregation features of the human proteome
+PXD017196	2020-01-20	S1	Orbitrap Fusion Lumos	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		The dissociation of RQT complex on ribosome
+PXD016174	2019-11-06	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Sgt1 interactome analysis under proteostatic stress and steady state conditions
 PXD015974	2019-10-23	S2	LTQ FT		0	pass		The SecYEG interactome of E. coli: non-competitive binding of PpiD and YidC to the SecYEG translocon
 PXD014524	2019-07-09	S1	Q Exactive HF		0	pass		A simple peptide quantification approach for MS-based proteomics quality control
-PXD013834	2019-05-14	S1	Q Exactive	prereg	0	pass		Chemical damage to mRNA triggers ribosome-based quality control in the cell
+PXD013834	2019-05-14	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/pool_v1.tsv; files touched 0)	0	pass		Chemical damage to mRNA triggers ribosome-based quality control in the cell
 PXD012774	2019-02-19	S1	Orbitrap Fusion		0	pass		The Hsp70/hsp90 Co-chaperone Hop/stip1 Shifts the Proteostatic Balance From Folding Towards Degradation
-PXD012047	2018-12-13	S1,S2	LTQ ; Q Exactive	prereg	0	pass		Proteomic analysis of Aerococcus and Globicatella spp. colonizing polymicrobial urethral catheter biofilms
+PXD012047	2018-12-13	S1,S2	LTQ ; Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Proteomic analysis of Aerococcus and Globicatella spp. colonizing polymicrobial urethral catheter biofilms
 PXD011771	2018-11-21	S1	Orbitrap Fusion Lumos		0	pass		Laboratory evolution of Escherichia coli enables life based on fluorinated amino acids
 PXD011069	2018-09-12	S2	LTQ Orbitrap Velos	v1-study	1	pass		RawTools Parsing of Orbitrap Raw Data Files -Quality control analysis
-PXD011070	2018-09-12	S2	LTQ Orbitrap Velos	prereg	1	pass		RawTools Parsing of Orbitrap Raw Data Files - HeLa subset analysis
+PXD011070	2018-09-12	S2	LTQ Orbitrap Velos	prereg (output/wave-2026-12-02/alkylation-dbfree/heldout/inputs/records_read_wave.txt; files touched 0)	1	pass		RawTools Parsing of Orbitrap Raw Data Files - HeLa subset analysis
 PXD010660	2018-08-02	S1	Q Exactive		0	pass		Nuclear versus cytoplasmic VHL interactomes
-PXD010307	2018-07-04	S1	Q Exactive	prereg	0	fail	LC-method comparison words	QCMAP Brain proteomics data - QCMAP: An Interactive Web-Tool for Performance Diagnosis and Prediction of LC-MS Systems
-PXD008962	2018-02-15	S1	Q Exactive	prereg	0	pass		A regulatory cascade reprograms the ubiquitin ligase Ubr1 to enhance protein quality control during stress
+PXD010307	2018-07-04	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	fail	LC-method comparison words	QCMAP Brain proteomics data - QCMAP: An Interactive Web-Tool for Performance Diagnosis and Prediction of LC-MS Systems
+PXD008962	2018-02-15	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		A regulatory cascade reprograms the ubiquitin ligase Ubr1 to enhance protein quality control during stress
 PXD007800	2017-09-20	S1	Q Exactive		0	pass		Cytosolic protein Vms1 links ribosome quality control to mitochondrial and cellular homeostasis
 PXD005565	2016-12-14	S2	LTQ Orbitrap	v1-study	0	pass		Yeast glycoproteome - pGlyco 2
-PXD004914	2016-09-12	S1	Q Exactive	prereg	0	pass		HELA cells PARL Immunoprecipitation
+PXD004914	2016-09-12	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		HELA cells PARL Immunoprecipitation
 PXD003916	2016-04-06	S1	Q Exactive	v1-study	0	pass		Candida albicans is resistant to polyglutamine aggregation and toxicity
 PXD003677	2016-02-23	S1	Orbitrap Fusion ETD		0	pass		The metacaspase Mca1p restricts O-glycosylation during farnesol-induced apoptosis in Candida albicans
 PXD003134	2015-11-03	S2	LTQ Orbitrap Velos		0	pass		HEK293 Quality Control example dataset - contamination test
-PXD003133	2015-11-02	S2	LTQ Orbitrap Velos	noted	0	pass		HEK293 Quality Control example dataset
-PXD002813	2015-08-28	S1	Q Exactive	prereg	0	pass		Human prion disease iTRAQ - Proteomic Analyses for the Global S-Nitrosylated Proteins in the Brain Tissues of Different Human Prion Diseases
+PXD003133	2015-11-02	S2	LTQ Orbitrap Velos	noted (output/wave-2026-12-02/openms-mzqc-reader/LOG.md; files touched 0)	0	pass		HEK293 Quality Control example dataset
+PXD002813	2015-08-28	S1	Q Exactive	prereg (output/wave-2026-12-02/alkylation-dbfree/sel/prescreen.tsv; files touched 0)	0	pass		Human prion disease iTRAQ - Proteomic Analyses for the Global S-Nitrosylated Proteins in the Brain Tissues of Different Human Prion Diseases
 PXD001908	2015-03-12	S2	LTQ Orbitrap		0	pass		The fission yeast MTREC complex targets CUTs and unspliced mRNAs to the nuclear exosome
 PXD001239	2014-08-15	S2	LTQ Orbitrap Velos		0	pass		Yeast exosome: immunoprecipitation 2
 PXD001223	2014-08-14	S2	LTQ Orbitrap Velos		0	pass		Yeast exosome: immunoprecipitation 1
