@@ -1,0 +1,11 @@
+endpoint	scope	value	ci_low	ci_high	runs	projects	passed	note
+A1	S1-S3 pooled	0.0619	0.026427387764914784	0.11698074356483729	39	13	True	<= 0.25
+A2	S1-S3 pooled	0.0252	-0.03574340470702636	0.09688876693917368	39	13	True	within +-0.15
+A3	S1-S3 pooled	1.0000	0.9103331462924287	1.0	39	13	False	39/39 covered; >= 0.80 and Wilson 95 % contains 0.90
+A4	S1	0.0449	0.019632616346008214	0.11698074356483729	18	6	True	<= 0.35
+A4	S2	0.1728	0.051232464445088506	0.23609548004509584	9	3	descriptive	<= 0.35; 3 scored projects (< 4): descriptive
+A4	S3	0.0474	0.005638477565856949	0.10916720617814493	12	4	True	<= 0.35
+A5	series PXD014124	0.1550			12	1	False	<= 0.15
+F1	S1-S3, SE, S5	0.0000	0.0	0.030285514345309572	123	21	True	0 false flags of 123 runs (2 flagged); <= 0.05, Wilson upper <= 0.12
+F2	S5	0.0000			12	4	True	0 of 12 flagged; <= 1 of 12
+N1	all runs	0.0000	0.0	2.8099152778978606e-05	123	21	True	0 identified of 136707 near-empty MS2; <= 0.005

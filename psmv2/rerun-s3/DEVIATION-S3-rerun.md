@@ -1,4 +1,4 @@
-# PREREG-psm-v2, deviation S3-R1: the timsTOF stratum rerun with the fixed binary (written 2026-12-16 ~10:30 CET)
+# PREREG-psm-v2, deviation S3-R1: the timsTOF stratum rerun with the fixed binary (written 2026-12-16, committed 10:20 CET)
 
 Written before any FASTag 1.18.1 run and before any Sage run on a study run of this rerun. Branch `w1216-psm-v2` of
 okohlbacher/fastag-bench-harness, from `prereg/psm-v2` at be771ee (the frozen protocol, G1 53d4ecd, is not changed).

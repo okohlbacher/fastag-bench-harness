@@ -1,0 +1,15 @@
+A1	S1-S3 pooled	0.06186817766535223	PASS	<= 0.25
+A2	S1-S3 pooled	0.025231206684490193	PASS	within +-0.15
+A3	S1-S3 pooled	1.0	FAIL	39/39 covered; >= 0.80 and Wilson 95 % contains 0.90
+A4	S1	0.04490365466834277	PASS	<= 0.35
+A4	S2	0.1728383683784408	descriptive	<= 0.35; 3 scored projects (< 4): descriptive
+A4	S3	0.04744630833501187	PASS	<= 0.35
+A5	series PXD014124	0.15501651393178734	FAIL	<= 0.15
+F1	S1-S3, SE, S5	0.0	PASS	0 false flags of 123 runs (2 flagged); <= 0.05, Wilson upper <= 0.12
+F2	S5	0	PASS	0 of 12 flagged; <= 1 of 12
+N1	all runs	0.0	PASS	0 identified of 136707 near-empty MS2; <= 0.005
+C1 anchored estimate: DOES NOT HOLD
+C2 QC flag: HOLDS
+C3 near-empty premise: HOLDS
+A4 per class: S1 PASS, S2 descriptive, S3 PASS
+projects whose table psm_anchor.py refused (C2/C3 only): PXD064272;PXD063231;PXD069669;PXD037234;PXD027874;PXD022477;PXD037553
