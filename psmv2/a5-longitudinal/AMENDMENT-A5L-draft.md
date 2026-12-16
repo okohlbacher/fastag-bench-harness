@@ -79,9 +79,9 @@ lab's later QC runs of the same standard and LC method is within 15 % (median ab
   was built around the one project it admits. It is metadata only and its three changes (whole-project QC titles,
   yyyy_mm_dd dates, one series per instrument token) follow the rule's intent, but it is not a blind rule. Approve it together with the
   narrow reading of the QC word "performance (monitoring)" (= "performance monitoring", "instrument
-  performance"), which is the reading the screen used; read as bare "performance", the rule also admits three
-  method studies (PXD055252, PXD029269; PXD062536 pending), none a QC stream. Recommended: approve both and state
-  in the frozen amendment that R1 is post hoc. If not, A5-L has no QC series.
+  performance"), which is the reading the screen used; read as bare "performance", two method studies pass stage 2
+  (PXD055252, PXD029269) and a third is pending on dates (PXD062536), none a QC stream. Recommended: approve both
+  and state in the frozen amendment that R1 is post hoc. If not, A5-L has no QC series.
 - **Q1. Approve A5-L as a new preregistered test?** Recommended: yes. It is the test the psm-v2 result asked for,
   and the data cost is small (2 × 15 runs of ~2.5 GB, plus reserves).
 - **Q2. Does a mention in a metadata-only prescreen list spend a data set?** PXD042233 appears only in the
