@@ -1,5 +1,8 @@
 # PREREG-psm-v2, deviation S3-R1: the timsTOF stratum rerun with the fixed binary (written 2026-12-16, committed 10:20 CET)
 
+**Owner decision 2026-12-17: recorded as the planned continuation of PREREG-psm-v2 (see the last section and
+`psmv2/DEVIATIONS-after-G5.md`).**
+
 Committed (7915f43, 10:20:19 CET) before any header check, Sage run or FASTag run on a study run of this rerun (the
 header and Sage step started 10:20:58; the anchor FASTag step 11:19:46). It was **not** written before every FASTag
 1.18.1 run: identity check 1 below, on development mzML, had already run (`identity_dev.sh`, 10:14:25-10:14:54;
@@ -120,3 +123,13 @@ number or a verdict.
 - **OpenMS.** "Only the binary changes" cited only the RunQC diff. The OpenMS move inside b710427c..v1.18.1 is now
   named above. The identity checks cover it empirically (25/25 development files, census and tags byte-identical on
   2 S3 anchors, bins equal on 36/36 S3 runs).
+
+## Owner decision (2026-12-17)
+
+- The owner records this rerun as the planned continuation of PREREG-psm-v2: deviation **S3-R1**, binary FASTag
+  1.18.1, with its result as scored once (RESULT-S3-rerun.md): A4 S3 4.7 % [0.6, 10.9] PASS; A3 FAILS by
+  over-coverage (39/39 within ×/÷ 2.8, Wilson 0.910-1.00); C1 still does not hold (A3 and A5); C2 and C3 hold.
+- The documentation stays as it is (the anchored estimate is untested for every class). Nothing is refitted on
+  these data; the factor 2.8 stays, and a calibrated factor needs development data.
+- The list of deviations after G5 is `psmv2/DEVIATIONS-after-G5.md` (RESULT-psm-v2.md is covered by `SHA256SUMS`
+  and stays as committed at G5).

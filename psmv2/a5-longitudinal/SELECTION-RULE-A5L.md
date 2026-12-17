@@ -1,5 +1,8 @@
 # A5-L: selection rule for a longitudinal QC series (written 2026-12-16, committed 10:21 CET as 2f31228, before any search)
 
+**Status 2026-12-17: A5-L dropped by the owner; PXD042233 is spent (R1 was developed from its file list). See
+AMENDMENT-A5L-draft.md (last section) and `psmv2/DEVIATIONS-after-G5.md`.**
+
 Written before any PRIDE search for this purpose and before any FASTag or Sage run on a candidate. No FASTag result
 exists for any candidate. The rule uses PRIDE metadata only (title, description, keywords, instruments, submission
 date, file names, sizes and file categories); no result file, SDRF or spectrum of a candidate is opened.

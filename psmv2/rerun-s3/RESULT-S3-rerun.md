@@ -80,3 +80,8 @@ deleted. It can go to `.to-delete-<date>` once this result is accepted.
   move inside b710427c..v1.18.1 is named. The helper scripts that ran on dax (`identity_dev.sh`, `fetch_s3.sh`,
   `fetch_s3_rev.sh`, `driver_sage.sh`) are committed verbatim.
 - No number or verdict changed.
+
+## Owner decision (2026-12-17)
+
+Recorded by the owner as the planned continuation of PREREG-psm-v2 (deviation S3-R1), with the A3 FAIL. No refit;
+documentation unchanged. See DEVIATION-S3-rerun.md (last section) and `psmv2/DEVIATIONS-after-G5.md`.

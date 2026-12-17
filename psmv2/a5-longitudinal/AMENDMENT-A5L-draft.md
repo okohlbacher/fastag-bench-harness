@@ -1,5 +1,8 @@
 # AMENDMENT-A5L (DRAFT, not approved, not frozen): the anchored PSM estimate on longitudinal QC series
 
+**Status 2026-12-17: DROPPED by the owner (never approved, frozen or run). Its only candidate, PXD042233, is spent;
+see the last section and `psmv2/DEVIATIONS-after-G5.md`.**
+
 Status: draft for the owner, 2026-12-16. Nothing of it has run. No spectrum, search result or metadata file inside
 the candidate project has been opened; its PRIDE file list (names, sizes, categories) has been read, and the
 selection rule's revision R1 was written after that (SELECTION-RULE-A5L.md, "Revision R1"). It becomes a protocol
@@ -103,3 +106,17 @@ lab's later QC runs of the same standard and LC method is within 15 % (median ab
   pattern does not parse; `candidates-R1.tsv`'s "32" counts those as one unnamed group). The draft said 30.
 - The status line now says that PXD042233's file list was read and that R1 came after it; Q0 asks the owner to
   approve R1 itself, with the narrow reading of "performance".
+
+## Owner decision (2026-12-17): A5-L dropped
+
+- **A5-L is dropped.** Its only candidate, PXD042233, is spent under the owner's PRIDE rule (2026-12-16): PRIDE
+  metadata fields that a frozen rule reads keep a PXD eligible, but reading its result or search files, or browsing
+  it by hand, spends it, and an agent reading a project's text to develop a rule counts as by hand. Revision R1 was
+  written after PXD042233's PRIDE file list had been broken down by instrument (`pxd042233_breakdown.py`,
+  10:45:28), and R1's grouping item comes from that breakdown.
+- Without R1 the rule finds no QC series (narrow reading of "performance (monitoring)"); the bare reading adds only
+  method studies that are not QC streams (PXD055252, PXD029269; PXD062536 pending on dates).
+- **A5 stays: no eligible longitudinal series under the frozen rule.** PREREG-psm-v2 A5 rests on PXD014124 alone
+  (15.5 %, FAIL), and C1 does not hold.
+- Q0-Q5 above are closed with the amendment. PXD042233 counts as spent for later selections. Nothing of A5-L was
+  run, and no data file of PXD042233 was fetched or read.
