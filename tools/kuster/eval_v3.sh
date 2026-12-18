@@ -8,7 +8,7 @@ PY=/ceph/ibmi/abi/oliver/envs/mokapot/bin/python3
 RATES="pandey:0.526985399309074:0.2044335358480547 cptac:0.5100757128319978:0.11374489130087595"
 UNLAB='^(0277_F1_R1_P76637B0[1-8]|0277_F1_R1_P76637B16|0299_F1_R1_P77628B01)_TMT8$'
 rc=0
-[ -e $X/psms-2026-12-09/DONE ] || code/tools/kuster/parse_v3.sh
+[ -e $X/psms-2026-12-09/DONE ] || code/tools/kuster/parse_v3.sh || exit 1
 [ -e $X/psms-2026-12-09/FAILED ] && { echo "parse failed" >&2; touch $T/DONE; exit 1; }
 python3 -I code/tools/manifest.py code/datasets manifests PXD000865 > $T/manifest.log 2>&1 || { touch $T/DONE; exit 1; }
 python3 -I code/tools/kuster/console_v2.py $X/extracted-2026-12-09 > $T/console_per_run.tsv 2> $T/console.log

@@ -1,5 +1,7 @@
 # FASTag bench harness
 
+[Reproducing the reference identifications and testing locally](PUBLICATION.md)
+
 Stateless, distributed FASTag benchmarks. Python 3.8+ standard library plus PyYAML. One CLI:
 
 ```
