@@ -44,7 +44,7 @@ external:
     glob: '*.psms.tsv.gz'
     role: truth-tabb-v2
     name_prefix: tabb-2026-12-08/
-    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-SILAC3: 9 pepXMLs, Orbitrap MS2, no heavy K/R mods (light channel only), 20 ppm (zip sha256 73958fad..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set FTMS-SILAC3: 9 pepXMLs, Orbitrap MS2, variable medium/heavy K +4.025/+8.014 and R +6.020/+10.008, 20 ppm (zip sha256 73958fad..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
   - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-08/FTMS-TMT
     glob: '*.psms.tsv.gz'
     role: truth-tabb-v2
@@ -60,3 +60,28 @@ external:
     role: truth-tabb-v2
     name_prefix: tabb-2026-12-08/
     provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-07 (complete searches; FASTA 2026-11-20-decoys-isoforms-contam-UP000005640, isotope error 0/1/2/3), set ITMS-labelfree: 25 pepXMLs, ion-trap MS2, stricttrypsin, 0.5 Da (zip sha256 5b75883b..., refs/tabb-pepxml/MANIFEST.tsv), parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-09/FTMS-TMTphos
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v3
+    name_prefix: tabb-2026-12-09/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-08 (e-mail of 2026-12-09; FASTA and isotope errors as 2026-12-07), set FTMS-TMTphos: the 17 0267_* RAWs (phospho-enriched, TMT), as FTMS-TMT plus variable Phospho 79.96633 STY, 20 ppm (zip sha256 65f4a1d5...), refs/tabb-pepxml/MANIFEST.tsv, parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-09/FTMS-ITMS-TMT-IT
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v3
+    name_prefix: tabb-2026-12-09-it/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-08 (e-mail of 2026-12-09; FASTA and isotope errors as 2026-12-07), set FTMS-ITMS-TMT, ion-trap MS2 only (msconvert filter analyzer IT): 25 1818_* TMT6 RAWs, 0.5 Da (zip sha256 5c3d6828...), refs/tabb-pepxml/MANIFEST.tsv, parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-09/FTMS-ITMS-TMT-FT
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v3
+    name_prefix: tabb-2026-12-09-ft/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-08 (e-mail of 2026-12-09; FASTA and isotope errors as 2026-12-07), set FTMS-ITMS-TMT, Orbitrap MS2 only (msconvert filter analyzer FT; <run>-FT.pepXML): 25 1818_* TMT6 RAWs, 20 ppm (zip sha256 5c3d6828...), refs/tabb-pepxml/MANIFEST.tsv, parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-09/FTMS-ITMS-iTRAQ-IT
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v3
+    name_prefix: tabb-2026-12-09-it/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-08 (e-mail of 2026-12-09; FASTA and isotope errors as 2026-12-07), set FTMS-ITMS-iTRAQ, ion-trap MS2 only: 16 1834_* RAWs and 0689_F1_R1_P27049B00A (ion trap only), iTRAQ4, 0.5 Da (zip sha256 d39c23a4...), refs/tabb-pepxml/MANIFEST.tsv, parsed by tools/tabb_pepxml.py'
+  - dir: /ceph/ibmi/abi/data/PXD/PXD000865/refs/tabb-pepxml/psms-2026-12-09/FTMS-ITMS-iTRAQ-FT
+    glob: '*.psms.tsv.gz'
+    role: truth-tabb-v3
+    name_prefix: tabb-2026-12-09-ft/
+    provenance: 'D. Tabb MSFragger 4.4.1 pepXMLs of 2026-12-08 (e-mail of 2026-12-09; FASTA and isotope errors as 2026-12-07), set FTMS-ITMS-iTRAQ, Orbitrap MS2 only (<run>-FT.pepXML): 16 1834_* RAWs, iTRAQ4, 20 ppm (zip sha256 d39c23a4...), refs/tabb-pepxml/MANIFEST.tsv, parsed by tools/tabb_pepxml.py'

@@ -1,0 +1,16 @@
+# D. Tabb's MSFragger 4.4.1 searches of PXD000865 after the e-mail of 2026-12-09 (Drive folder
+# 14mta_r1908dGbWS-RBo9C1NpqxJBBZMm; refs/tabb-pepxml/download-2026-12-09/): FTMS-TMT without 0267 and 1818 (pepXMLs
+# unchanged), FTMS-TMTphos (0267 with Phospho STY), FTMS-ITMS-TMT (1818) and FTMS-ITMS-iTRAQ (1834, 0689) searched per
+# analyzer. Recipe and tags as tagyield-kuster2-*: FASTag 1.19.0 tasks are reused, nothing is re-tagged
+# (output/tabb-pepxml/KUSTER-PXD000865-v3.md).
+# This benchmark: evaluation of FTMS-ITMS-TMT, Orbitrap (HCD) MS2 of the 25 1818_* RAWs only.
+dataset: PXD000865
+fastag: ['1.19.0']
+arms:
+  - name: census
+    inputs: {list: inputs/tagyield-kuster3-tmt6-1818.tsv}
+    args: [-in, '{input}', -out, '{out}/tags.tsv', -qc_out, '{out}/qc.tsv', -census, -threads, '{threads}', -no_progress]
+post: {top_tags: {file: tags.tsv, n: 25, out: tags.top.tsv.gz}, gzip: [tags.census.tsv], drop: [tags.tsv]}
+evaluate: {evaluator: tagyield_topn, psm_q: 0.01, tag_e: 0.01, features_arm: census, procs: 48, truth_prefix: tabb-2026-12-09-ft/,
+           scan_analyzer: {dir: /ceph/ibmi/abi/oliver/fastag-bench/analysis/kuster-v2/scan-analyzer, keep: FTMS}}
+backend: kuster-28x8

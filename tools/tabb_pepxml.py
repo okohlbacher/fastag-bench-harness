@@ -1,6 +1,9 @@
 """PSM tables from D. Tabb's MSFragger pepXMLs (PXD000561 Pandey, PXD001945 CPTAC, PXD000865 Kuster), read straight out of the Drive zip.
 
-    python3 -I tabb_pepxml.py ZIP OUTDIR [--procs N]
+    python3 -I tabb_pepxml.py ZIP OUTDIR [--procs N] [--only REGEX] [--strip SUFFIX]
+
+--only keeps the members whose name matches; --strip removes SUFFIX from the run name (PXD000865 archives of
+2026-12-09: `<run>-FT.pepXML` is the search of the Orbitrap MS2 of a RAW that also has ion-trap MS2).
 
 The zip is untrusted input: members are only read (never extracted or executed); member names must be plain
 `<run>.pepXML` (no directories). ElementTree does not resolve external entities.
@@ -44,8 +47,10 @@ class Hasher:
 
 
 def one(args):
-    zpath, member, outdir = args
+    zpath, member, outdir, strip = args
     run = member[: -len(".pepXML")]
+    if strip and run.endswith(strip):
+        run = run[: -len(strip)]
     rows = []
     with zipfile.ZipFile(zpath) as z, z.open(member) as raw:
         f = Hasher(raw)
@@ -81,6 +86,7 @@ def one(args):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("zip"); ap.add_argument("outdir")
     ap.add_argument("--procs", type=int, default=16); ap.add_argument("--only", default="")
+    ap.add_argument("--strip", default="")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     with zipfile.ZipFile(a.zip) as z:
@@ -91,7 +97,7 @@ def main():
     if a.only:
         rx = re.compile(a.only); names = [n for n in names if rx.search(n)]
     with Pool(a.procs) as p:
-        res = sorted(p.imap_unordered(one, [(a.zip, n, a.outdir) for n in names]))
+        res = sorted(p.imap_unordered(one, [(a.zip, n, a.outdir, a.strip) for n in names]))
     with open(os.path.join(a.outdir, "summary.tsv"), "w") as o:
         o.write("run\tqueries\ttargets\tdecoys\tpsms_1pct\texpect_1pct\tpepxml_sha256\n")
         for r in res:
