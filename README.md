@@ -149,3 +149,7 @@ bench.py evaluate qc-561 --backend ibmi [--partial]
 Evaluators that need pandas set `evaluate.python` (the mokapot env); system python3 on the nodes has none.
 Memory: a Sage BoneDB search takes ~400 GB; two in parallel on ibminode05 (1 TB) aborted one (rerun ok).
 Give such arms a backend with one slot per node.
+
+## Licence
+
+BSD 3-Clause (`LICENSE`), the licence of OpenMS. The licence also covers earlier commits, including 4f13c1f, the commit archived with the FASTag paper.
